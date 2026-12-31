@@ -1,7 +1,11 @@
 /* كوليكار: يحفظ واجهة التطبيق على الهاتف لتفتح حتى بلا إنترنت، ويعرض الإشعارات.
    كل طلب يجرّب الإنترنت أولاً، فأي تحديث ترفعه يصل خلال دقائق، والنسخة المحفوظة احتياط فقط.
    طلبات الخادم (Apps Script) لا تمر من هنا ولا تُحفظ أبداً. */
-const CACHE = 'kolicar-v3';
+const CACHE = 'kolicar-v4';
+/* شبكة لا تجيب: بعد هذه المدة نفتح النسخة المحفوظة، ويكمل التحميل في الخلف للمرة القادمة */
+const WAIT = 4000;
+/* لم تجب قبل لحظات؟ لا ننتظر المدة نفسها من جديد مع كل ملف */
+let stuck = 0;
 const SHELL = ['./', 'index.html', 'fr.html', 'config.js', 'manifest.webmanifest', 'privacy.html', 'terms.html', 'download.html', 'download.fr.html', 'terms.fr.html', 'privacy.fr.html', 'icon-192.png', 'icon-512.png', 'maskable-512.png', 'apple-touch-icon.png', 'badge-96.png'];
 
 /* رابط الخادم يأتي من config.js نفسه، فلا يُكتب في مكانين */
@@ -9,7 +13,7 @@ self.window = self;
 try { importScripts('config.js'); } catch (e) {}
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -23,10 +27,18 @@ self.addEventListener('fetch', e => {
   if (url.origin !== self.location.origin) return;
   if (/\.apk$/i.test(url.pathname)) return;
   const key = url.origin + url.pathname;
-  e.respondWith(fetch(req).then(res => {
-    if (res && res.ok && res.type === 'basic' && !res.redirected) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(key, copy)); }
+  let kept = Promise.resolve();
+  const net = fetch(req).then(res => {
+    if (res && res.ok && res.type === 'basic' && !res.redirected) { const copy = res.clone(); kept = caches.open(CACHE).then(c => c.put(key, copy)); }
     return res;
-  }).catch(() => caches.match(key).then(hit => hit || (req.mode === 'navigate' ? caches.match(self.registration.scope) : Response.error()))));
+  });
+  const saved = caches.match(key).catch(() => null);
+  let timer;
+  const late = new Promise(ok => { timer = setTimeout(() => saved.then(hit => { if (hit) { stuck = Date.now(); ok(hit); } }), Date.now() - stuck < 15000 ? 300 : WAIT); });
+  net.then(() => { stuck = 0; clearTimeout(timer); }, () => clearTimeout(timer));
+  /* الجواب المتأخر يُحفظ أيضاً، ولو عُرضت النسخة القديمة */
+  e.waitUntil(net.then(() => kept).catch(() => {}));
+  e.respondWith(Promise.race([late, net.catch(() => saved.then(hit => hit || (req.mode === 'navigate' ? caches.match(self.registration.scope) : Response.error())))]));
 });
 
 /* ================= الإشعارات =================
