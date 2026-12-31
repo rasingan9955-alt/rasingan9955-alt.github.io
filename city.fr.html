@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#E1E9F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17243A" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<title>Kolicar dans Alger</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- الخط لا يؤخر ظهور الصفحة على شبكة ضعيفة --><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400..700&amp;display=swap" media="print" onload="this.media='all'">
+<style>
+/* نفس مظهر التطبيق الرئيسي (index.html): كحلي للمكان الواحد المهم في الشاشة، أزرق للأفعال، ذهبي للحافلة.
+   العلامة المميزة: خط الحافلة. خطوات الإرسال ومراحل الطرد رسم واحد، محطات وحافلة صغيرة تقف عند المحطة الحالية. */
+:root{
+  --bg:#F2F5FA;--top:#DFE8F9;--surface:#FFFFFF;--surface-2:#EEF2F8;--edge:#E0E6EF;--line:#CBD5E3;
+  --ink:#0B1730;--ink-2:#22304A;--muted:#55627A;
+  --primary:#1F56D8;--primary-hi:#3D6FE3;--primary-ink:#FFFFFF;--primary-soft:#E6EEFD;
+  --amber-soft:#FDF1DC;--warn:#7F4B05;--ok:#11734A;--ok-soft:#E1F2E9;--bad:#B42318;--bad-soft:#FCEAE8;
+  --navy:#0C1F4A;--navy-2:#1A3F9C;--gold:#F0B23A;--gold-ink:#3A2600;--wa:#177A43;
+  --shadow:0 1px 2px rgba(11,23,48,.05),0 6px 18px rgba(11,23,48,.07);
+  --font:"Readex Pro","Segoe UI",Tahoma,Arial,sans-serif;--r:22px;color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D1420;--top:#17243A;--surface:#152031;--surface-2:#1E2C41;--edge:#26354A;--line:#3A4B64;
+  --ink:#EEF3F9;--ink-2:#D4DEE9;--muted:#A9B6C4;
+  --primary:#7AA7FF;--primary-hi:#93B8FF;--primary-ink:#081733;--primary-soft:#22355A;
+  --amber-soft:#3A2F1C;--warn:#F0B65A;--ok:#5CCB91;--ok-soft:#1A382F;--bad:#FF8A7A;--bad-soft:#3B2527;
+  --navy:#0F2250;--navy-2:#1D438F;--gold:#F0B65A;--gold-ink:#2B1C00;--wa:#177A43;
+  --shadow:0 1px 2px rgba(0,0,0,.35);color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0D1420;--top:#17243A;--surface:#152031;--surface-2:#1E2C41;--edge:#26354A;--line:#3A4B64;
+  --ink:#EEF3F9;--ink-2:#D4DEE9;--muted:#A9B6C4;
+  --primary:#7AA7FF;--primary-hi:#93B8FF;--primary-ink:#081733;--primary-soft:#22355A;
+  --amber-soft:#3A2F1C;--warn:#F0B65A;--ok:#5CCB91;--ok-soft:#1A382F;--bad:#FF8A7A;--bad-soft:#3B2527;
+  --navy:#0F2250;--navy-2:#1D438F;--gold:#F0B65A;--gold-ink:#2B1C00;--wa:#177A43;
+  --shadow:0 1px 2px rgba(0,0,0,.35);color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{font-size:17px}html.big{font-size:20px}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:1rem;line-height:1.65;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overflow:hidden}
+h1,h2,h3,p,ol,ul,dl,dd,fieldset{margin:0;padding:0}
+h1{font-size:1.5rem;font-weight:700;line-height:1.35;text-wrap:balance}
+h2{font-size:1.14rem;font-weight:600;line-height:1.45;text-wrap:balance}
+/* اسم طويل يكتبه المستعمل دون مسافات لا يخرج من الشاشة */
+h1,h2,.head p,.now p,.say span,.card p,.sheet p,.warnbox,.toast{min-width:0;overflow-wrap:anywhere}
+h1:focus,.own h2:focus{outline:none}
+b{font-weight:600}a{color:var(--primary);text-underline-offset:4px}
+button,a,label,summary{touch-action:manipulation}
+:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[dir="ltr"] .flip{transform:scaleX(-1)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;top:-80px;inset-inline-start:16px;z-index:90;background:var(--surface);padding:10px 16px;border-radius:12px}
+.skip:focus{top:10px}
+.hint{font-size:.92rem;color:var(--muted);line-height:1.6}
+.loc-msg .btn{margin-top:8px}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+
+/* الهيكل: عمود بعرض هاتف، شريط فوق، شاشة واحدة تتحرك، وتبويبات تحت */
+.app{height:100%;max-width:600px;margin:0 auto;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(180deg,var(--top) 0,var(--bg) 240px)}
+.app>*{flex:none;min-width:0}
+.appbar{display:flex;align-items:center;gap:10px;min-height:70px;padding:calc(8px + env(safe-area-inset-top)) 16px 8px}
+.logo{width:50px;height:50px;flex:none;display:block}
+.wordmark{min-width:0;font-size:1.3rem;font-weight:700;line-height:1.2}
+.toapp+.logo{display:none}
+.bar-end{margin-inline-start:auto}
+.pillbtn{display:inline-flex;align-items:center;min-height:46px;padding:8px 16px;border:0;border-radius:999px;background:var(--surface);box-shadow:var(--shadow),0 0 0 1px var(--edge);color:var(--ink);font:inherit;font-size:.92rem;font-weight:500;text-decoration:none;white-space:nowrap;cursor:pointer}
+.round{display:grid;place-items:center;width:48px;height:48px;flex:none;border:0;border-radius:50%;background:var(--surface);box-shadow:var(--shadow),0 0 0 1px var(--edge);color:var(--ink);cursor:pointer}
+.bar-title{min-width:0;font-weight:600;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.note{margin:0 16px 8px;padding:11px 16px;border-radius:14px;background:var(--amber-soft);font-size:.94rem}
+main{position:relative;flex:1 1 auto!important;min-height:0;overflow-y:auto;padding:6px 16px 28px;display:flex;flex-direction:column;gap:18px}
+main:focus{outline:none}
+main>*{flex:none}
+.head{display:flex;flex-direction:column;gap:4px;padding:2px 2px 0}
+.foot{display:flex;flex-direction:column;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--surface);box-shadow:0 -1px 0 var(--edge),0 -8px 22px rgba(11,23,48,.07)}
+.foot .pay{display:flex;align-items:center;gap:14px}
+.foot .sum{line-height:1.3}.foot .sum b{display:block;font-size:1.3rem;font-weight:700;white-space:nowrap}.foot .sum small{color:var(--muted);font-size:.86rem}
+.foot .btn{flex:1}
+
+/* البطاقات والأزرار */
+.card{background:var(--surface);border:1px solid var(--edge);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;gap:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:12px 20px;border:0;border-radius:16px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:1.06rem;font-weight:600;line-height:1.35;text-align:center;text-decoration:none;cursor:pointer;transition:filter .15s}
+.btn:active{filter:brightness(.9)}
+.btn .ic{width:22px;height:22px}
+.btn.block{width:100%}
+.btn.primary{background:linear-gradient(180deg,var(--primary-hi),var(--primary));color:var(--primary-ink);box-shadow:0 5px 14px rgba(31,86,216,.26)}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.call{background:var(--primary-soft);color:var(--primary)}
+.btn.danger{background:var(--bad-soft);color:var(--bad)}
+.btn.sm{min-height:48px;padding:8px 16px;font-size:.98rem;border-radius:14px}
+.btn[disabled]{opacity:.6;cursor:not-allowed;box-shadow:none}
+.is-busy::before{content:"";width:18px;height:18px;border-radius:50%;border:3px solid currentColor;border-inline-end-color:transparent;animation:spin .8s linear infinite}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr));gap:10px}.pair .btn{padding-inline:10px}
+.quiet{align-self:center;padding:12px 10px;border:0;background:none;color:var(--primary);font:inherit;font-size:.98rem;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.warnbox{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:var(--amber-soft);color:var(--ink);line-height:1.6}
+.warnbox .ic{color:var(--warn);width:26px;height:26px}.warnbox>:last-child{min-width:0}
+.err{color:var(--bad);font-size:.95rem;font-weight:500;line-height:1.5}
+.err:empty{display:none}
+.errbox{padding:12px 16px;border-radius:14px;background:var(--bad-soft);color:var(--bad);font-weight:500}
+.errbox:empty{display:none}
+.live{display:flex;gap:10px;align-items:baseline}
+.live::before{content:"";flex:none;width:11px;height:11px;border-radius:50%;background:var(--line)}
+.live.on{color:var(--ok);font-weight:600}.live.on::before{background:var(--ok)}
+.lineno{display:inline-block;min-width:2.5em;padding:1px 9px;border-radius:8px;background:var(--gold);color:var(--gold-ink);font-weight:700;font-variant-numeric:tabular-nums;text-align:center}
+.linenos{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.plate{display:inline-block;direction:ltr;padding:1px 12px;border:2px solid #14161A;border-radius:6px;background:#fff;color:#14161A;font-weight:700;letter-spacing:.05em;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* خط الحافلة */
+.busline{--n:4;--i:0;--dir:1;--stop:var(--surface);--rail:var(--line);--go:var(--primary);--lab:var(--muted);--lab-on:var(--ink);position:relative;padding-top:30px}
+[dir="rtl"] .busline{--dir:-1}
+.busline ol{list-style:none;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.busline li{position:relative;padding:20px 0 0;text-align:center;font-size:.84rem;line-height:1.35;color:var(--lab)}
+.big .busline li{font-size:.72rem}
+.big .wordmark{font-size:1.15rem}.big .pillbtn{padding-inline:12px;font-size:.84rem}
+.busline li::before{content:"";position:absolute;top:0;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--stop);border:3px solid var(--rail);z-index:1}
+.busline .done::before{background:var(--go);border-color:var(--go)}
+.busline .at{color:var(--lab-on);font-weight:600}
+.busline .at::before{background:var(--gold);border-color:var(--go)}
+.rail{position:absolute;top:35px;inset-inline:calc(50%/var(--n));height:4px;border-radius:2px;background:var(--rail);overflow:hidden}
+.rail i{display:block;height:100%;background:var(--go);transform:scaleX(calc(var(--i)/(var(--n) - 1)));transform-origin:left;transition:transform .5s cubic-bezier(.3,.7,.3,1)}
+[dir="rtl"] .rail i{transform-origin:right}
+.bus{position:absolute;top:5px;inset-inline-start:0;width:calc(100%/var(--n));display:grid;justify-items:center;transform:translateX(calc(var(--dir)*var(--i)*100%));transition:transform .5s cubic-bezier(.3,.7,.3,1);z-index:2}
+.bus svg{display:block;width:44px;height:32px}
+[dir="ltr"] .bus svg{transform:scaleX(-1)}
+
+/* المكان الكحلي: أهم ما في الشاشة الآن */
+.now{display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:26px;color:#fff;background:linear-gradient(150deg,var(--navy-2),var(--navy) 78%);box-shadow:0 12px 28px rgba(12,31,74,.26)}
+.now .busline{--stop:var(--navy);--rail:rgba(255,255,255,.38);--go:#fff;--lab:#C6D4F2;--lab-on:#fff;margin-inline:-8px}
+.now p{color:#DCE6FB}
+.now h1,.now h2{color:#fff}
+.now :focus-visible{outline-color:var(--gold)}
+.now .btn.primary{background:#fff;color:#0C1F4A;box-shadow:none}
+.now .btn.plain{background:rgba(255,255,255,.14);color:#fff}
+.now .lead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.now .lead .head{flex:1 1 150px}
+.now .live{color:#DCE6FB;font-weight:500}.now .live::before{background:#5CCB91}
+.now .say{display:flex;gap:10px;align-items:flex-start}
+.now .say .ic{color:var(--gold);margin-top:2px}
+.codebox{display:grid;gap:2px;justify-items:center;padding:12px 14px 14px;border-radius:18px;background:#fff;color:#0B1730;text-align:center}
+.codebox small{font-size:.94rem;font-weight:600;color:#22304A}
+.codebox b{font-size:2.7rem;font-weight:700;line-height:1.2;letter-spacing:.2em;padding-inline-start:.2em;direction:ltr;font-variant-numeric:tabular-nums;color:#1F56D8}
+.codebox p{font-size:.94rem;color:#22304A;line-height:1.5}
+.hero{position:relative;overflow:hidden}
+.hero .text{display:flex;align-items:center;gap:14px}
+.hero .logo{width:92px;height:92px;order:2;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+.hero .busline{margin-top:-6px;pointer-events:none}
+@media (max-height:700px){.hero .busline,.hero .logo{display:none}}
+.hero .busline li{padding-top:14px}
+
+/* بابان: مرسل أو سائق */
+.door{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;padding:18px;border:2px solid var(--edge);border-radius:22px;background:var(--surface);box-shadow:var(--shadow);color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+
+.door b{display:block;font-size:1.22rem;font-weight:700;line-height:1.4}
+.door small{display:block;font-size:.95rem;color:var(--muted);line-height:1.5}
+.door .badge{display:grid;place-items:center;width:62px;height:62px;border-radius:19px;background:var(--primary);color:var(--primary-ink)}
+.door .badge .ic{width:33px;height:33px}
+.door.driver .badge{background:var(--gold);color:var(--gold-ink)}
+@media (max-width:380px){.door{gap:12px;padding:14px}.door .badge{width:50px;height:50px;border-radius:16px}.door .badge .ic{width:28px;height:28px}}
+
+/* من أين إلى أين */
+.trip{position:relative;gap:0;padding:6px}
+.trip.bad{border-color:var(--bad)}
+.stopbtn{position:relative;display:grid;grid-template-columns:20px minmax(0,1fr) 24px;align-items:center;gap:14px;width:100%;min-height:80px;padding:12px 14px;border:0;border-radius:17px;background:none;color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+
+.stopbtn small{display:block;font-size:.9rem;color:var(--muted);line-height:1.4}
+.stopbtn b{display:block;font-size:1.22rem;line-height:1.45;overflow-wrap:anywhere}
+.stopbtn.todo b{color:var(--primary)}
+.stopbtn.wait b{color:var(--muted);font-weight:500}
+.stopbtn>.ic{color:var(--muted)}
+.stopbtn+.stopbtn::before{content:"";position:absolute;top:-1px;inset-inline:48px 14px;height:1px;background:var(--edge)}
+.dot{width:16px;height:16px;border-radius:50%;flex:none;justify-self:center}
+.dot.o{border:4px solid var(--primary);background:var(--surface)}
+.dot.d{background:var(--gold);box-shadow:0 0 0 3px rgba(240,178,58,.28)}
+.trip-rail{position:absolute;inset-inline-start:28.5px;top:calc(25% + 15px);bottom:calc(25% + 15px);width:3px;background:repeating-linear-gradient(180deg,var(--primary) 0 5px,transparent 5px 10px);opacity:.55}
+/* اسم بلدية طويل ينزل إلى سطر ثان ولا يُقطع */
+.route{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;min-width:0}
+.route .to{display:flex;flex:1 1 auto;align-items:center;gap:9px}
+.route b{font-size:1.08rem;white-space:nowrap}
+.route .dot{width:12px;height:12px}.route .dot.o{border-width:3px}
+.route .dash{flex:1 1 18px;min-width:16px;height:3px;background:repeating-linear-gradient(90deg,var(--primary) 0 7px,transparent 7px 12px);opacity:.5}
+.how{list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:12px}
+.how li{counter-increment:s;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;color:var(--ink-2)}
+.how li::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--primary-soft);color:var(--primary);font-weight:600}
+
+/* الخانات */
+.field{display:flex;flex-direction:column;gap:8px;min-width:0;border:0}
+.field>label,.field>legend{font-weight:600;font-size:1rem}
+.field>legend{margin-bottom:10px;line-height:1.5}
+input,textarea{width:100%;min-width:0;min-height:56px;padding:13px 16px;border:2px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;font-size:1.06rem;transition:border-color .15s,box-shadow .15s}
+textarea{resize:vertical;line-height:1.6}
+input:focus,textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px var(--primary-soft)}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:.85}
+[aria-invalid="true"]{border-color:var(--bad)}
+[dir="rtl"] input[dir="ltr"]{text-align:right}
+.money{position:relative}[dir="rtl"] .money input{padding-left:58px}[dir="ltr"] .money input{padding-right:58px}
+.money span{position:absolute;inset-inline-end:16px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.sugs{display:flex;flex-wrap:wrap;gap:8px}
+.sug{min-height:44px;padding:7px 15px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink-2);font:inherit;font-size:.95rem;cursor:pointer}
+
+.sug[aria-pressed="true"]{border-color:var(--primary);background:var(--primary-soft);color:var(--primary);font-weight:600}
+.opts{display:grid;gap:10px}
+.opts.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.opts.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{position:relative;display:block;cursor:pointer}
+.opt input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
+.opt span{display:flex;flex-direction:column;justify-content:center;min-height:58px;height:100%;padding:10px 16px;border:2px solid var(--line);border-radius:16px;background:var(--surface);line-height:1.45}
+.opt small{font-size:.92rem;color:var(--muted)}
+.c3 .opt span,.c2 .opt span{align-items:center;text-align:center;padding-inline:8px}
+
+.opt input:checked+span{border-color:var(--primary);background:var(--primary-soft);color:var(--primary)}
+.opt input:checked+span small{color:var(--ink-2)}
+.opt input:focus-visible+span{outline:3px solid var(--primary);outline-offset:3px}
+.check{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:8px 0;cursor:pointer}
+.check input{width:24px;height:24px;min-height:0;margin:2px 0 0;flex:none;accent-color:var(--primary)}
+.pin{font-size:2rem;font-weight:700;letter-spacing:.42em;padding-block:6px;padding-inline:0;text-indent:.42em;text-align:center!important;direction:ltr;min-height:64px}
+
+/* التذكرة: طرد في القائمة، أو مراجعة الطلب */
+.ticket{position:relative;overflow:hidden;color:inherit;text-decoration:none}
+
+.tear{position:relative;display:flex;align-items:center;gap:10px;padding-top:13px;border-top:2px dashed var(--line)}
+.tear::before,.tear::after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:1px solid var(--edge)}
+.tear::before{inset-inline-start:-29px}.tear::after{inset-inline-end:-29px}
+.tear>span{flex:1;min-width:0;overflow-wrap:anywhere}.tear small{font-size:.9rem;color:var(--muted);white-space:nowrap}
+.t-desc{color:var(--ink-2);overflow-wrap:anywhere}
+.st{display:flex;align-items:center;gap:9px;font-weight:600}
+.st::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:currentColor}
+.st.info{color:var(--primary)}.st.ok{color:var(--ok)}.st.warn{color:var(--warn)}.st.mute{color:var(--muted);font-weight:500}
+.part{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:start}
+.part+.part{padding-top:12px;border-top:1px solid var(--edge)}
+.part small{display:block;color:var(--muted);font-size:.9rem}
+.part div{min-width:0;overflow-wrap:anywhere}
+.part button{min-height:44px;margin-top:-6px;padding:8px 4px;border:0;background:none;color:var(--primary);font:inherit;font-size:.95rem;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+
+/* السائق كما يراه المرسل */
+.who{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center}
+.avatar{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--amber-soft);color:var(--warn);font-size:1.4rem;font-weight:700}
+.who b{font-size:1.12rem;overflow-wrap:anywhere}
+.named{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px}
+.ver{display:inline-flex;align-items:center;gap:4px;padding:1px 10px;border-radius:999px;background:var(--ok-soft);color:var(--ok);font-size:.86rem;font-weight:500;white-space:nowrap}
+.ver .ic{width:15px;height:15px;stroke-width:2.8}
+.idline{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.label{padding:14px 16px;border:2px dashed var(--line);border-radius:14px;background:var(--surface);white-space:pre-line;overflow-wrap:anywhere;user-select:all;line-height:1.7}
+.facts{display:grid;grid-template-columns:fit-content(42%) minmax(0,1fr);gap:10px 16px}
+.facts dt{color:var(--muted)}.facts dd{overflow-wrap:anywhere}
+.tip{display:flex;gap:10px;align-items:flex-start;padding:0 4px;color:var(--ink-2);line-height:1.6}.tip .ic{color:var(--warn);margin-top:1px}
+.earn{font-size:1.36rem;font-weight:700;color:var(--ok);line-height:1.4}
+.late{color:var(--warn)}.own{scroll-margin-top:6px}
+.person{display:grid;gap:10px;padding-top:14px;border-top:1px solid var(--edge)}.person small{display:block;font-size:.9rem;color:var(--muted)}.person b{overflow-wrap:anywhere}
+.mini summary{display:flex;align-items:center;min-height:48px;color:var(--ink-2);cursor:pointer;list-style:none}.mini .facts{padding-top:4px}
+.lines{display:flex;flex-direction:column;gap:10px}
+.lines li,.li{display:flex;gap:12px;align-items:flex-start;list-style:none;min-width:0}
+.lines .ic,.li .ic{color:var(--primary);margin-top:2px}
+.li>span,.lines li>span{min-width:0;overflow-wrap:anywhere}
+.stars{display:flex;justify-content:space-between;gap:4px;max-width:340px}
+.stars label{position:relative;display:grid;place-items:center;width:56px;height:56px;border-radius:16px;color:var(--line);cursor:pointer}
+.stars input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
+.stars .ic{width:38px;height:38px;stroke-width:1.5}
+.stars .on{color:#D9920F}.stars .on .ic{fill:currentColor}
+.stars label:focus-within{outline:3px solid var(--primary)}
+
+/* قوائم الاختيار والخيارات الهادئة */
+.rows{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--edge);border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow)}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;min-height:64px;padding:12px 18px;border:0;border-bottom:1px solid var(--edge);background:none;color:var(--ink);font:inherit;text-align:start;text-decoration:none;cursor:pointer}
+.row:last-child{border-bottom:0}
+
+.row:focus-visible{outline-offset:-3px}
+.row small{display:block;font-size:.9rem;color:var(--muted);line-height:1.5}
+.row>.ic{color:var(--muted)}
+.row.danger,.row.danger>.ic{color:var(--bad)}
+.row.off{color:var(--muted)}.row.off b{font-weight:400}
+.row.sel{background:var(--primary-soft)}.row.sel>.ic{color:var(--primary)}
+.row b{font-weight:500}
+.group{padding:14px 4px 6px;font-size:.94rem;color:var(--muted);font-weight:500}
+.search{position:relative}.search input{padding-inline-start:50px}
+.search .ic{position:absolute;inset-inline-start:16px;top:16px;color:var(--muted)}
+details.qa{border-bottom:1px solid var(--edge)}details.qa:last-child{border-bottom:0}
+.qa summary,.more summary{display:flex;align-items:center;gap:12px;min-height:60px;padding:12px 18px;font-weight:500;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .ic{margin-inline-start:auto;color:var(--muted);transition:transform .18s}
+details[open]>summary .ic{transform:rotate(180deg)}
+.qa .in{padding:0 18px 16px;color:var(--ink-2);display:flex;flex-direction:column;gap:8px}
+.more .in{padding:4px 18px 18px}
+.more{padding:0;gap:0;overflow:hidden}
+.empty{display:flex;flex-direction:column;align-items:center;gap:12px;padding:30px 20px;text-align:center}
+.empty .ic.xl{width:52px;height:52px;color:var(--primary);stroke-width:1.5}
+.skel i{display:block;height:104px;margin-bottom:14px;border-radius:var(--r);background:var(--surface);animation:pulse 1.4s ease-in-out infinite}
+.meter{height:10px;border-radius:5px;background:rgba(255,255,255,.22);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:5px;background:var(--gold)}
+.bigsum{font-size:2.1rem;font-weight:700;line-height:1.2}
+
+/* التبويبات */
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:0 12px calc(12px + env(safe-area-inset-bottom));padding:6px;border-radius:26px;background:var(--surface);box-shadow:0 8px 26px rgba(11,23,48,.14),0 0 0 1px var(--edge)}
+.tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;padding:6px 2px;border-radius:20px;color:var(--ink-2);font-size:.86rem;font-weight:500;text-decoration:none;line-height:1.3;text-align:center}
+.big .tab{font-size:.74rem}
+.tab .ic{width:26px;height:26px}
+.tab[aria-current="page"]{background:var(--primary-soft);color:var(--primary);font-weight:700}
+.count{position:absolute;top:5px;inset-inline-start:calc(50% + 8px);min-width:21px;height:21px;padding:0 6px;border-radius:11px;background:var(--bad);color:#fff;font-size:.76rem;font-weight:600;line-height:21px;font-variant-numeric:tabular-nums}
+:root[data-theme="dark"] .count{color:#2A0D09}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .count{color:#2A0D09}}
+
+/* نافذة من الأسفل، رسالة قصيرة، وشريط التحميل */
+.sheet-wrap{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(8,14,26,.55)}
+.sheet{position:relative;display:flex;flex-direction:column;gap:16px;width:100%;max-width:600px;max-height:93%;overflow-y:auto;overscroll-behavior:contain;padding:18px 18px calc(22px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;background:var(--surface);animation:rise .22s ease-out}
+.sheet>*{flex:none}
+.sheet.tall{height:93%;overflow:hidden;gap:12px;padding-bottom:0;background:var(--bg)}
+.sheet.tall .pick{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 -18px;padding:0 18px calc(22px + env(safe-area-inset-bottom))}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sheet-head h2{font-size:1.25rem;font-weight:700}
+.sheet-head h2:focus{outline:none}
+.sheet .round{background:var(--surface-2);box-shadow:none}
+.sheet.tall .round{background:var(--surface)}
+.toast{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;z-index:70;width:max-content;max-width:min(92vw,540px);padding:14px 20px;border-radius:16px;background:var(--ink);color:var(--surface);line-height:1.5;box-shadow:0 8px 28px rgba(0,0,0,.24);transform:translateX(-50%);animation:drop .2s ease-out}
+.toast.ok{background:#11734A;color:#fff}.toast.bad{background:#B42318;color:#fff}
+.busy{position:fixed;top:0;inset-inline:0;height:4px;z-index:80;overflow:hidden;background:var(--primary-soft)}
+.busy::after{content:"";position:absolute;inset:0;width:40%;background:var(--primary);animation:slide 1.1s ease-in-out infinite}
+@keyframes rise{from{transform:translateY(28px)}to{transform:none}}
+@keyframes drop{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes slide{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
+@keyframes pulse{50%{opacity:.5}}
+/* للفأرة فقط: على الهاتف يبقى اللون عالقاً بعد اللمس */
+@media (hover:hover){
+  .btn:hover{filter:brightness(.96)}.btn.primary:hover{filter:brightness(1.07)}
+  .door:hover,.sug:hover,a.ticket:hover,.opt:hover span{border-color:var(--primary)}
+  .stopbtn:hover,.row:not(.sel):hover{background:var(--surface-2)}
+}
+@media (max-width:379px){.busline li{font-size:.76rem}.big .busline li{font-size:.66rem}.big .facts{grid-template-columns:minmax(0,1fr);gap:0}.big .facts dd{margin-bottom:12px}.big .opts.c3{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:359px){html{font-size:16px}.appbar{padding-inline:12px}main{padding-inline:12px}.logo{width:42px;height:42px}.hero .logo{width:72px;height:72px}.stars label{width:48px}.tab{font-size:.76rem}.big .tab{font-size:.64rem}.big .busline li{font-size:.58rem}}
+@media (max-height:620px){.tab{min-height:54px}.appbar{min-height:62px}.tabs{margin-bottom:8px}}
+/* هاتف بالعرض: الشريطان رفيعان، ويبقى المكان لما يُقرأ */
+@media (max-height:480px){
+  .appbar{min-height:52px;padding-block:calc(4px + env(safe-area-inset-top)) 4px}.logo{width:36px;height:36px}.round{width:44px;height:44px}.pillbtn{min-height:44px}
+  .tabs{margin-bottom:calc(4px + env(safe-area-inset-bottom));padding:3px;border-radius:18px}.tab{flex-direction:row;gap:8px;min-height:44px;padding-block:2px;border-radius:15px}.count{position:static}
+  .foot{padding-block:8px calc(8px + env(safe-area-inset-bottom))}.foot .btn{min-height:46px;padding-block:6px}
+  .sheet-head h2{font-size:1.1rem}.sheet{gap:12px;padding-top:12px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="busy" id="busy" hidden></div>
+<div class="app" id="app">
+  <a class="skip" href="#view" id="skip"></a>
+  <header class="appbar" id="bar"></header>
+  <p class="note" id="note" role="status" hidden></p>
+  <main id="view" tabindex="-1"></main>
+  <div class="foot" id="foot" hidden></div>
+  <nav class="tabs" id="tabs" hidden></nav>
+</div>
+<div class="sheet-wrap" id="sheet-wrap" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title"></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="config.js"></script>
+<script src="city-data.js"></script>
+<script>
+const {C,LINES,ADJ,price}=window.CITY, $=id=>document.getElementById(id);
+["Alger-Centre", "Sidi M’Hamed", "El Madania", "Belouizdad", "Bab El Oued", "Bologhine", "Casbah", "Oued Koriche", "Bir Mourad Raïs", "El Biar", "Bouzareah", "Birkhadem", "El Harrach", "Baraki", "Oued Smar", "Bachdjerrah", "Hussein Dey", "Kouba", "Bourouba", "Dar El Beïda", "Bab Ezzouar", "Ben Aknoun", "Dely Ibrahim", "El Hammamet", "Raïs Hamidou", "Djasr Kasentina", "El Mouradia", "Hydra", "Mohammadia", "Bordj El Kiffan", "El Magharia", "Beni Messous", "Les Eucalyptus", "Birtouta", "Tessala El Merdja", "Ouled Chebel", "Sidi Moussa", "Aïn Taya", "Bordj El Bahri", "El Marsa", "H’Raoua", "Rouïba", "Reghaïa", "Aïn Benian", "Staoueli", "Zeralda", "Mahelma", "Rahmania", "Souidania", "Cheraga", "Ouled Fayet", "El Achour", "Draria", "Douera", "Baba Hassen", "Khraicia", "Saoula"].forEach((n,i)=>C[i][0]=n);
+const DECLARED_MAX=2000,UNDECLARED_MAX=217;   /* للعرض فقط؛ الخادم هو المرجع (City.gs) */
+const LANG=document.documentElement.lang==='fr'?'fr':'ar';
+const nf=new Intl.NumberFormat('fr-DZ'),num=n=>nf.format(Number(n)||0);
+/* العدد مع المعدود: واحد، اثنان، 3 إلى 10، 11 فأكثر */
+const arN=(n,f)=>n===1?f[0]:n===2?f[1]:n%100>=3&&n%100<=10?num(n)+' '+f[2]:num(n)+' '+f[3];
+const frN=(n,one,many)=>num(n)+' '+(n>1?many:one);
+const de=n=>(/^(?:[aeiouàâéèêëîïôûù]|y[^aeiouàâéèêëîïôûù])/i.test(n)?'d’':'de ')+n;   /* d’Amine، d’Yves، de Yacine، de Samir */
+
+/* ===== النصوص باللغتين =====
+   قاعدة: الرمز يسمى باسم من يقوله (رمزك، رمز المستلم)، ولا نضع «استلام» و«تسليم» جنباً إلى جنب لأنهما يتشابهان. */
+const PA=num(price)+'\u00a0دج',PF=num(price)+'\u00a0DA';
+const MA=num(DECLARED_MAX)+'\u00a0دج',MF=num(DECLARED_MAX)+'\u00a0DA',UA=UNDECLARED_MAX+'\u00a0دج',UF=UNDECLARED_MAX+'\u00a0DA';
+const STR={
+ar:{
+  locale:'ar-DZ-u-nu-latn',da:'دج',arrow:' ← ',comma:'، ',colon:': ',other:'Français',otherHref:'city.fr.html',otherLang:'fr',
+  brand:'كوليكار',bar:'داخل العاصمة',toApp:'رجوع إلى كوليكار',otherMine:'طرودي بين الولايات',skip:'انتقل إلى المحتوى',role:'تغيير الدور',back:'رجوع',close:'إغلاق',no:'لا، ارجع',retry:'أعد المحاولة',loading:'جارٍ التحميل…',
+  today:h=>h,tomorrow:h=>h+' غداً',yesterday:h=>h+' أمس',other_day:(h,d)=>h+' يوم '+d,
+  closed:'خدمة العاصمة لم تُفتح بعد. يمكنك الاطلاع على الصفحة، ولا يُرسل منها أي طلب الآن. أما الإرسال بين الولايات فيعمل كالمعتاد.',
+  closedShort:'الطلب متوقف حتى تُفتح الخدمة رسمياً.',closedDriver:'الخدمة لم تُفتح بعد: لن تصلك طرود حتى تُفتح رسمياً.',
+  offline:'لا يوجد اتصال بالإنترنت. ما تراه قد لا يكون آخر تحديث.',
+  netErr:'تعذر الاتصال. تحقق من الإنترنت ثم أعد المحاولة.',busy:'لحظة، العملية السابقة لم تنته بعد.',
+  noStore:'تعذر حفظ هذا الطلب على هاتفك. لا تغلق الصفحة قبل أن ترسل الرمزين إلى نفسك.',saveCodes:'أرسل الرمزين إلى رقمي',codesMsg:(code,a,b)=>'كوليكار '+code+'\nرمزي: '+a+'\nرمز المستلم: '+b,
+  /* البداية */
+  heroTitle:'أمر مستعجل داخل العاصمة؟',heroText:'أرسل طرداً صغيراً مع سائق حافلة موثّق على خطه، بـ'+PA+' نقداً.',
+  who:'ماذا تريد؟',doorSend:'أرسل طرداً',doorSendText:'من بلدية إلى بلدية، وتتبعه حتى يصل.',doorDrive:'أنا سائق حافلة',doorDriveText:'احمل الطرود التي على خطك واقبض أجرتها.',
+  intercity:'ترسل إلى ولاية أخرى؟',intercityHref:'index.html',
+  tabs:{send:'أرسل',mine:'طرودي',help:'مساعدة',jobs:'طرود الخط',own:'حجوزاتي',account:'حسابي'},tabsLabel:'الأقسام',
+  /* من أين إلى أين */
+  sendTitle:'إلى أين ترسل طردك؟',from:'من',to:'إلى',fromTodo:'اختر بلديتك',toTodo:'اختر بلدية المستلم',toWait:'اختر بلديتك أولاً',
+  pickFrom:'من أي بلدية ترسل؟',pickTo:'إلى أي بلدية؟',searchCommune:'ابحث عن بلدية',searchCommunePh:'اسم البلدية…',
+  yes:'متاحة',no_:'غير ممكن الوصول إليها',noMatch:'لا توجد بلدية بهذا الاسم في العاصمة.',
+  whyNot:(a,b)=>'غير ممكن الوصول إلى '+b+' من '+a+': لا يربطهما خط من خطوط الخدمة.',whyFrom:c=>'لا يصل أي خط من خطوط الخدمة إلى '+c+'.',
+  locate:'حدّد موقعي',locNote:'لاختيار بلديتك فقط، ولا يُرسل إلى أي جهة.',
+  outside:'موقعك خارج العاصمة: خدمة داخل العاصمة غير متاحة هنا.',nearest:c=>'أقرب بلدية إليك: '+c+'. غيّرها إن لم تكن صحيحة.',
+  noGeo:'هاتفك لا يدعم تحديد الموقع. اختر البلدية يدوياً.',locating:'جارٍ تحديد موقعك…',geoFail:'لم نستطع تحديد موقعك. اسمح بالوصول إلى الموقع أو اختر البلدية يدوياً.',
+  via:n=>n>1?'تمر بالبلديتين الخطوط:':'يمر بالبلديتين الخط:',serves:n=>n>1?'تخدم البلديتين الخطوط:':'يخدم البلديتين الخط:',more:n=>'و'+arN(n,['خط آخر','خطان آخران','خطوط أخرى','خطاً آخر']),neighbours:'البلديتان متجاورتان.',
+  avail:n=>n===1?'سائق واحد متاح الآن':n===2?'سائقان متاحان الآن':n<=10?n+' سائقين متاحين الآن':n+' سائقاً متاحاً الآن',
+  noAvail:'لا يوجد سائق متاح الآن. اطلب على أي حال: يصلنا تنبيه، وإن لم يحجزه أحد ينتهي الطلب وحده دون أي دفع.',
+  next:'التالي',done:'تم',howTitle:'كيف يعمل؟',
+  how:['تطلب سائقاً وتحدد مكان اللقاء ومن يدفع.','يأتي السائق ويأخذ الطرد، فتعطيه رمزك.','يفحص المستلم الطرد، ثم يعطي رمزه للسائق.'],
+  howDriver:['اختر خطك، ثم احجز طرداً وأنت متوقف.','قابل المرسل وعاين المحتوى، ثم أدخل رمزه.','سلّم الطرد للمستلم، ثم أدخل رمزه.'],
+  /* الخطوات الأربع */
+  steps:['أنت','المستلم','الطرد','التأكيد'],stepOf:(i,n)=>'الخطوة '+i+' من '+n,
+  youTitle:'أين تلتقي السائق؟',spot:c=>'مكان اللقاء في '+c,spotPh:'مثال: محطة أول ماي',spotHint:'على طريق الحافلة، لا عند الباب. الأسهل: محطة بداية الخط أو نهايته.',
+  spots:['محطة الحافلات','أمام البلدية','أمام البريد'],
+  sn:'اسمك',sp:'هاتفك',spHint:'يتصل بك السائق على هذا الرقم.',phonePh:'0555 12 34 56',
+  recvTitle:'من سيأخذ الطرد؟',rn:'اسم المستلم',rp:'هاتف المستلم',dropHint:'يأتي المستلم إلى هذا المكان ويأخذ الطرد من السائق.',
+  parcelTitle:'ماذا يوجد في الطرد؟',desc:'المحتوى',descPh:'مثال: ملف إداري',descs:['وثائق','مفاتيح','ملابس','كتب','قطع غيار'],
+  value:'قيمة الطرد (اختياري)',compYes:v=>'إن ضاع الطرد أو تلف تُعوَّض '+v+' كاملة.',compNo:'دون قيمة: إن ضاع أو تلف يُعوَّض الضرر المثبت حتى '+UA+' فقط. أقصى قيمة نقبلها '+MA+'.',
+  ban:'ممنوع: النقود، الذهب، بطاقات البنك، الأدوية، الأسلحة، المواد الخطرة، وكل ممنوع قانوناً.',weight:'الوزن من 50 غ إلى 5 كغ.',opened:'يعاين السائق المحتوى قبل أن يأخذ الطرد.',
+  payTitle:'من يدفع، وكم تنتظر؟',payer:'من يدفع '+PA+' للسائق؟',payers:{sender:['أنا','حين أعطي الطرد للسائق'],recipient:['المستلم','حين يأخذ الطرد. إن لم يأخذه، تدفع أنت.']},
+  wait:'كم تنتظر حتى يحجزه سائق؟',waits:{1:'ساعة',3:'3 ساعات',24:'24 ساعة'},waitHint:'إن لم يحجزه أحد ينتهي الطلب وحده دون أي دفع.',
+  review:'راجع طلبك',edit:'تعديل',rMe:'تعطي الطرد للسائق في',rRecv:'يأخذه المستلم في',rWhat:'المحتوى',
+  terms:'شروط الاستعمال',termsHref:'terms.html#city',cash:'نقداً',create:'اطلب سائقاً',created:'أُرسل طلبك.',
+  eFrom:'اختر بلديتك.',eTo:'اختر بلدية المستلم.',eReach:'اختر بلديتين يربطهما خط حافلة.',eSpot:'اكتب مكاناً يعرفه السائق.',eName:'اكتب الاسم.',ePhone:'اكتب رقم هاتف نقال صحيحاً، مثل 0555123456.',eDesc:'اكتب ما يحتويه الطرد.',eValue:'أقصى قيمة نقبلها '+MA+'. اكتب '+num(DECLARED_MAX)+' أو أقل.',
+  /* صفحة الطرد */
+  stages:['طُلب','حُجز','في الطريق','وصل'],
+  left:n=>'لم يعد '+n+' قادماً. نبحث لك عن سائق آخر.',leftTook:' وإن كان قد أخذ طردك، فأبلغ عن مشكلة.',waitingT:'نبحث لك عن سائق',waitingP:t=>'إن لم يحجزه أحد'+(t?' قبل '+t:'')+' ينتهي الطلب وحده، ولا تدفع شيئاً.',comeBack:'حين يحجزه سائق يظهر هنا اسمه وموعده. ارجع إلى هذه الصفحة من حين إلى آخر.',
+  labelT:'اكتب هذا على الطرد',copy:'انسخ النص',copied:'نُسخ النص.',copyFail:'لم ينجح النسخ. حدّد النص يدوياً.',
+  tellT:'أخبر المستلم',tellP:'أرسل له المكان ورمزه. يعطي الرمز للسائق حين يأخذ الطرد.',tellLateP:'قل له إن الموعد تغيّر. رمزه يبقى نفسه.',stopP:'إن كنت راسلته، قل له ألا ينتظر.',tell:'أرسل على واتساب',
+  tag:(code,sn,s,c,rn,ds,dc)=>'كوليكار '+code+'\nمن: '+sn+'، '+s+'، '+c+'\nإلى: '+rn+'، '+ds+'، '+dc,
+  acceptedT:n=>n+' قادم إليك',acceptedP:(t,s)=>(t?'يصل حوالي '+t:'يصل')+' إلى: '+s,
+  yourCode:'رمزك',yourCodeP:'أعطِ السائق الطرد أولاً، ثم قل له هذا الرمز ليُدخله أمامك. بعدها يظهر هنا موعد الوصول: أرسله للمستلم.',checkPlate:'تأكد من لوحة الحافلة:',
+  payNow:'ادفع له '+PA+' نقداً.',payNot:'لا تدفع له شيئاً: المستلم يدفع '+PA+'.',
+  lateT:n=>'تأخر '+n+' عن موعده',lateP:(t,s,told)=>'كان موعده '+t+' في: '+s+'. اتصل به أولاً، وإن لم يأت فابحث عن سائق آخر.'+(told?'':' وإن أخذ الطرد ولم يطلب رمزك، فأبلغ عن مشكلة.'),another:'ابحث عن سائق آخر',
+  pickedT:'طردك في الطريق',pickedP:(t,s,c)=>(t?'يصل حوالي '+t:'يصل')+' إلى: '+s+'، '+c,
+  lateDropT:'تأخر وصول طردك',lateDropP:t=>'كان موعد الوصول '+t+'. اتصل بالسائق لتعرف الموعد الجديد.',
+  sendEta:'أرسل الموعد والرمز للمستلم',recvCode:'رمز المستلم',recvCodeP:'يفحص المستلم الطرد أولاً، ثم يقول هذا الرمز للسائق.',
+  issueT:'تعذر التسليم',
+  issueP:i=>({absent:'اتصل به وبالسائق لتتفقوا على موعد آخر في اليوم نفسه. وإلا يرجع إليك الطرد خلال 24 ساعة.',shift:'سيسلّم الطرد في اليوم الموالي أو يرجعه إليك. اتصل به لتعرف.',
+    bus:'سيسلّم السائق الطرد في اليوم الموالي أو يرجعه إليك. اتصل به لتعرف.',refused:'يرجع الطرد إليك. اتصل بالسائق واتفقا أين تلتقيان.'})[i],
+  issueBack:'إن أرجع لك السائق الطرد: خذه وافحصه أولاً، ثم قل له هذا الرمز. إن وجدت في الطرد نقصاً أو تلفاً، فاطلب منه أن يسجّل ذلك في التطبيق قبل أن تقول له الرمز.',issueRefund:'إن أرجع لك الطرد لهذا السبب، يردّ لك '+PA+'.',issueFree:'لا تدفع شيئاً إن أرجع لك الطرد لهذا السبب.',issueOwe:'إن رجع إليك الطرد، تدفع أنت '+PA+' للسائق حين تسترجعه.',issueKeep:'إن رجع إليك الطرد، فلا يردّ لك السائق الثمن.',
+  issue:{absent:'المستلم لم يحضر',shift:'انتهت نوبة السائق',bus:'تعطلت الحافلة',refused:'المستلم رفض الطرد أو الدفع'},
+  deliveredT:'وصل الطرد',deliveredP:t=>'أخذه المستلم الساعة '+t+'.',
+  reserveP:(back,told)=>'سُجّل عند '+(back?'الإرجاع':'التسليم')+' أن الطرد ناقص أو تالف.'+(told?'':' أبلغ عن المشكلة لنعالج التعويض.'),
+  returnedT:'رجع الطرد إليك',returnedP:'أكد السائق الإرجاع برمزك.',notBack:'إن لم يرجع إليك الطرد، فاضغط «أبلغ عن مشكلة».',
+  expiredT:'لم يحجزه سائق',expiredP:'انتهت المهلة، ولم تدفع شيئاً. يمكنك أن تطلب من جديد بمهلة 24 ساعة.',
+  cancelledT:'ألغيت هذا الطلب',cancelledP:'لم تدفع شيئاً.',
+  again:'اطلب من جديد',againSame:'أرسل مثله مرة أخرى',
+  driver:'السائق',verified:'موثّق',lineWord:'الخط',trust:p=>[p.rates&&'التقييم '+num(p.stars)+' من 5 ('+arN(p.rates,['تقييم واحد','تقييمان','تقييمات','تقييماً'])+')',p.driverDone&&'سلّم '+arN(p.driverDone,['طرداً واحداً','طردين','طرود','طرداً'])+' مع كوليكار'].filter(Boolean).join('، ')||'أول طرد له مع كوليكار',
+  call:'اتصل',wa:'واتساب',callDriver:'اتصل بالسائق',
+  rateT:n=>'كيف كان السائق '+n+'؟',starOf:n=>n+' من 5',rateSend:'أرسل التقييم',rated:n=>'تقييمك للسائق: '+n+' من 5.',thanks:'شكراً على تقييمك.',
+  details:'تفاصيل الطلب',dNo:'رقم الطلب',dFrom:'من',dTo:'إلى',dRecv:'المستلم',dWhat:'المحتوى',dPay:'الدفع',dComp:'التعويض',dAt:'طُلب',
+  paySender:PA+' تدفعها أنت حين تعطي الطرد للسائق',payRecipient:PA+' يدفعها المستلم حين يأخذ الطرد',
+  declared:v=>'القيمة المصرّح بها '+v+' تُعوَّض كاملة عند الضياع أو التلف',undeclared:'بلا قيمة مصرّح بها: يُعوَّض الضرر المثبت حتى '+UA,
+  options:'خيارات أخرى',
+  receiptRow:'وصل الاستلام',receiptRowP:'انسخه أو أرسله للمستلم',complain:'أبلغ عن مشكلة',complainP:'نرد خلال 7 أيام عمل',
+  noShowRow:'ابحث عن سائق آخر',noShowRowP:'إن لم يأت السائق: نعيد طلبك إلى البقية',cancelRow:'ألغِ الطلب',cancelRowP:'ممكن قبل أن يأخذ السائق الطرد',
+  cancelT:'تلغي هذا الطلب؟',cancelP1:'لن يأتيك سائق، ولا تدفع شيئاً.',cancelP2:n=>n+' في طريقه إليك. اتصل به قبل أن تلغي.',cancelYes:'ألغِ الطلب',cancelled:'أُلغي الطلب.',
+  noShowT:n=>'لم يأت '+n+'؟',noShowP:'نلغي حجزه ونعيد طلبك إلى بقية السائقين، وتبدأ المهلة من جديد.',noShowYes:'ابحث عن سائق آخر',noShowDone:'نبحث لك عن سائق آخر.',
+  complainT:'ما المشكلة؟',complainPh:'مثال: وصل الطرد مفتوحاً وناقصاً',complainHint:'شكوى واحدة لكل طرد: اكتب كل ما حدث في 300 حرف على الأكثر. نرد خلال 7 أيام عمل.',complainSend:'أرسل الشكوى',claimed:'وصلتنا شكواك على هذا الطرد. نرد عليك بالهاتف خلال 7 أيام عمل.',eComplain:'اكتب ما حدث.',
+  receiptT:'وصل الاستلام',receipt:c=>'وصل استلام رقم '+c+'، كوليكار',receiptPicked:'أخذه السائق من المرسل: ',receiptDone:'أخذه المستلم: ',receiptBack:'رجع الطرد إلى المرسل.',receiptValue:v=>'القيمة المصرّح بها: '+v,receiptPrice:'السعر: '+PA,
+  /* العلامتان \u200e تمنعان انقلاب رقم اللوحة داخل النص العربي */
+  driverLine:p=>'السائق: '+p.driverName+'\nالخط '+p.line+'، الحافلة \u200e'+p.driverPlate+'\u200e',
+  /* رسائل المستلم: لا يرى من التطبيق غيرها، فيها كل ما يحتاجه عند المحطة */
+  recvMsg:(s,c)=>'السلام عليكم، سأرسل لك طرداً مع سائق حافلة عن طريق كوليكار. تأخذه من السائق في: '+s+' ('+c+'). انتظر رسالتي الثانية: فيها موعد الوصول.',
+  etaMsg:(p,t,c)=>'السلام عليكم، طردك في الطريق مع كوليكار. يصل حوالي '+t+' إلى: '+p.dropSpot+' ('+c+').\n'+STR.ar.driverLine(p),
+  lateMsg:(p,c)=>'السلام عليكم، طردك ما زال مع السائق وتغيّر الموعد. سأخبرك بالموعد الجديد. المكان: '+p.dropSpot+' ('+c+').\n'+STR.ar.driverLine(p),
+  stopMsg:'السلام عليكم، لن يصل الطرد الذي أخبرتك عنه. لا تنتظر السائق، ولا حاجة إلى الرمز.',
+  codeMsg:(pin,pays)=>'\nرمزك: '+pin+'. خذ الطرد أولاً وافحصه، ثم '+(pays?'ادفع للسائق '+PA+' نقداً وأعطه الرمز.':'أعطِ السائق الرمز. لا تدفع له شيئاً: أنا أدفع الثمن.')+'\nإن وجدت في الطرد نقصاً أو تلفاً، فاطلب من السائق أن يسجّل ذلك في التطبيق قبل أن تعطيه الرمز.',
+  about:'السلام عليكم، بخصوص طرد كوليكار ',
+  unknown:'هذا الطرد غير محفوظ على هذا الهاتف.',lost:'لم نعد نجد هذا الطرد.',toMine:'طرودي',
+  /* طرودي */
+  mineTitle:'طرودي',noMine:'لا طرود بعد',noMineP:'كل طرد ترسله يظهر هنا مع حالته ورمزه.',firstSend:'أرسل أول طرد',older:'السابقة',toWho:n=>'إلى '+n,
+  sWaiting:t=>'نبحث عن سائق'+(t?' حتى '+t:''),sAccepted:(n,t)=>n+' يصل إليك حوالي '+t,sLate:'تأخر السائق عن موعده',sPicked:t=>'في الطريق، يصل حوالي '+t,sLateDrop:'تأخر وصول الطرد',sIssue:i=>'تعذر التسليم: '+i,
+  sDelivered:'وصل',sRate:'وصل. قيّم السائق',sReturned:'رجع إليك',sExpired:'لم يحجزه سائق',sCancelled:'ألغيته',
+  /* السائق */
+  gateT:'احمل طروداً على خطك',gateP:'لا يحمل الطرود إلا سائق قبلت إدارة كوليكار حسابه. سجّل مرة واحدة، وحين يُقبل حسابك ارجع إلى هنا من الهاتف نفسه.',gateForm:'في الاستمارة اختر الجزائر وولاية قريبة منها. أما خط حافلتك فتختاره هنا.',register:'سجّل كسائق',registerHref:'index.html#driver',openAccount:'افتح حساب السائق',
+  lineT:'ما خط حافلتك؟',searchLine:'ابحث عن خط',searchLinePh:'رقم أو بلدية…',noLine:'لا يوجد خط بهذا الرقم أو الاسم.',ends:(a,b)=>a+' – '+b,through:'يمر على: ',
+  onLine:n=>'الخط '+n,onLineP:'أنت متاح ما دامت هذه الصفحة مفتوحة.',changeLine:'غيّر الخط',
+  safety:'لا تستعمل الهاتف وأنت تقود: احجز وأنت متوقف.',refresh:'حدّث القائمة',refreshed:'القائمة محدّثة.',
+  noJobs:'لا طرود على خطك الآن',noJobsP:'حين يطلب أحد سائقاً على خطك يظهر طرده هنا وحده.',
+  earn:x=>'تربح '+x,commission:x=>'بعد عمولة كوليكار '+x,jobSender:'يدفع لك المرسل حين تأخذ الطرد',jobRecipient:'يدفع لك المستلم حين يأخذ الطرد',jobUntil:t=>'ينتهي الطلب '+t,
+  takeAt:s=>'تأخذه من: '+s,giveAt:s=>'تسلّمه في: '+s,tookAt:s=>'أخذته من: '+s,
+  take:'احجز هذا الطرد',takeT:'متى تصل إلى المرسل؟',takeP:s=>'مكان اللقاء: '+s,etas:{15:'15 دقيقة',30:'30 دقيقة',60:'ساعة',120:'ساعتان'},taken:'حجزت الطرد. اتصل بالمرسل الآن وأخبره أنك قادم.',
+  full:x=>'بلغت حد العمولات ('+x+'). سدّدها لإدارة كوليكار لتحجز من جديد.',
+  ownTitle:'طرود حجزتها',noOwn:'لا طرود محجوزة الآن',noOwnP:'اختر طرداً من طرود خطك.',toJobs:'طرود الخط',ownStages:['من المرسل','إلى المستلم'],senderWord:'المرسل',callSender:'اتصل بالمرسل',commissionWord:'عمولة كوليكار',
+  goTake:n=>'خذ الطرد من '+n,goGive:n=>'سلّم الطرد إلى '+n,goBack:n=>'أرجع الطرد إلى '+n,
+  dueAt:t=>'موعدك حوالي '+t,dueLate:t=>'فات موعدك ('+t+'). اتصل به الآن.',
+  cashSender:'اقبض منه '+PA+' نقداً.',cashSenderNot:'لا تطلب منه مالاً: المستلم يدفع.',cashRecv:'اقبض منه '+PA+' نقداً بعد أن يفحص الطرد، وقبل أن تأخذ الرمز.',cashRecvNot:'لا تطلب منه مالاً: المرسل دفع.',
+  took:'أخذت الطرد',gave:'سلّمت الطرد',gaveAfter:'سلّمته للمستلم',cant:'تعذر التسليم',returned:'أرجعت الطرد',dropRow:'ألغِ الحجز',changeWhy:'غيّر سبب تعذر التسليم',
+  dropT:'تلغي الحجز؟',dropP:'يعود الطرد إلى القائمة ليأخذه سائق آخر. اتصل بالمرسل وأخبره.',dropYes:'ألغِ الحجز',dropped:'أُلغي الحجز.',
+  gone:n=>'أُلغي حجز طرد '+n+': ألغاه المرسل، أو مرت 3 ساعات ولم تأخذه.',okay:'حسناً',
+  tookT:n=>'أخذ الطرد من '+n,gaveT:n=>'تسليم الطرد إلى '+n,returnT:n=>'إرجاع الطرد إلى '+n,
+  chkOpen:d=>'عاين المحتوى: '+d+'. لا تقرأ الأوراق.',chkBan:'ارفض الممنوع: نقود، ذهب، أدوية، مواد خطرة.',chkSee:'دع المستلم يفحص الطرد.',chkBack:'أعطه الطرد ودعه يفحصه.',
+  backRefund:'ردّ له '+PA+'.',backKeep:'لا تردّ له الثمن.',backFree:'لا تطلب منه مالاً.',
+  pinSender:'رمز المرسل',pinRecv:'رمز المستلم',pinHint:'اطلبه منه: 4 أرقام.',ePin:'أدخل الرمز كاملاً: 4 أرقام.',etaQ:'متى تصل إلى المستلم؟',eEta:'اختر وقت الوصول.',
+  reserve:{gave:'يقول المستلم إن الطرد ناقص أو تالف',returned:'يقول المرسل إن الطرد ناقص أو تالف'},tookOk:'الطرد معك الآن. طريق السلامة.',gaveOk:'سلّمت الطرد. بارك الله فيك.',returnedOk:'أرجعت الطرد إلى المرسل.',
+  wrongPin:n=>'الرمز غير صحيح. بقيت لك '+arN(n,['محاولة واحدة','محاولتان','محاولات','محاولة'])+'.',
+  locked:{took:()=>'قُفل هذا الطرد بعد 5 محاولات خاطئة. لا تأخذه: ألغِ الحجز، أو تواصل مع إدارة كوليكار.',
+    gave:i=>'قُفل رمز المستلم بعد 5 محاولات خاطئة. '+(i?'أرجع الطرد إلى المرسل':'اضغط «تعذر التسليم» لترجع الطرد إلى المرسل')+'، أو تواصل مع إدارة كوليكار.',
+    returned:()=>'قُفل رمز المرسل بعد 5 محاولات خاطئة. احتفظ بالطرد وتواصل مع إدارة كوليكار.'},
+  cantT:'لماذا تعذر التسليم؟',cantP:'لا تترك الطرد عند شخص آخر ولا في الحافلة.',
+  cantWhy:rec=>({absent:['المستلم لم يحضر','اتصل به واتفقا على موعد آخر في اليوم نفسه، وإلا فأرجع الطرد إلى المرسل خلال 24 ساعة.'],shift:['انتهت نوبتي','سلّمه في اليوم الموالي أو أرجعه إلى المرسل.'+(rec?'':' إن أرجعته تردّ له '+PA+'.')],
+    bus:['تعطلت الحافلة','سلّمه في اليوم الموالي أو أرجعه إلى المرسل.'+(rec?'':' إن أرجعته تردّ له '+PA+'.')],refused:['المستلم رفض الطرد أو الدفع','أرجعه إلى المرسل. اتصل به واتفقا أين تلتقيان.']}),
+  reported:'سُجّل السبب. اتصل بالمرسل الآن وأخبره.',said:i=>'أبلغت: '+i,
+  driverMsg:'السلام عليكم، أنا سائق كوليكار بخصوص الطرد ',
+  /* المرسل والمستلم لا يصلهما إشعار، فالسائق يخبرهما بموعده بضغطة واحدة */
+  comingS:(code,t,s)=>'السلام عليكم، أنا سائق كوليكار. حجزت طردك '+code+' وأصل حوالي '+t+' إلى: '+s+'.',
+  comingR:(code,t,s)=>'السلام عليكم، أنا سائق كوليكار. معي طرد لك ('+code+')، وأصل حوالي '+t+' إلى: '+s+'.',
+  accT:'حسابي',due:'عمولات عليك لكوليكار',dueP:x=>'عند '+x+' يتوقف الحجز حتى تسددها لإدارة كوليكار.',delivered:'طرود سلّمتها',rating:'تقييمك',ratingV:r=>r.rates?num(r.stars)+' من 5 ('+arN(r.rates,['تقييم واحد','تقييمان','تقييمات','تقييماً'])+')':'لا تقييم بعد',myLine:'خطك',
+  /* المساعدة: أسئلة المرسل، ثم أسئلة السائق */
+  helpT:'مساعدة',
+  qa:[
+    ['كم السعر، ومن يدفع؟',['السعر '+PA+' نقداً. يدفعه المرسل حين يعطي الطرد للسائق، أو المستلم حين يأخذه، حسب اختيار المرسل.']],
+    ['متى يصل الطرد؟',['في اليوم الذي يأخذه فيه السائق، أو في اليوم الموالي على أبعد تقدير. وترى الموعد في صفحة الطرد.']],
+    ['لم يأت السائق',['اضغط «ابحث عن سائق آخر» في صفحة الطرد. وإن لم يأخذ السائق الطرد خلال 3 ساعات من حجزه، يُلغى الحجز وحده.']],
+    ['تأخر المستلم أو لم يحضر',['يتفق مع السائق على موعد آخر في اليوم نفسه، وإلا يرجع الطرد إلى المرسل خلال 24 ساعة ولا يُسترد الثمن.','إن لم يُدفع الثمن بعد، يدفعه المرسل حين يسترجع الطرد.']],
+    ['انتهت نوبة السائق أو تعطلت الحافلة',['يسلّم السائق الطرد في اليوم الموالي أو يرجعه. وإن أرجعه لهذا السبب يردّ الثمن إن كان قد دُفع، وإلا فلا يدفع أحد شيئاً.']],
+    ['رفض المستلم الطرد أو الدفع',['يرجع الطرد إلى المرسل. إن لم يُدفع الثمن بعد، يدفعه المرسل حين يسترجع الطرد. وإن كان قد دُفع، فلا يردّه السائق.','إن رفضه لتلف أو نقص: لا يقول المرسل رمزه قبل أن يسجّل السائق ذلك في التطبيق. ثم يضغط المرسل «أبلغ عن مشكلة».']],
+    ['ضاع الطرد، أو وصل ناقصاً أو تالفاً',['لا يعطي المستلم الرمز قبل أن يسجّل السائق في التطبيق أن الطرد ناقص أو تالف. إن أُعطي الرمز قبل ذلك، فلا يُعوَّض الطرد.','ثم يضغط المرسل «أبلغ عن مشكلة» في صفحة الطرد. نرد خلال 7 أيام عمل.','تُعوَّض القيمة المصرّح بها كاملة (حتى '+MA+')، أو الضرر المثبت حتى '+UA+' دون تصريح.','التعويض والوصل لطلبات التطبيق فقط.']],
+    ['ماذا لا يمكن إرساله؟',['الوزن من 50 غ إلى 5 كغ.','ممنوع: النقود، الذهب والمعادن الثمينة، بطاقات البنك، الأدوية، المخدرات، الأسلحة، المتفجرات، المواد الخطرة، وكل ممنوع قانوناً.']],
+    ['لماذا أثق بالسائق؟',['لا يحمل الطرود إلا سائق قبلت إدارة كوليكار حسابه.','ترى اسمه ولوحة حافلته وتقييمه وموعد وصوله، ولا يُسلَّم الطرد إلا برمز.']]],
+  qaDriver:[
+    ['كم أربح، وما العمولة؟',['تقبض الثمن كاملاً نقداً، وتبقى عليك عمولة لكوليكار. ترى ربحك من كل طرد قبل أن تحجزه.','تُحسب العمولة حين تأخذ الطرد، حتى لو أرجعته بعد ذلك.','تُجمع العمولات في «حسابي». وحين تبلغ الحد المكتوب هناك يتوقف الحجز حتى تسددها لإدارة كوليكار.']],
+    ['لم يأت المرسل، أو طرده ممنوع',['اتصل به أولاً. إن لم يأت، أو كان في الطرد شيء ممنوع، فلا تأخذه واضغط «ألغِ الحجز».','إن لم تأخذ الطرد خلال 3 ساعات من حجزه، يُلغى الحجز وحده.']],
+    ['لم يحضر المستلم',['اتصل به واتفقا على موعد آخر في اليوم نفسه. وإلا فاضغط «تعذر التسليم» وأرجع الطرد إلى المرسل خلال 24 ساعة.','إن لم يُدفع لك الثمن بعد، يدفعه لك المرسل حين يسترجع الطرد. وإن كان قد دفع لك، فلا تردّ له الثمن.','لا تتركه عند شخص آخر ولا في الحافلة.']],
+    ['انتهت نوبتي أو تعطلت الحافلة',['اضغط «تعذر التسليم»، ثم سلّم الطرد في اليوم الموالي أو أرجعه إلى المرسل.','إن أرجعته لهذا السبب وكان المرسل قد دفع لك، تردّ له الثمن. وإن لم يدفع لك أحد، فلا تطلب من المرسل مالاً.']],
+    ['رفض المستلم الطرد أو الدفع',['اضغط «تعذر التسليم» وأرجع الطرد إلى المرسل.','إن لم يُدفع لك الثمن بعد، يدفعه لك المرسل حين يسترجع الطرد. وإن كان قد دفع لك، فلا تردّ له الثمن.']],
+    ['الطرد ناقص أو تالف',['إن قال المستلم ذلك، فضع العلامة أمام «يقول المستلم إن الطرد ناقص أو تالف» قبل أن تكتب رمزه. ثم يبلّغ المرسل كوليكار.','وعند إرجاع الطرد: إن قال المرسل ذلك، فضع العلامة نفسها قبل أن تكتب رمزه.']],
+    ['الرمز غير مقبول',['اطلب قراءته من جديد: يجده المرسل في صفحة الطرد، والمستلم في رسالة المرسل. بعد 5 محاولات خاطئة يُقفل الطرد.']],
+    ['ماذا أرفض؟',['ما لا يطابق الوصف، وما يزيد على 5 كغ.','الممنوع: النقود، الذهب والمعادن الثمينة، بطاقات البنك، الأدوية، المخدرات، الأسلحة، المتفجرات، المواد الخطرة، وكل ممنوع قانوناً.']]],
+  textSize:'حجم الخط',sizeN:'عادي',sizeB:'كبير',share:'شارك الخدمة على واتساب',helpCall:'اتصل بنا',shareMsg:'أرسل طردك داخل العاصمة مع سائق حافلة: ',
+  /* رسائل الخادم التي تحتاج كلاماً أوضح */
+  errors:{
+    'بلغت الحد اليومي للطلبات.':'أرسلت 5 طلبات خلال 24 ساعة، وهذا هو الحد. أعد المحاولة غداً.',
+    'هذا الهاتف غير مربوط بحساب سائق. سجّل، أو ادخل برمز من الإدارة.':'هذا الهاتف غير مربوط بحساب سائق. سجّل كسائق، أو ادخل برمز من إدارة كوليكار.',
+    'لا يمكن الإلغاء بعد استلام السائق للطرد.':'أخذ السائق الطرد، فلم يعد الإلغاء ممكناً.',
+    'هذا الطرد لم يعد متاحاً.':'لم يعد هذا الطرد متاحاً: حجزه سائق آخر أو ألغاه المرسل.'}
+},
+fr:{
+  locale:'fr-FR',da:'DA',arrow:' → ',comma:', ',colon:' : ',other:'العربية',otherHref:'city.html',otherLang:'ar',
+  brand:'Kolicar',bar:'Dans Alger',toApp:'Retour à Kolicar',otherMine:'Mes colis entre wilayas',skip:'Aller au contenu',role:'Changer de rôle',back:'Retour',close:'Fermer',no:'Non, revenir',retry:'Réessayer',loading:'Chargement…',
+  today:h=>h,tomorrow:h=>h+' demain',yesterday:h=>h+' hier',other_day:(h,d)=>h+' le '+d,
+  closed:'Le service dans Alger n’est pas encore ouvert. Vous pouvez parcourir la page, mais aucune demande n’en part pour le moment. Les envois entre wilayas fonctionnent comme d’habitude.',
+  closedShort:'Les demandes sont désactivées jusqu’à l’ouverture officielle.',closedDriver:'Service pas encore ouvert : aucun colis avant l’ouverture officielle.',
+  offline:'Pas de connexion Internet. L’affichage n’est peut-être pas à jour.',
+  netErr:'Connexion impossible. Vérifiez Internet puis réessayez.',busy:'Un instant, l’opération précédente n’est pas terminée.',
+  noStore:'Impossible d’enregistrer cette demande sur votre téléphone. Avant de fermer la page, envoyez-vous les deux codes.',saveCodes:'Envoyer les codes à mon numéro',codesMsg:(code,a,b)=>'Kolicar '+code+'\nMon code : '+a+'\nCode du destinataire : '+b,
+  heroTitle:'Un colis urgent dans Alger ?',heroText:'Envoyez un petit colis avec un chauffeur de bus vérifié, sur sa ligne, pour '+PF+' en espèces.',
+  who:'Que voulez-vous faire ?',doorSend:'Envoyer un colis',doorSendText:'D’une commune à l’autre, suivi jusqu’à l’arrivée.',doorDrive:'Je suis chauffeur de bus',doorDriveText:'Transportez les colis de votre ligne et encaissez le prix.',
+  intercity:'Envoyer vers une autre wilaya ?',intercityHref:'fr.html',
+  tabs:{send:'Envoyer',mine:'Mes colis',help:'Aide',jobs:'Ma ligne',own:'Réservés',account:'Compte'},tabsLabel:'Rubriques',
+  sendTitle:'Où va votre colis ?',from:'De',to:'À',fromTodo:'Choisissez votre commune',toTodo:'Commune du destinataire',toWait:'D’abord votre commune',
+  pickFrom:'De quelle commune ?',pickTo:'Vers quelle commune ?',searchCommune:'Chercher une commune',searchCommunePh:'Commune…',
+  yes:'Desservies',no_:'Non desservies',noMatch:'Aucune commune d’Alger ne porte ce nom.',
+  whyNot:(a,b)=>b+' n’est pas accessible depuis '+a+' : aucune ligne du service ne les relie.',whyFrom:c=>'Aucune ligne du service ne dessert '+c+'.',
+  locate:'Me localiser',locNote:'Pour choisir votre commune ; rien n’est envoyé.',
+  outside:'Vous êtes hors d’Alger : le service n’est pas disponible ici.',nearest:c=>'Commune la plus proche : '+c+'. Modifiez-la si elle est incorrecte.',
+  noGeo:'Votre téléphone ne permet pas la localisation. Choisissez la commune.',locating:'Localisation…',geoFail:'Position introuvable. Autorisez la localisation ou choisissez la commune.',
+  via:n=>n>1?'Lignes directes :':'Ligne directe :',serves:n=>n>1?'Lignes qui les desservent :':'Ligne qui les dessert :',more:n=>'et '+frN(n,'autre','autres'),neighbours:'Communes voisines.',
+  avail:n=>frN(n,'chauffeur disponible maintenant','chauffeurs disponibles maintenant'),
+  noAvail:'Aucun chauffeur disponible pour l’instant. Demandez quand même : nous sommes alertés, et si personne ne prend le colis, la demande expire seule sans rien à payer.',
+  next:'Suivant',done:'Terminé',howTitle:'Comment ça marche ?',
+  how:['Vous demandez un chauffeur et choisissez le rendez-vous et qui paie.','Le chauffeur vient prendre le colis et vous lui donnez votre code.','Le destinataire vérifie le colis, puis donne son code au chauffeur.'],
+  howDriver:['Choisissez votre ligne, puis réservez un colis quand le bus est arrêté.','Rencontrez l’expéditeur, vérifiez le contenu, puis saisissez son code.','Remettez le colis au destinataire, puis saisissez son code.'],
+  steps:['Vous','Destinataire','Colis','Valider'],stepOf:(i,n)=>'Étape '+i+' sur '+n,
+  youTitle:'Où retrouver le chauffeur ?',spot:c=>'Lieu de rendez-vous : '+c,spotPh:'Exemple : arrêt Agha',spotHint:'Sur le trajet du bus, pas à domicile. Le plus simple : un terminus de la ligne.',
+  spots:['Station de bus','Devant la mairie','Devant la poste'],
+  sn:'Votre nom',sp:'Votre téléphone',spHint:'Le chauffeur vous appelle à ce numéro.',phonePh:'0555 12 34 56',
+  recvTitle:'Qui reçoit le colis ?',rn:'Nom du destinataire',rp:'Téléphone du destinataire',dropHint:'Le destinataire vient ici prendre le colis auprès du chauffeur.',
+  parcelTitle:'Que contient le colis ?',desc:'Contenu',descPh:'Exemple : un dossier',descs:['Documents','Clés','Vêtements','Livres','Pièces détachées'],
+  value:'Valeur du colis (facultatif)',compYes:v=>'En cas de perte ou de dégât, '+v+' remboursés en entier.',compNo:'Sans valeur déclarée : dommage prouvé remboursé jusqu’à '+UF+' seulement. Valeur maximale acceptée : '+MF+'.',
+  ban:'Interdits : argent, or, cartes bancaires, médicaments, armes, produits dangereux et tout article illégal.',weight:'De 50 g à 5 kg.',opened:'Le chauffeur vérifie le contenu avant de prendre le colis.',
+  payTitle:'Qui paie, et combien de temps attendre ?',payer:'Qui paie '+PF+' au chauffeur ?',payers:{sender:['Moi','en remettant le colis au chauffeur'],recipient:['Le destinataire','en recevant le colis. S’il ne le prend pas, c’est vous.']},
+  wait:'Combien de temps attendre un chauffeur ?',waits:{1:'1 heure',3:'3 heures',24:'24 heures'},waitHint:'Si personne ne prend le colis, la demande expire seule, sans rien à payer.',
+  review:'Vérifiez votre demande',edit:'Modifier',rMe:'Vous remettez le colis au chauffeur ici',rRecv:'Le destinataire le reçoit ici',rWhat:'Contenu',
+  terms:'Conditions d’utilisation',termsHref:'terms.fr.html#city',cash:'en espèces',create:'Demander un chauffeur',created:'Demande envoyée.',
+  eFrom:'Choisissez votre commune.',eTo:'Choisissez la commune du destinataire.',eReach:'Choisissez deux communes reliées par une ligne de bus.',eSpot:'Indiquez un lieu que le chauffeur connaît.',eName:'Indiquez le nom.',ePhone:'Indiquez un numéro de mobile correct, par exemple 0555123456.',eDesc:'Indiquez le contenu du colis.',eValue:'Valeur maximale acceptée : '+MF+'. Indiquez '+num(DECLARED_MAX)+' ou moins.',
+  stages:['Demandé','Réservé','En route','Arrivé'],
+  left:n=>n+' ne vient plus. Nous cherchons un autre chauffeur.',leftTook:' S’il a déjà pris votre colis, signalez un problème.',waitingT:'Nous cherchons un chauffeur',waitingP:t=>'Si personne ne prend le colis'+(t?' avant '+t:'')+', la demande expire seule, sans rien à payer.',comeBack:'Dès qu’un chauffeur réserve, son nom et l’heure du rendez-vous s’affichent ici. Revenez voir cette page de temps en temps.',
+  labelT:'Écrivez ceci sur le colis',copy:'Copier le texte',copied:'Texte copié.',copyFail:'La copie a échoué. Sélectionnez le texte.',
+  tellT:'Prévenez le destinataire',tellP:'Envoyez-lui le lieu et son code. Il donne le code au chauffeur en recevant le colis.',tellLateP:'Dites-lui que l’heure a changé. Son code reste le même.',stopP:'Si vous lui avez écrit, dites-lui de ne plus attendre.',tell:'Envoyer par WhatsApp',
+  tag:(code,sn,s,c,rn,ds,dc)=>'Kolicar '+code+'\nDe : '+sn+', '+s+', '+c+'\nÀ : '+rn+', '+ds+', '+dc,
+  acceptedT:n=>n+' arrive',acceptedP:(t,s)=>'Rendez-vous'+(t?' vers '+t:'')+' : '+s,
+  yourCode:'Votre code',yourCodeP:'Remettez d’abord le colis au chauffeur, puis dites-lui ce code : il le saisit devant vous. L’heure d’arrivée s’affichera ensuite ici : envoyez-la au destinataire.',checkPlate:'Vérifiez la plaque du bus :',
+  payNow:'Payez-lui '+PF+' en espèces.',payNot:'Ne lui payez rien : le destinataire paie '+PF+'.',
+  lateT:n=>n+' est en retard',lateP:(t,s,told)=>'Rendez-vous prévu à '+t+' : '+s+'. Appelez-le d’abord ; s’il ne vient pas, cherchez un autre chauffeur.'+(told?'':' S’il a pris le colis sans demander votre code, signalez un problème.'),another:'Chercher un autre chauffeur',
+  pickedT:'Votre colis est en route',pickedP:(t,s,c)=>'Arrivée'+(t?' vers '+t:'')+' : '+s+', '+c,
+  lateDropT:'Votre colis a du retard',lateDropP:t=>'Arrivée prévue à '+t+'. Appelez le chauffeur pour connaître la nouvelle heure.',
+  sendEta:'Envoyer l’heure et le code au destinataire',recvCode:'Code du destinataire',recvCodeP:'Le destinataire vérifie d’abord le colis, puis dit ce code au chauffeur.',
+  issueT:'Livraison impossible',
+  issueP:i=>({absent:'Appelez-le, ainsi que le chauffeur, pour fixer un autre rendez-vous le jour même. Sinon, le colis vous revient sous 24 heures.',shift:'Il livrera le lendemain ou vous rendra le colis. Appelez-le pour le savoir.',
+    bus:'Le chauffeur livrera le lendemain ou vous rendra le colis. Appelez-le pour le savoir.',refused:'Le colis vous revient. Appelez le chauffeur pour fixer le lieu.'})[i],
+  issueBack:'Si le chauffeur vous rend le colis : reprenez-le et vérifiez-le d’abord, puis dites-lui ce code. Si le colis est abîmé ou incomplet, demandez-lui de l’indiquer dans l’application avant de lui dire le code.',issueRefund:'S’il vous rend le colis pour ce motif, il vous rend aussi '+PF+'.',issueFree:'S’il vous rend le colis pour ce motif, vous ne payez rien.',issueOwe:'Si le colis vous revient, vous payez '+PF+' au chauffeur en le reprenant.',issueKeep:'Si le colis vous revient, le chauffeur ne vous rembourse pas le prix.',
+  issue:{absent:'Destinataire absent',shift:'Service du chauffeur terminé',bus:'Bus en panne',refused:'Refus du colis ou du paiement'},
+  deliveredT:'Colis arrivé',deliveredP:t=>'Reçu par le destinataire à '+t+'.',
+  reserveP:(back,told)=>'Le colis a été noté abîmé ou incomplet '+(back?'au retour':'à la livraison')+'.'+(told?'':' Signalez le problème pour que nous traitions le remboursement.'),
+  returnedT:'Le colis vous a été rendu',returnedP:'Le chauffeur a confirmé le retour avec votre code.',notBack:'Si vous n’avez pas le colis, touchez « Signaler un problème ».',
+  expiredT:'Aucun chauffeur trouvé',expiredP:'Le délai est écoulé et vous n’avez rien payé. Vous pouvez refaire la demande avec un délai de 24 heures.',
+  cancelledT:'Demande annulée',cancelledP:'Vous n’avez rien payé.',
+  again:'Refaire la demande',againSame:'Refaire le même envoi',
+  driver:'Chauffeur',verified:'Vérifié',lineWord:'Ligne',trust:p=>[p.rates&&'Note '+num(p.stars)+' sur 5 ('+num(p.rates)+' avis)',p.driverDone&&frN(p.driverDone,'colis livré','colis livrés')+' avec Kolicar'].filter(Boolean).join(', ')||'Son premier colis avec Kolicar',
+  call:'Appeler',wa:'WhatsApp',callDriver:'Appeler le chauffeur',
+  rateT:n=>'Comment était le chauffeur '+n+' ?',starOf:n=>n+' sur 5',rateSend:'Envoyer la note',rated:n=>'Votre note au chauffeur : '+n+' sur 5.',thanks:'Merci pour votre note.',
+  details:'Détails de la demande',dNo:'Numéro',dFrom:'De',dTo:'À',dRecv:'Destinataire',dWhat:'Contenu',dPay:'Paiement',dComp:'Remboursement',dAt:'Demandé',
+  paySender:PF+', par vous, en remettant le colis au chauffeur',payRecipient:PF+', par le destinataire, en recevant le colis',
+  declared:v=>'Valeur déclarée '+v+', remboursée en entier en cas de perte ou de dégât',undeclared:'Sans valeur déclarée : dommage prouvé remboursé jusqu’à '+UF,
+  options:'Autres options',
+  receiptRow:'Reçu du colis',receiptRowP:'À copier ou à envoyer au destinataire',complain:'Signaler un problème',complainP:'Réponse sous 7 jours ouvrables',
+  noShowRow:'Chercher un autre chauffeur',noShowRowP:'S’il n’est pas venu : votre demande retourne aux autres',cancelRow:'Annuler la demande',cancelRowP:'Possible avant que le chauffeur prenne le colis',
+  cancelT:'Annuler cette demande ?',cancelP1:'Aucun chauffeur ne viendra, et vous ne payez rien.',cancelP2:n=>n+' est en route vers vous. Appelez-le avant d’annuler.',cancelYes:'Annuler la demande',cancelled:'Demande annulée.',
+  noShowT:n=>n+' n’est pas venu ?',noShowP:'Sa réservation est annulée, votre demande retourne aux autres chauffeurs et le délai repart de zéro.',noShowYes:'Chercher un autre chauffeur',noShowDone:'Nous cherchons un autre chauffeur.',
+  complainT:'Quel est le problème ?',complainPh:'Exemple : colis arrivé ouvert et incomplet',complainHint:'Une seule réclamation par colis : décrivez tout en 300 caractères maximum. Réponse sous 7 jours ouvrables.',complainSend:'Envoyer la réclamation',claimed:'Réclamation reçue pour ce colis : nous vous répondons par téléphone sous 7 jours ouvrables.',eComplain:'Décrivez ce qui s’est passé.',
+  receiptT:'Reçu du colis',receipt:c=>'Reçu Kolicar n° '+c,receiptPicked:'Remis au chauffeur : ',receiptDone:'Reçu par le destinataire : ',receiptBack:'Colis rendu à l’expéditeur.',receiptValue:v=>'Valeur déclarée : '+v,receiptPrice:'Prix : '+PF,
+  driverLine:p=>'Chauffeur : '+p.driverName+'\nLigne '+p.line+', bus '+p.driverPlate,
+  recvMsg:(s,c)=>'Bonjour, je vous envoie un colis avec un chauffeur de bus, par Kolicar. Vous le prendrez auprès du chauffeur ici : '+s+' ('+c+'). Attendez mon deuxième message : il donnera l’heure d’arrivée.',
+  etaMsg:(p,t,c)=>'Bonjour, votre colis Kolicar est en route. Arrivée vers '+t+' : '+p.dropSpot+' ('+c+').\n'+STR.fr.driverLine(p),
+  lateMsg:(p,c)=>'Bonjour, votre colis est toujours avec le chauffeur et l’heure a changé. Je vous donnerai la nouvelle heure. Lieu : '+p.dropSpot+' ('+c+').\n'+STR.fr.driverLine(p),
+  stopMsg:'Bonjour, le colis dont je vous ai parlé n’arrivera pas. N’attendez pas le chauffeur, le code ne sert plus.',
+  codeMsg:(pin,pays)=>'\nVotre code : '+pin+'. Prenez d’abord le colis et vérifiez-le, puis '+(pays?'payez '+PF+' en espèces au chauffeur et donnez-lui le code.':'donnez le code au chauffeur. Ne lui payez rien : c’est moi qui paie.')+'\nSi le colis est abîmé ou incomplet, demandez au chauffeur de l’indiquer dans l’application avant de lui donner le code.',
+  about:'Bonjour, au sujet du colis Kolicar ',
+  unknown:'Ce colis n’est pas enregistré sur ce téléphone.',lost:'Nous ne trouvons plus ce colis.',toMine:'Mes colis',
+  mineTitle:'Mes colis',noMine:'Aucun colis pour le moment',noMineP:'Chaque colis envoyé apparaît ici avec son état et son code.',firstSend:'Envoyer un premier colis',older:'Précédents',toWho:n=>'pour '+n,
+  sWaiting:t=>'Recherche d’un chauffeur'+(t?' jusqu’à '+t:''),sAccepted:(n,t)=>n+' arrive vers '+t,sLate:'Le chauffeur est en retard',sPicked:t=>'En route, arrivée vers '+t,sLateDrop:'Le colis a du retard',sIssue:i=>'Livraison impossible : '+i,
+  sDelivered:'Arrivé',sRate:'Arrivé. Notez le chauffeur',sReturned:'Rendu',sExpired:'Aucun chauffeur trouvé',sCancelled:'Annulé',
+  gateT:'Transportez des colis sur votre ligne',gateP:'Seuls les chauffeurs acceptés par l’équipe Kolicar transportent des colis. Inscrivez-vous une fois, puis revenez ici depuis le même téléphone quand votre compte sera accepté.',gateForm:'Dans le formulaire, choisissez Alger et une wilaya voisine. Vous choisirez votre ligne de bus ici.',register:'S’inscrire comme chauffeur',registerHref:'fr.html#driver',openAccount:'Ouvrir le compte chauffeur',
+  lineT:'Quelle est la ligne de votre bus ?',searchLine:'Chercher une ligne',searchLinePh:'N° ou commune…',noLine:'Aucune ligne avec ce numéro ou ce nom.',ends:(a,b)=>a+' – '+b,through:'Passe par : ',
+  onLine:n=>'Ligne '+n,onLineP:'Vous êtes disponible tant que cette page est ouverte.',changeLine:'Changer de ligne',
+  safety:'Jamais de téléphone au volant : réservez quand le bus est arrêté.',refresh:'Actualiser',refreshed:'Liste à jour.',
+  noJobs:'Aucun colis sur votre ligne',noJobsP:'Un colis apparaît ici tout seul dès qu’une demande arrive sur votre ligne.',
+  earn:x=>'Vous gagnez '+x,commission:x=>'après la commission de '+x,jobSender:'L’expéditeur vous paie en remettant le colis',jobRecipient:'Le destinataire vous paie en recevant le colis',jobUntil:t=>'Expire à '+t,
+  takeAt:s=>'À prendre : '+s,giveAt:s=>'À remettre : '+s,tookAt:s=>'Pris ici : '+s,
+  take:'Réserver ce colis',takeT:'Quand arrivez-vous au rendez-vous ?',takeP:s=>'Rendez-vous : '+s,etas:{15:'15 minutes',30:'30 minutes',60:'1 heure',120:'2 heures'},taken:'Colis réservé. Appelez l’expéditeur maintenant pour le prévenir.',
+  full:x=>'Plafond de commissions atteint ('+x+'). Payez l’équipe Kolicar pour réserver à nouveau.',
+  ownTitle:'Colis réservés',noOwn:'Aucun colis réservé pour le moment',noOwnP:'Choisissez un colis de votre ligne.',toJobs:'Ma ligne',ownStages:['Expéditeur','Destinataire'],senderWord:'Expéditeur',callSender:'Appeler l’expéditeur',commissionWord:'Commission',
+  goTake:n=>'Prenez le colis '+de(n),goGive:n=>'Remettez le colis à '+n,goBack:n=>'Rendez le colis à '+n,
+  dueAt:t=>'Rendez-vous vers '+t,dueLate:t=>'Heure dépassée ('+t+'). Appelez maintenant.',
+  cashSender:'Encaissez '+PF+' en espèces.',cashSenderNot:'Ne demandez pas d’argent : le destinataire paie.',cashRecv:'Encaissez '+PF+' en espèces après sa vérification, avant de demander le code.',cashRecvNot:'Ne demandez pas d’argent : l’expéditeur a payé.',
+  took:'J’ai pris le colis',gave:'J’ai remis le colis',gaveAfter:'Remis au destinataire',cant:'Livraison impossible',returned:'J’ai rendu le colis',dropRow:'Annuler la réservation',changeWhy:'Changer le motif',
+  dropT:'Annuler la réservation ?',dropP:'Le colis retourne dans la liste pour un autre chauffeur. Appelez l’expéditeur pour le prévenir.',dropYes:'Annuler la réservation',dropped:'Réservation annulée.',
+  gone:n=>'Réservation annulée (colis '+de(n)+') : par l’expéditeur, ou après 3 heures sans prise du colis.',okay:'Compris',
+  tookT:n=>'Prendre le colis '+de(n),gaveT:n=>'Remettre le colis à '+n,returnT:n=>'Rendre le colis à '+n,
+  chkOpen:d=>'Vérifiez le contenu : '+d+'. Ne lisez pas les papiers.',chkBan:'Refusez les interdits : argent, or, médicaments, produits dangereux.',chkSee:'Laissez le destinataire vérifier le colis.',chkBack:'Rendez-lui le colis et laissez-le vérifier.',
+  backRefund:'Rendez-lui '+PF+'.',backKeep:'Ne lui remboursez pas le prix.',backFree:'Ne lui demandez pas d’argent.',
+  pinSender:'Code de l’expéditeur',pinRecv:'Code du destinataire',pinHint:'Demandez-le-lui : 4 chiffres.',ePin:'Saisissez les 4 chiffres du code.',etaQ:'Quand serez-vous au rendez-vous du destinataire ?',eEta:'Choisissez l’heure d’arrivée.',
+  reserve:{gave:'Le destinataire dit que le colis est abîmé ou incomplet',returned:'L’expéditeur dit que le colis est abîmé ou incomplet'},tookOk:'Le colis est avec vous. Bonne route.',gaveOk:'Colis remis. Merci à vous.',returnedOk:'Colis rendu à l’expéditeur.',
+  wrongPin:n=>'Code incorrect. Il vous reste '+frN(n,'essai','essais')+'.',
+  locked:{took:()=>'Colis bloqué après 5 codes incorrects. Ne le prenez pas : annulez la réservation ou contactez l’équipe Kolicar.',
+    gave:i=>'Code du destinataire bloqué après 5 essais. '+(i?'Rendez le colis à l’expéditeur':'Touchez « Livraison impossible » pour rendre le colis à l’expéditeur')+', ou contactez l’équipe Kolicar.',
+    returned:()=>'Code de l’expéditeur bloqué après 5 essais. Gardez le colis et contactez l’équipe Kolicar.'},
+  cantT:'Pourquoi la livraison est-elle impossible ?',cantP:'Ne confiez le colis à personne d’autre et ne le laissez pas dans le bus.',
+  cantWhy:rec=>({absent:['Destinataire absent','Appelez-le pour fixer un autre rendez-vous le jour même, sinon rendez le colis à l’expéditeur sous 24 heures.'],shift:['Mon service est terminé','Livrez le lendemain ou rendez le colis à l’expéditeur.'+(rec?'':' En cas de retour, vous lui rendez '+PF+'.')],
+    bus:['Bus en panne','Livrez le lendemain ou rendez le colis à l’expéditeur.'+(rec?'':' En cas de retour, vous lui rendez '+PF+'.')],refused:['Refus du colis ou du paiement','Rendez le colis à l’expéditeur. Appelez-le pour fixer le lieu.']}),
+  reported:'Motif enregistré. Appelez l’expéditeur maintenant pour le prévenir.',said:i=>'Signalé : '+i,
+  driverMsg:'Bonjour, je suis le chauffeur Kolicar, au sujet du colis ',
+  comingS:(code,t,s)=>'Bonjour, je suis le chauffeur Kolicar. J’ai réservé votre colis '+code+' et j’arrive vers '+t+' : '+s+'.',
+  comingR:(code,t,s)=>'Bonjour, je suis le chauffeur Kolicar. J’ai un colis pour vous ('+code+') et j’arrive vers '+t+' : '+s+'.',
+  accT:'Mon compte',due:'Commissions à régler',dueP:x=>'À '+x+', les réservations s’arrêtent jusqu’au règlement.',delivered:'Colis livrés',rating:'Votre note',ratingV:r=>r.rates?num(r.stars)+' sur 5 ('+num(r.rates)+' avis)':'Pas encore de note',myLine:'Votre ligne',
+  helpT:'Aide',
+  qa:[
+    ['Quel prix, et qui paie ?',[PF+' en espèces, payés par l’expéditeur en remettant le colis ou par le destinataire en le recevant, au choix de l’expéditeur.']],
+    ['Quand le colis arrive-t-il ?',['Le jour où le chauffeur le prend, au plus tard le lendemain. L’heure prévue est sur la page du colis.']],
+    ['Le chauffeur n’est pas venu',['Touchez « Chercher un autre chauffeur » sur la page du colis. Une réservation sans prise du colis après 3 heures est annulée toute seule.']],
+    ['Le destinataire est en retard ou absent',['Il fixe un autre rendez-vous avec le chauffeur le jour même, sinon le colis revient à l’expéditeur sous 24 heures, sans remboursement du prix.','Si le prix n’est pas encore payé, l’expéditeur le paie en reprenant le colis.']],
+    ['Fin de service du chauffeur ou bus en panne',['Le chauffeur livre le lendemain ou rend le colis. S’il le rend pour ce motif, il rend le prix s’il a été payé ; sinon, personne ne paie.']],
+    ['Le destinataire refuse le colis ou le paiement',['Le colis revient à l’expéditeur. Si le prix n’est pas encore payé, l’expéditeur le paie en reprenant le colis. S’il est déjà payé, le chauffeur ne le rembourse pas.','Refus pour dégât ou manque : l’expéditeur ne dit pas son code avant que le chauffeur ait indiqué le problème dans l’application. L’expéditeur touche ensuite « Signaler un problème ».']],
+    ['Colis perdu, abîmé ou incomplet',['Le destinataire ne donne pas son code avant que le chauffeur ait indiqué dans l’application que le colis est abîmé ou incomplet. Si le code est donné avant, le colis n’est plus remboursé.','L’expéditeur touche ensuite « Signaler un problème » sur la page du colis. Réponse sous 7 jours ouvrables.','La valeur déclarée est remboursée en entier (jusqu’à '+MF+'), ou le dommage prouvé jusqu’à '+UF+' sans déclaration.','Remboursement et reçu : uniquement pour les demandes faites dans l’application.']],
+    ['Que ne peut-on pas envoyer ?',['De 50 g à 5 kg.','Interdits : argent, or et métaux précieux, cartes bancaires, médicaments, stupéfiants, armes, explosifs, produits dangereux et tout article illégal.']],
+    ['Pourquoi faire confiance au chauffeur ?',['Seuls les chauffeurs acceptés par l’équipe Kolicar transportent des colis.','Vous voyez son nom, la plaque du bus, sa note et son heure d’arrivée ; la remise exige un code.']]],
+  qaDriver:[
+    ['Combien je gagne, et quelle commission ?',['Vous encaissez le prix entier en espèces, et vous devez une commission à Kolicar. Votre gain est affiché sur chaque colis avant la réservation.','La commission est due dès que vous prenez le colis, même si vous le rendez ensuite.','Les commissions s’ajoutent dans « Compte ». Au plafond indiqué, les réservations s’arrêtent jusqu’au règlement à l’équipe Kolicar.']],
+    ['L’expéditeur n’est pas venu, ou le colis est interdit',['Appelez-le d’abord. S’il ne vient pas, ou si le contenu est interdit, ne prenez pas le colis et touchez « Annuler la réservation ».','Une réservation sans prise du colis après 3 heures est annulée toute seule.']],
+    ['Le destinataire n’est pas venu',['Appelez-le pour fixer un autre rendez-vous le jour même. Sinon, touchez « Livraison impossible » et rendez le colis à l’expéditeur sous 24 heures.','Si vous n’êtes pas encore payé, l’expéditeur vous paie en reprenant le colis. S’il vous a déjà payé, vous ne remboursez pas le prix.','Ne le confiez à personne d’autre et ne le laissez pas dans le bus.']],
+    ['Mon service est terminé ou le bus est en panne',['Touchez « Livraison impossible », puis livrez le lendemain ou rendez le colis à l’expéditeur.','Si vous le rendez pour ce motif et que l’expéditeur vous a payé, vous lui rendez le prix. Si personne ne vous a payé, ne lui demandez pas d’argent.']],
+    ['Le destinataire refuse le colis ou le paiement',['Touchez « Livraison impossible » et rendez le colis à l’expéditeur.','Si vous n’êtes pas encore payé, l’expéditeur vous paie en reprenant le colis. S’il vous a déjà payé, vous ne remboursez pas le prix.']],
+    ['Colis abîmé ou incomplet',['Si le destinataire le dit, cochez « Le destinataire dit que le colis est abîmé ou incomplet » avant de saisir son code. L’expéditeur prévient ensuite Kolicar.','Au retour du colis : si l’expéditeur le dit, cochez la même case avant de saisir son code.']],
+    ['Le code est refusé',['Faites-le relire : l’expéditeur le trouve sur la page du colis, le destinataire dans le message de l’expéditeur. Après 5 essais incorrects, le colis est bloqué.']],
+    ['Que dois-je refuser ?',['Ce qui ne correspond pas à la description, et ce qui dépasse 5 kg.','Interdits : argent, or et métaux précieux, cartes bancaires, médicaments, stupéfiants, armes, explosifs, produits dangereux et tout article illégal.']]],
+  textSize:'Taille du texte',sizeN:'Normale',sizeB:'Grande',share:'Partager sur WhatsApp',helpCall:'Nous appeler',shareMsg:'Envoyez votre colis dans Alger avec un chauffeur de bus : ',
+  /* رسائل الخادم بالعربية، تترجم هنا */
+  errors:{
+    'إجراء غير معروف.':'Action inconnue.','الخدمة لم تُفتح بعد.':'Le service n’est pas encore ouvert.','غير ممكن الوصول إلى هذه البلدية.':'Cette commune n’est pas desservie.',
+    'اكتب ما يحتويه الطرد.':'Indiquez le contenu du colis.','اكتب مكان اللقاء في البلديتين.':'Indiquez le rendez-vous dans les deux communes.','اكتب اسم المرسل واسم المستلم.':'Indiquez les deux noms.',
+    'رقم الهاتف غير صحيح. مثال: 0555123456':'Numéro incorrect. Exemple : 0555123456','بلغت الحد اليومي للطلبات.':'Limite atteinte : 5 demandes en 24 heures. Réessayez demain.','الطلبات كثيرة الآن. حاول لاحقاً.':'Trop de demandes. Réessayez plus tard.',
+    'لا يمكن الإلغاء بعد استلام السائق للطرد.':'Annulation impossible : le chauffeur a déjà le colis.','اكتب شكواك.':'Écrivez votre réclamation.','وصلتنا شكواك على هذا الطرد من قبل.':'Votre réclamation a déjà été reçue.',
+    'لا يمكن التقييم الآن.':'Notation impossible pour le moment.','اختر من 1 إلى 5.':'Choisissez de 1 à 5.','هذا الطرد لم يعد متاحاً.':'Ce colis n’est plus disponible : un autre chauffeur l’a réservé ou l’expéditeur l’a annulé.','هذا الطرد ليس على خطك.':'Ce colis n’est pas sur votre ligne.',
+    'بلغت الحد الأقصى للعمولات المستحقة. سدّد أولاً.':'Plafond de commissions atteint. Réglez d’abord.','اختر وقت الوصول.':'Choisissez le délai d’arrivée.','لا يمكن إلغاء الحجز.':'Impossible d’annuler la réservation.',
+    'حالة هذا الطرد تغيّرت.':'L’état de ce colis a changé.','اختر السبب.':'Choisissez le motif.','بلّغ عن تعذر التسليم أولاً.':'Signalez d’abord la livraison impossible.',
+    'الخادم مشغول الآن. أعد المحاولة بعد لحظات.':'Serveur occupé. Réessayez dans un instant.','لم نجد هذا الطرد.':'Colis introuvable.','هذا الطلب ليس طلبك.':'Cette demande n’est pas la vôtre.',
+    'هذا الهاتف غير مربوط بحساب سائق. سجّل، أو ادخل برمز من الإدارة.':'Ce téléphone n’est lié à aucun compte chauffeur. Inscrivez-vous, ou entrez avec un code de l’équipe Kolicar.','حسابك غير مفعّل بعد.':'Votre compte n’est pas encore activé.'}
+}};
+const S=STR[LANG];
+
+/* ===== أدوات ===== */
+const OPEN=!!window.CITY.open,cn=i=>(C[i]||[''])[0];
+const near=C.map(()=>new Set());
+ADJ.forEach(p=>{const [a,b]=p.split('-').map(Number);near[a].add(b);near[b].add(a)});
+const linesBoth=(a,b)=>Object.keys(LINES).filter(n=>LINES[n].includes(a)&&LINES[n].includes(b));
+/* متاحة: يمر خط على البلديتين أو هما متجاورتان، ويصل إليهما معاً خط من خطوط الخدمة */
+const pilot=window.CITY.pilot||[],covers=(n,c)=>LINES[n].includes(c)||LINES[n].some(x=>near[x].has(c));
+const lineList=Object.keys(LINES).filter(n=>!pilot.length||pilot.includes(n)).sort((a,b)=>a-b);
+const reachable=(a,b)=>a!==b&&(near[a].has(b)||linesBoth(a,b).length>0)&&lineList.some(n=>covers(n,a)&&covers(n,b));
+const order=C.map((c,i)=>i).sort((a,b)=>cn(a).localeCompare(cn(b),LANG));
+
+/* إن امتلأت ذاكرة الهاتف أو مُنع الحفظ يبقى كل شيء في الصفحة نفسها، وننبه المرسل إلى رمزيه */
+const MEM={};
+const read=(k,d)=>{try{return JSON.parse(k in MEM?MEM[k]:localStorage.getItem(k))||d}catch(e){return d}};
+const write=(k,v)=>{const s=JSON.stringify(v);try{localStorage.setItem(k,s);delete MEM[k]}catch(e){MEM[k]=s}};
+const mineKeys=()=>read('kolicar.city.mine',[]),keyOf=code=>mineKeys().find(k=>k.code===code);
+/* حساب السائق هو نفسه حسابه في التطبيق الرئيسي */
+const account=()=>{const m=read('kolicar.pilot.me',{});return m.driverId&&m.key?{driverId:m.driverId,key:m.key}:null};
+
+const has=x=>x!==undefined&&x!==null&&x!=='';
+const latin=s=>String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const digits=s=>latin(s).replace(/\D/g,'');
+const phoneOf=s=>{const d=digits(s).replace(/^(00213|213)/,'');return d.length===9&&d[0]!=='0'?'0'+d:d};
+const phoneOk=s=>/^0[5-7]\d{8}$/.test(phoneOf(s));
+const showPhone=s=>{const d=phoneOf(s);return d.length===10?d.replace(/^(\d{4})(\d\d)(\d\d)(\d\d)$/,'$1 $2 $3 $4'):String(s||'')};
+/* «1500,00» هي 1500، لا 150000 */
+const amountOf=s=>parseInt(digits(latin(s).replace(/[.,،٫]\d{1,2}\D*$/,'')),10)||0;
+const money=n=>num(n)+'\u00a0'+S.da;
+/* للبحث: أ إ آ = ا، ة = ه، ى = ي، ودون حركات أو علامات فرنسية */
+const norm=s=>latin(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064B-\u065F\u0670]/g,'').replace(/ٱ/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[’'\-\s]+/g,' ').trim();
+
+/* الوقت كما يقوله الناس: 15:40، أو 15:40 غداً */
+const hour=t=>new Date(t).toLocaleTimeString(S.locale,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const day=t=>new Date(t).toLocaleDateString(S.locale,{day:'numeric',month:'long'});
+const stamp=t=>new Date(t).toLocaleString(S.locale,{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const dayNo=t=>{const d=new Date(t);return Math.round(new Date(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+function at(t){
+  if(!t)return '';
+  const k=dayNo(t)-dayNo(Date.now()),s=hour(t);
+  return k===0?S.today(s):k===1?S.tomorrow(s):k===-1?S.yesterday(s):S.other_day(s,day(t));
+}
+
+/* قالب آمن: كل قيمة تُكتب نصاً ولا تُنفَّذ، إلا ما بُني بالقالب نفسه */
+class Html{constructor(s){this.s=s}}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const put=v=>!has(v)||v===false?'':v instanceof Html?v.s:Array.isArray(v)?v.map(put).join(''):esc(v);
+const h=(t,...v)=>new Html(t.reduce((a,x,i)=>a+put(v[i-1])+x));
+
+/* ===== الرسوم ===== */
+const ICON={
+  box:'<path d="M3 7.5 12 3l9 4.5-9 4.5-9-4.5Z"/><path d="M3 7.5v9L12 21l9-4.5v-9"/><path d="M12 12v9"/>',
+  list:'<path d="M4 6.5h16V10a2 2 0 0 0 0 4v3.5H4V14a2 2 0 0 0 0-4V6.5Z"/><path d="M9.5 6.5v11"/>',
+  help:'<circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.7a2.5 2.5 0 1 1 3.7 2.2c-.8.5-1.2 1-1.2 1.8M12 16.6v.1"/>',
+  bus:'<rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M3 10.5h18"/><path d="M9 4v6.5M15 4v6.5"/><circle cx="7.5" cy="19.2" r="1.6"/><circle cx="16.5" cy="19.2" r="1.6"/>',
+  carry:'<path d="M4.5 9h15l-1 11h-13l-1-11Z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/>',
+  wallet:'<path d="M4 7.5h14.5A1.5 1.5 0 0 1 20 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-11Z"/><path d="M4 7.5 15.5 4v3.5"/><circle cx="16" cy="13.75" r="1.25"/>',
+  pin:'<path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  search:'<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
+  phone:'<path d="M5.5 4h3.2l1.8 4.6-2.3 1.4a11.5 11.5 0 0 0 5.8 5.8l1.4-2.3 4.6 1.8v3.2a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 3.5 6.1 2 2 0 0 1 5.5 4Z"/>',
+  chat:'<path d="M12 3.6a8.3 8.3 0 0 0-7.1 12.6L3.8 20.2l4.1-1A8.3 8.3 0 1 0 12 3.6Z"/><path d="M9.2 8.9c-.4 2.6 3.2 6.2 5.9 5.8"/>',
+  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  cash:'<rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.4"/><path d="M6.3 12h.1M17.6 12h.1"/>',
+  warn:'<path d="M12 4 2.8 19.5h18.4L12 4Z"/><path d="M12 10v4.2M12 16.9v.1"/>',
+  back:'<path d="m9 5 7 7-7 7"/>',
+  chev:'<path d="m15 5-7 7 7 7"/>',
+  down:'<path d="m6 9 6 6 6-6"/>',
+  x:'<path d="M6 6l12 12M18 6 6 18"/>',
+  copy:'<rect x="8.5" y="8.5" width="11" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+  star:'<path d="m12 3.8 2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8L12 3.8Z"/>',
+  locate:'<circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/>',
+  doc:'<path d="M6 3.5h12v17l-2.4-1.6-2.4 1.6-2.4-1.6-2.4 1.6L6 18.9V3.5Z"/><path d="M9.5 8.5h5M9.5 12.5h5"/>',
+  swap:'<path d="M4 9h14l-3.5-3.5M20 15H6l3.5 3.5"/>',
+  cancel:'<circle cx="12" cy="12" r="8.5"/><path d="m9 9 6 6M15 9l-6 6"/>',
+  refresh:'<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L19.5 9"/><path d="M19.5 4.5V9H15"/>',
+  globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.3 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.3-3.9-8.5S9.4 5.9 12 3.5Z"/>',
+  share:'<path d="M12 3.5v11"/><path d="m8 7.5 4-4 4 4"/><path d="M8 10.5H6.5A1.5 1.5 0 0 0 5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7a1.5 1.5 0 0 0-1.5-1.5H16"/>',
+  user:'<circle cx="12" cy="8.2" r="3.7"/><path d="M4.8 20c.9-3.7 3.6-5.6 7.2-5.6s6.3 1.9 7.2 5.6"/>'
+};
+const ic=(n,c='')=>new Html(`<svg viewBox="0 0 24 24" class="ic ${c}" aria-hidden="true">${ICON[n]}</svg>`);
+/* شعار كوليكار: طرد بجناحين. نسخة فاتحة للخلفية الكحلية */
+const logo=white=>{
+  const [a,b,c,top,left,right]=white?['#FFFFFF','#D6E4FF','#AEC8FF','#B4CEFF','#6C9AF8','#4479EC']:['#7EA7F6','#A3C1F9','#C6D9FC','#7CA6F4','#3A74E4','#2253C4'];
+  const wing=`<path d="M41 47C31 31 19 22 4 18 12 29 23 42 37 55Z" fill="${a}"/><path d="M39 55C28 43 16 37 2 36 11 44 22 53 36 62Z" fill="${b}"/><path d="M38 63C29 56 19 53 8 54 16 59 25 63 36 69Z" fill="${c}"/>`;
+  return new Html(`<svg class="logo" viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(0 4)">${wing}<g transform="matrix(-1 0 0 1 120 0)">${wing}</g><g stroke-linejoin="round" stroke-width="2.4"><path d="M60 30 88 43 60 56 32 43Z" fill="${top}" stroke="${top}"/><path d="M32 43 60 56 60 88 32 75Z" fill="${left}" stroke="${left}"/><path d="M60 56 88 43 88 75 60 88Z" fill="${right}" stroke="${right}"/><path d="M41.5 38.6 50 34.6 78 47.6 69.5 51.6Z" fill="#F6BC4A"/><path d="M69.5 51.6 78 47.6 78 61 69.5 65Z" fill="#E0A024"/></g></g></svg>`);
+};
+/* الحافلة الصغيرة تتجه يساراً، ويعكسها CSS في الصفحة الفرنسية */
+const BUS=new Html('<svg viewBox="0 0 44 32" aria-hidden="true"><path d="M6.5 4h31A4.5 4.5 0 0 1 42 8.500V23a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3v-6.500l1.400-9A4 4 0 0 1 6.500 4Z" fill="#F0B23A"/><path d="M6.300 8H12v8H4.700l1-6.500A1.600 1.600 0 0 1 6.300 8ZM14.500 8h6.500v8h-6.500ZM23.500 8H30v8h-6.500ZM32.500 8h5.200c.8 0 1.300.5 1.300 1.300V16h-6.500Z" fill="#0C1F4A"/><path d="M2 20.500h40" stroke="#C98912" stroke-width="1.600"/><circle cx="11.500" cy="26" r="4.200" fill="#14213F"/><circle cx="11.500" cy="26" r="1.600" fill="#fff"/><circle cx="32.500" cy="26" r="4.200" fill="#14213F"/><circle cx="32.500" cy="26" r="1.600" fill="#fff"/></svg>');
+const busline=(labels,i,key,quiet)=>h`<div class="busline" style="--n:${labels.length};--i:${i}" data-bus="${key}" data-i="${i}"${quiet&&h` aria-hidden="true"`}><div class="rail"><i></i></div><div class="bus">${BUS}</div><ol>${labels.map((t,j)=>h`<li class="${j<i?'done':j===i?'at':''}"${j===i&&h` aria-current="step"`}>${t}</li>`)}</ol></div>`;
+
+/* ===== قطع مشتركة ===== */
+const trip=p=>cn(p.from)+S.arrow+cn(p.to);
+const pickAt=p=>p.pickSpot+S.comma+cn(p.from),dropAt=p=>p.dropSpot+S.comma+cn(p.to);
+const route=p=>h`<div class="route"><i class="dot o"></i><b>${cn(p.from)}</b><span class="to"><span class="sr">${S.to}</span><span class="dash" aria-hidden="true"></span><i class="dot d"></i><b>${cn(p.to)}</b></span></div>`;
+const li=(icon,text)=>h`<li>${ic(icon)}<span>${text}</span></li>`;
+const plate=t=>h`<span class="plate">${t}</span>`;
+const waLink=(phone,text)=>'https://wa.me/'+(phone?'213'+phoneOf(phone).slice(1):'')+'?text='+encodeURIComponent(text);
+const callBtn=(phone,label,cls='sm call')=>h`<a class="btn ${cls}" href="tel:${phoneOf(phone)}">${ic('phone')}${label||S.call}</a>`;
+const waBtn=(phone,text,label,cls='sm wa')=>h`<a class="btn ${cls}" href="${waLink(phone,text)}" target="_blank" rel="noopener">${ic('chat')}${label||S.wa}</a>`;
+const rowBtn=(act,icon,title,text,cls='')=>h`<button type="button" class="row ${cls}" data-act="${act}">${ic(icon)}<span><b>${title}</b>${text&&h`<small>${text}</small>`}</span></button>`;
+const howCard=list=>h`<section class="card"><h2>${S.howTitle}</h2><ol class="how">${list.map(t=>h`<li>${t}</li>`)}</ol></section>`;
+const closedBox=text=>!OPEN&&h`<div class="warnbox">${ic('warn')}<span>${text}</span></div>`;
+const skel=()=>h`<div class="skel" role="status"><span class="sr">${S.loading}</span><i></i><i></i></div>`;
+const failed=(text,more)=>h`<section class="card"><p class="errbox" role="alert">${text}</p><button type="button" class="btn" data-act="retry">${ic('refresh')}${S.retry}</button>${more}</section>`;
+const radio=(name,value,on,title,small)=>h`<label class="opt"><input type="radio" name="${name}" id="${name}-${value}" value="${value}"${on&&h` checked`}><span><b>${title}</b>${small&&h`<small>${small}</small>`}</span></label>`;
+const errLine=id=>h`<p class="err" id="${id}-e" role="alert"></p>`;
+const compText=v=>v?S.declared(money(v)):S.undeclared;
+/* رقم التواصل يظهر فقط إذا كُتب رقم حقيقي في config.js */
+const helpPhone=()=>{const p=String((window.KOLICAR||{}).phone||'');return digits(p).length>=9?p:''};
+const teamBtn=()=>helpPhone()&&callBtn(helpPhone(),S.helpCall);
+/* «لا نتيجة» تحت البحث: مكانها ثابت، فيقرؤها قارئ الشاشة حين تمتلئ */
+const noMatch=text=>h`<p class="hint" id="nomatch" role="status" data-t="${text}"></p>`;
+
+/* ===== ما تعرفه الصفحة الآن ===== */
+const G={role:'',name:'start',arg:'',edit:'',sheet:null,stars:0,offline:false,
+  shown:0,sending:false,acting:false,                    /* متى ظهرت هذه الشاشة، وهل يُرسل طلب أو فعل الآن */
+  claims:read('kolicar.city.claims',{}),was:null,gone:read('kolicar.city.gone',[]),    /* شكوى لم تُرسل بعد، الطلب قبل «تعديل»، حجوزات أُلغيت دون علم السائق */
+  from:'',   /* من أي شاشة فُتحت صفحة الطرد */
+  mine:read('kolicar.city.seen',[]),mineAt:0,mineErr:'',mineN:0,
+  jobs:null,jobsAt:0,jobsErr:null,jobsN:0,line:read('kolicar.city.line',''),avail:{}};
+G.line=lineList.includes(String(G.line))?String(G.line):'';
+/* طرود السائق كما كانت آخر مرة: يراها ولو انقطع الإنترنت، ما دام الحساب نفسه */
+{const r=read('kolicar.city.run',{}),a=account();if((r.jobs||{}).mine&&a&&a.driverId===r.id)G.jobs=r.jobs;else if(r.jobs)write('kolicar.city.run',{})}
+/* مسودة الطلب محفوظة على الهاتف، فلا يضيع ما كُتب */
+let D=read('kolicar.city.draft',{});
+{const me=read('kolicar.city.me',{});D.sn=D.sn||me.sn||'';D.sp=D.sp||me.sp||'';['from','to'].forEach(f=>{if(has(D[f])&&!C[D[f]])D[f]=''})}
+const saveDraft=()=>write('kolicar.city.draft',D);
+const LIVE=['waiting','accepted','picked'],isLive=p=>LIVE.includes(p.status);
+const isLate=p=>p.status==='accepted'&&p.pickEta&&Date.now()>p.pickEta+9e5;
+const isLateDrop=p=>p.status==='picked'&&!p.issue&&p.dropEta&&Date.now()>p.dropEta+9e5;
+
+/* ===== الخادم ===== */
+let working=0;
+function busyBar(n){working=Math.max(0,working+n);$('busy').hidden=!working}
+function online(ok){if(G.offline===!ok)return;G.offline=!ok;$('note').hidden=ok;$('note').textContent=ok?'':S.offline}
+async function api(action,p,quiet){
+  if(!OPEN)return {ok:false,error:S.closedShort};      /* جزء الخادم لا يعمل قبل فتح الخدمة: لا نسأله عن شيء */
+  if(!quiet)busyBar(1);
+  const stop=new AbortController(),t=setTimeout(()=>stop.abort(),60000);
+  try{
+    const r=await fetch((window.KOLICAR||{}).api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,p}),signal:stop.signal});
+    const j=await r.json();
+    online(true);
+    if(!j.ok){j.raw=j.error;j.error=S.errors[j.error]||j.error}
+    return j;
+  }catch(e){online(false);return {ok:false,net:true,error:S.netErr}}
+  finally{clearTimeout(t);if(!quiet)busyBar(-1)}
+}
+const sender=(action,code,more)=>api(action,{code,pickPin:(keyOf(code)||{}).pickPin,...more});
+const driver=(action,more,quiet)=>api(action,{...account(),...more},quiet);
+
+/* الجواب الذي سبقه طلب أحدث منه لا يُعرض */
+async function loadMine(quiet){
+  const keys=mineKeys(),n=++G.mineN;
+  if(!keys.length){G.mine=[];G.mineAt=Date.now();return}
+  const r=await api('cityMine',{mine:keys.map(k=>({code:k.code,pickPin:k.pickPin}))},quiet);
+  if(n!==G.mineN)return;
+  if(!r.ok){G.mineErr=r.error;return}
+  const old=G.mine;
+  G.mineErr='';G.mineAt=Date.now();G.mine=r.result.items;
+  /* كان السائق قادماً ثم لم يعد: الخادم ينسى اسمه، فنحفظه هنا حتى يحجز غيره */
+  G.mine.forEach(p=>{const o=old.find(x=>x.code===p.code)||{};if(!p.driverName)p.left=o.status==='accepted'?o.driverName:o.left});
+  write('kolicar.city.seen',G.mine);
+  if(!quiet||G.role!=='s')return;
+  const news=G.mine.find(p=>{const o=old.find(x=>x.code===p.code);return o&&(o.status!==p.status||o.issue!==p.issue)});
+  if(news)toast((here()==='p/'+news.code?'':news.desc+S.colon)+state(news)[0]);
+}
+async function loadJobs(quiet){
+  const n=++G.jobsN,r=await driver('cityJobs',{line:G.line},quiet);
+  if(n!==G.jobsN)return r;
+  if(!r.ok){
+    G.jobsErr=r;
+    if(NO_ACCOUNT.includes(r.raw)){G.jobs=null;write('kolicar.city.run',{})}
+    return r;
+  }
+  G.jobs=r.result;G.jobsErr=null;G.jobsAt=Date.now();
+  missed();
+  return r;
+}
+/* ما مع السائق محفوظ على هاتفه: يراه دون إنترنت، ونعرف منه أي حجز اختفى.
+   drop: ما ألغاه بنفسه. قد يضيع الجواب، فيبقى معروفاً حتى نرى القائمة الجديدة من الخادم */
+const dropped=()=>read('kolicar.city.run',{}).drop||[];
+const keep=drop=>{if(G.jobs)write('kolicar.city.run',{id:(account()||{}).driverId,drop,jobs:{...G.jobs,open:null}})};
+/* حجز اختفى ولم يلغه السائق بنفسه: نخبره، ولو كانت الصفحة مغلقة حين أُلغي */
+function missed(){
+  const old=read('kolicar.city.run',{});
+  if(old.jobs&&old.id===(account()||{}).driverId)old.jobs.mine.filter(p=>p.status==='accepted'&&!(old.drop||[]).includes(p.code)&&!own(p.code)).forEach(p=>{G.gone.push(p.senderName);toast(S.gone(p.senderName))});
+  keep();write('kolicar.city.gone',G.gone);
+}
+async function loadAvail(){
+  if(!OPEN||!has(D.from)||!has(D.to)||!reachable(+D.from,+D.to))return;
+  const key=D.from+'-'+D.to;
+  if(G.avail.key===key&&Date.now()-G.avail.t<6e4)return;
+  const r=await api('cityDrivers',{from:+D.from,to:+D.to},true);
+  if(!r.ok||key!==D.from+'-'+D.to)return;
+  G.avail={key,count:r.result.count,t:Date.now()};
+  if($('avail'))$('avail').innerHTML=availText().s;
+}
+
+/* ===== المرسل ===== */
+/* حالة الطرد في سطر واحد، مع لونها */
+function state(p){
+  if(p.status==='waiting')return p.left?[S.left(p.left),'warn']:[S.sWaiting(at(p.until)),'info'];
+  if(p.status==='accepted')return isLate(p)?[S.sLate,'warn']:[S.sAccepted(p.driverName,at(p.pickEta)),'info'];
+  if(p.status==='picked')return p.issue?[S.sIssue(S.issue[p.issue]),'warn']:isLateDrop(p)?[S.sLateDrop,'warn']:[S.sPicked(at(p.dropEta)),'info'];
+  if(p.status==='delivered')return [p.myStars?S.sDelivered:S.sRate,'ok'];
+  return [{returned:S.sReturned,expired:S.sExpired,cancelled:S.sCancelled}[p.status]||'','mute'];
+}
+const availText=()=>{
+  const a=G.avail;
+  if(a.key!==D.from+'-'+D.to)return h``;
+  return h`<p class="live ${a.count?'on':''}"><span>${a.count?S.avail(a.count):S.noAvail}</span></p>`;
+};
+function tripInfo(){
+  if(!has(D.from)||!has(D.to))return '';
+  const a=+D.from,b=+D.to,pass=linesBoth(a,b).filter(n=>lineList.includes(n)),l=pass.length||near[a].has(b)?pass:lineList.filter(n=>covers(n,a)&&covers(n,b));
+  return h`<section class="card">${l.length?h`<div class="linenos"><span>${(pass.length?S.via:S.serves)(l.length)}</span>${l.slice(0,5).map(n=>h`<span class="lineno">${n}</span>`)}${l.length>5&&h`<span>${S.more(l.length-5)}</span>`}</div>`:h`<p>${S.neighbours}</p>`}<div id="avail" role="status">${availText()}</div></section>`;
+}
+const stop=(f,cls,label,todo)=>h`<button type="button" class="stopbtn ${has(D[f])?'':cls}" id="b-${f}" data-act="pick" data-f="${f}"><i class="dot ${f==='from'?'o':'d'}"></i><span><small>${label}</small><b>${has(D[f])?cn(D[f]):todo}</b></span>${ic('chev','flip')}</button>`;
+const tripView=()=>h`
+  <div class="head"><h1 tabindex="-1">${S.sendTitle}</h1></div>
+  ${closedBox(S.closedShort)}
+  <div class="field"><div class="card trip" id="trip">${stop('from','todo',S.from,S.fromTodo)}${stop('to',has(D.from)?'todo':'wait',S.to,has(D.from)?S.toTodo:S.toWait)}<span class="trip-rail"></span></div>${errLine('trip')}</div>
+  ${!has(D.from)&&h`<div class="field"><button type="button" class="btn sm call" data-act="locate">${ic('locate')}${S.locate}</button><p class="hint loc-msg" role="status">${S.locNote}</p></div>`}
+  <button type="button" class="btn primary block" data-act="next">${S.next}</button>
+  ${tripInfo()}
+  ${howCard(S.how)}`;
+
+/* الخانة ومعها كل ما يخصها: الاسم، الخطأ، الاقتراحات، التوضيح */
+const field=(id,label,o={})=>h`<div class="field"><label for="${id}">${label}</label>
+  <div class="${o.money?'money':''}"><input id="${id}" data-f="${id}" value="${D[id]||''}" placeholder="${o.ph}" aria-describedby="${id}-e ${id}-h"${o.tel?h` type="tel" inputmode="tel" dir="ltr" maxlength="26"`:h` type="text" maxlength="60"`}${o.money&&h` inputmode="numeric" dir="ltr"`} autocomplete="${o.auto||'off'}" enterkeyhint="${o.last?'done':'next'}">${o.money&&h`<span>${S.da}</span>`}</div>
+  ${errLine(id)}
+  ${o.sugs&&h`<div class="sugs">${o.sugs.map(t=>h`<button type="button" class="sug" data-act="sug" data-for="${id}" data-v="${t}" aria-pressed="${String(D[id]===t)}">${t}</button>`)}</div>`}
+  <p class="hint" id="${id}-h">${o.hint}</p></div>`;
+const compHint=()=>{const v=amountOf(D.value);return v&&v<=DECLARED_MAX?S.compYes(money(v)):S.compNo};
+const stepHead=(n,title)=>h`${busline(S.steps,n-1,'steps')}<div class="head"><p class="sr">${S.stepOf(n,4)}</p><h1 tabindex="-1">${title}</h1></div>`;
+const part=(label,step,...lines)=>h`<div class="part"><div><small>${label}</small>${lines.filter(Boolean).map(t=>h`<p>${t}</p>`)}</div><button type="button" data-act="edit" data-step="${step}">${S.edit}<span class="sr"> ${label}</span></button></div>`;
+const STEP={
+1:()=>h`${stepHead(1,S.youTitle)}
+  ${field('pickSpot',S.spot(cn(D.from)),{ph:S.spotPh,hint:S.spotHint,sugs:S.spots})}
+  ${field('sn',S.sn,{auto:'name'})}
+  ${field('sp',S.sp,{tel:true,ph:S.phonePh,hint:S.spHint,auto:'tel-national',last:true})}`,
+2:()=>h`${stepHead(2,S.recvTitle)}
+  ${field('rn',S.rn)}
+  ${field('rp',S.rp,{tel:true,ph:S.phonePh})}
+  ${field('dropSpot',S.spot(cn(D.to)),{ph:S.spotPh,hint:S.dropHint,sugs:S.spots,last:true})}`,
+3:()=>h`${stepHead(3,S.parcelTitle)}
+  ${field('desc',S.desc,{ph:S.descPh,hint:S.ban,sugs:S.descs})}
+  ${field('value',S.value,{money:true,ph:'0',hint:compHint(),last:true})}
+  <ul class="card lines">${li('box',S.weight)}${li('user',S.opened)}</ul>`,
+4:()=>h`${stepHead(4,S.payTitle)}
+  <fieldset class="field"><legend>${S.payer}</legend><div class="opts">${['sender','recipient'].map(k=>radio('payer',k,(D.payer||'sender')===k,...S.payers[k]))}</div></fieldset>
+  <fieldset class="field"><legend>${S.wait}</legend><div class="opts c3">${[1,3,24].map(k=>radio('wait',k,(+D.wait||1)===k,S.waits[k]))}</div><p class="hint">${S.waitHint}</p></fieldset>
+  <section class="card"><h2>${S.review}</h2>
+    ${part(S.rMe,1,pickAt(D))}
+    ${part(S.rRecv,2,dropAt(D),h`${D.rn}${S.comma}<span class="ltr">${showPhone(D.rp)}</span>`)}
+    ${part(S.rWhat,3,D.desc,compText(amountOf(D.value)))}
+  </section>
+  <a class="quiet" href="${S.termsHref}">${S.terms}</a>`
+};
+/* ما ينقص كل خطوة: رقم الخانة والرسالة التي تظهر تحتها */
+const tripFault=()=>!has(D.from)?S.eFrom:!has(D.to)?S.eTo:!reachable(+D.from,+D.to)?S.eReach:'';
+function faults(step){
+  const e={},need=(id,m)=>{if(!String(D[id]||'').trim())e[id]=m},tel=id=>{if(!phoneOk(D[id]))e[id]=S.ePhone};
+  if(step===1){need('pickSpot',S.eSpot);need('sn',S.eName);tel('sp')}
+  if(step===2){need('rn',S.eName);tel('rp');need('dropSpot',S.eSpot)}
+  if(step===3){need('desc',S.eDesc);if(amountOf(D.value)>DECLARED_MAX)e.value=S.eValue}
+  return e;
+}
+const firstGap=()=>tripFault()?0:[1,2,3].find(s=>Object.keys(faults(s)).length)||4;
+function showFault(id,text){
+  const e=$(id+'-e'),f=$(id);
+  if(e)e.textContent=text||'';
+  if(f&&f.matches('input,textarea')){if(text)f.setAttribute('aria-invalid','true');else f.removeAttribute('aria-invalid')}
+}
+async function next(){
+  if(!G.arg){
+    const m=tripFault();showFault('trip',m);$('trip').classList.toggle('bad',!!m);
+    if(m){$(has(D.from)?'b-to':'b-from').focus();return}
+    return go('send/1');
+  }
+  const n=+G.arg;
+  if(n===4)return create();
+  const e=faults(n),ids=Object.keys(e);
+  document.querySelectorAll('#view [data-f]').forEach(f=>showFault(f.id,e[f.id]));
+  if(ids.length){$(ids[0]).focus();return}
+  if(G.edit){G.edit='';return leave('send/4')}
+  go('send/'+(n+1));
+}
+async function create(){
+  if(G.sending)return;
+  const v=id=>String(D[id]||'').trim();
+  const q={from:+D.from,to:+D.to,pickSpot:v('pickSpot'),dropSpot:v('dropSpot'),desc:v('desc'),value:Math.min(amountOf(D.value),DECLARED_MAX),payer:D.payer||'sender',wait:+D.wait||1,
+    senderName:v('sn'),senderPhone:phoneOf(D.sp),recvName:v('rn'),recvPhone:phoneOf(D.rp)};
+  /* الزر مقفل حتى يصل الجواب، ولو رجع المرسل إلى خطوة سابقة ثم عاد */
+  G.sending=true;foot();
+  const r=await api('cityCreate',q),last=G.name==='send'&&G.arg==='4';
+  G.sending=false;if(last)foot();
+  if(!r.ok){
+    if(!last)return toast(r.error,'bad');
+    $('send-e').textContent=r.error;return document.querySelector('#foot [data-act=next]').focus();
+  }
+  const k=r.result,now=Date.now();
+  /* نحفظ 30 طلباً: يخرج أقدم ما انتهى، ولا يضيع رمز طرد ما زال في الطريق */
+  const keys=mineKeys().concat([{code:k.code,pickPin:k.pickPin,dropPin:k.dropPin,recvPhone:q.recvPhone,rn:q.recvName,sn:q.senderName}]);
+  if(keys.length>30)keys.splice(Math.max(0,keys.slice(0,-1).findIndex(x=>!isLive(sent(x.code)||{}))),1);
+  write('kolicar.city.mine',keys);
+  write('kolicar.city.me',{sn:q.senderName,sp:D.sp});
+  /* يظهر الطرد فوراً، ثم يؤكده الخادم */
+  G.mine=G.mine.concat([{code:k.code,from:q.from,to:q.to,desc:q.desc,pickSpot:q.pickSpot,dropSpot:q.dropSpot,price:k.price,status:'waiting',payer:q.payer,value:q.value,created:now,until:now+q.wait*36e5,issue:''}]);
+  D={from:D.from,pickSpot:D.pickSpot,sn:D.sn,sp:D.sp};saveDraft();
+  if(G.name==='send'){G.from='';go('p/'+k.code,true)}else draw();
+  toast(S.created,'ok');
+  await loadMine(true);draw();
+}
+
+/* طرودي */
+const ticket=p=>{const [t,c]=state(p),to=(keyOf(p.code)||{}).rn;return h`<a class="card ticket" href="#p/${p.code}">${route(p)}<p class="t-desc">${p.desc} ${to&&S.toWho(to)}</p><div class="tear"><span class="st ${c}">${t}</span>${!isLive(p)&&h`<small>${day(p.created)}</small>`}${ic('chev','flip')}</div></a>`};
+function mineView(){
+  /* ما يحتاج تدخل المرسل أولاً، ثم الأحدث */
+  const urgent=p=>isLive(p)&&p.issue||isLate(p)||isLateDrop(p)?1:0,list=G.mine.slice().sort((a,b)=>urgent(b)-urgent(a)||b.created-a.created),live=list.filter(isLive),old=list.filter(p=>!isLive(p));
+  const head=h`<div class="head"><h1 tabindex="-1">${S.mineTitle}</h1></div>`;
+  if(!mineKeys().length||!list.length&&G.mineAt&&!G.mineErr)return h`${head}<section class="card empty">${ic('box','xl')}<h2>${S.noMine}</h2><p class="hint">${S.noMineP}</p><a class="btn primary" href="#send">${S.firstSend}</a></section><a class="quiet toapp" href="${S.intercityHref}#mine">${S.otherMine}</a>`;
+  if(!list.length)return h`${head}${G.mineErr?failed(G.mineErr):skel()}`;
+  return h`${head}${live.map(ticket)}${old.length>0&&live.length>0&&h`<h2>${S.older}</h2>`}${old.map(ticket)}`;
+}
+
+/* صفحة الطرد: ما يحدث الآن أولاً، والبقية تحته بهدوء */
+/* رسالة المستلم حسب حال الطرد. هو لا يرى التطبيق، ففي كل رسالة المكان والرمز ومن يدفع */
+function tellText(p,k){
+  const c=cn(p.to);
+  if(!isLive(p))return S.stopMsg;
+  return (p.status!=='picked'?S.recvMsg(p.dropSpot,c):p.issue||isLateDrop(p)?S.lateMsg(p,c):S.etaMsg(p,at(p.dropEta),c))+S.codeMsg(k.dropPin,p.payer==='recipient');
+}
+/* متى نطلب مراسلة المستلم؟ قبل أن يتحرك الطرد، وإن تغيّر الموعد، وإن أُلغي الطلب */
+const tells=p=>p.status==='picked'?p.issue?p.issue!=='refused':isLateDrop(p):isLive(p)||['cancelled','expired'].includes(p.status)&&Date.now()-p.created<1728e5;
+/* إن رجع الطرد يبقى الثمن مستحقاً، إلا إن كان السبب من السائق: نوبته أو حافلته.
+   النصوص: [دُفع ولا يُردّ، لم يُدفع فيدفعه المرسل، دُفع فيُردّ، لم يُدفع ولا يدفعه أحد] */
+const priceBack=(p,t)=>t[(['shift','bus'].includes(p.issue)?2:0)+(p.payer==='sender'?0:1)];
+const codeBox=(name,pin,text)=>h`<div class="codebox"><small>${name}</small><b>${pin}</b><p>${text}</p></div>`;
+const say=(icon,text)=>h`<p class="say">${ic(icon)}<span>${text}</span></p>`;
+function nowPanel(p,k){
+  const line=i=>busline(S.stages,i,'p'+p.code),top=(t,s)=>h`<div class="head"><h1 tabindex="-1">${t}</h1><p>${s}</p></div>`;
+  const again=h`<button type="button" class="btn primary" data-act="again">${S.again}</button>`;
+  if(p.status==='waiting')return h`<section class="now">${line(0)}${top(S.waitingT,S.waitingP(at(p.until)))}${p.left&&say('warn',S.left(p.left)+(p.claimed?'':S.leftTook))}${say('clock',S.comeBack)}</section>`;
+  if(p.status==='accepted')return h`<section class="now">${line(1)}${isLate(p)?top(S.lateT(p.driverName),S.lateP(at(p.pickEta),p.pickSpot,p.claimed)):top(S.acceptedT(p.driverName),S.acceptedP(at(p.pickEta),p.pickSpot))}
+    ${isLate(p)&&h`${callBtn(p.driverPhone,S.callDriver,'primary')}<button type="button" class="btn plain" data-act="noshow">${S.another}</button>`}
+    ${codeBox(S.yourCode,k.pickPin,S.yourCodeP)}${say('cash',p.payer==='recipient'?S.payNot:S.payNow)}</section>`;
+  if(p.status==='picked'&&p.issue)return h`<section class="now">${line(2)}${top(S.issueT,S.issue[p.issue]+'. '+S.issueP(p.issue))}
+    ${callBtn(p.driverPhone,S.callDriver,'primary')}${codeBox(S.yourCode,k.pickPin,S.issueBack)}
+    ${say('cash',priceBack(p,[S.issueKeep,S.issueOwe,S.issueRefund,S.issueFree]))}</section>`;
+  if(p.status==='picked')return h`<section class="now">${line(2)}${isLateDrop(p)?top(S.lateDropT,S.lateDropP(at(p.dropEta))):top(S.pickedT,S.pickedP(at(p.dropEta),p.dropSpot,cn(p.to)))}
+    ${isLateDrop(p)?callBtn(p.driverPhone,S.callDriver,'primary'):waBtn(k.recvPhone,tellText(p,k),S.sendEta,'primary')}
+    ${codeBox(S.recvCode,k.dropPin,S.recvCodeP)}</section>`;
+  const reserve=p.reserve&&h`${say('warn',S.reserveP(p.status==='returned',p.claimed))}${!p.claimed&&h`<button type="button" class="btn primary" data-act="complain">${S.complain}</button>`}`;
+  if(p.status==='delivered')return h`<section class="now">${line(3)}${top(S.deliveredT,S.deliveredP(at(p.delivered)))}${reserve}</section>`;
+  if(p.status==='returned')return h`<section class="now">${top(S.returnedT,S.returnedP+(p.claimed||p.reserve?'':' '+S.notBack))}${reserve}${(!p.reserve||p.claimed)&&again}</section>`;
+  if(p.status==='cancelled')return h`<section class="now">${top(S.cancelledT,S.cancelledP)}${again}</section>`;
+  return h`<section class="now">${top(S.expiredT,S.expiredP)}${again}</section>`;
+}
+const driverCard=p=>h`<section class="card"><div class="who"><span class="avatar" aria-hidden="true">${String(p.driverName).trim().charAt(0)}</span><div><p class="named"><b>${p.driverName}</b><span class="ver">${ic('check')}${S.verified}</span></p><p class="hint">${S.trust(p)}</p></div></div>
+  <div class="idline">${p.status==='accepted'?h`<span>${S.checkPlate}</span>`:h`<span>${S.lineWord} <span class="lineno">${p.line}</span></span>`}${plate(p.driverPlate)}</div>
+  ${p.driverPhone&&h`<div class="pair">${callBtn(p.driverPhone)}${waBtn(p.driverPhone,S.about+p.code)}</div>`}</section>`;
+const tellCard=(p,k)=>h`<section class="card"><h2>${S.tellT}</h2><p class="hint">${!isLive(p)?S.stopP:p.status==='picked'?S.tellLateP:S.tellP}</p>${waBtn(k.recvPhone,tellText(p,k),S.tell,'wa')}${isLive(p)&&p.issue==='absent'&&callBtn(k.recvPhone)}</section>`;
+/* الطلبات القديمة لا تحفظ الاسمين، فلا نعرض لها نص الطرد */
+const labelCard=(p,k)=>k.rn&&h`<section class="card"><h2>${S.labelT}</h2><div class="label" id="label">${S.tag(p.code,k.sn,p.pickSpot,cn(p.from),k.rn,p.dropSpot,cn(p.to))}</div><button type="button" class="btn sm" data-act="copy" data-id="label">${ic('copy')}${S.copy}</button></section>`;
+const starRow=p=>h`<div class="stars" role="radiogroup" aria-label="${S.rateT(p.driverName)}">${[1,2,3,4,5].map(n=>h`<label class="${n<=G.stars?'on':''}"><input type="radio" name="stars" id="star-${n}" value="${n}"${n===G.stars&&h` checked`}>${ic('star')}<span class="sr">${S.starOf(n)}</span></label>`)}</div>`;
+const rateCard=p=>p.myStars?h`<p class="hint">${S.rated(p.myStars)}</p>`:h`<section class="card"><h2>${S.rateT(p.driverName)}</h2>${starRow(p)}<button type="button" class="btn primary" data-act="rate"${!G.stars&&h` disabled`}>${S.rateSend}</button></section>`;
+const fact=(t,...d)=>h`<dt>${t}</dt><dd>${d}</dd>`;
+const detailsCard=(p,k)=>h`<details class="card more" id="details"><summary>${S.details}${ic('down')}</summary><div class="in"><dl class="facts">
+  ${fact(S.dNo,h`<span class="ltr">${p.code}</span>`)}${fact(S.dFrom,pickAt(p))}${fact(S.dTo,dropAt(p))}
+  ${k.rn&&fact(S.dRecv,k.rn,S.comma,h`<span class="ltr">${showPhone(k.recvPhone)}</span>`)}${fact(S.dWhat,p.desc)}
+  ${isLive(p)&&h`${fact(S.yourCode,k.pickPin)}${fact(S.recvCode,k.dropPin)}`}
+  ${!isLive(p)&&p.driverName&&fact(S.driver,p.driverName,S.comma,S.lineWord,' ',p.line,S.comma,h`<span class="ltr">${p.driverPlate}</span>`)}
+  ${(isLive(p)||p.status==='delivered')&&fact(S.dPay,p.payer==='recipient'?S.payRecipient:S.paySender)}${(isLive(p)||p.reserve)&&fact(S.dComp,compText(p.value))}${fact(S.dAt,at(p.created))}</dl></div></details>`;
+function optionsCard(p){
+  /* ما ظهر زراً في الأعلى لا يتكرر هنا */
+  const rows=[p.status==='delivered'&&rowBtn('again','refresh',S.againSame),
+    p.status==='accepted'&&!isLate(p)&&rowBtn('noshow','swap',S.noShowRow,S.noShowRowP),
+    p.picked&&rowBtn('receipt','doc',S.receiptRow,S.receiptRowP),
+    (p.left||p.driverName&&(p.status!=='accepted'||isLate(p)))&&!p.claimed&&!p.reserve&&rowBtn('complain','warn',S.complain,S.complainP),
+    ['waiting','accepted'].includes(p.status)&&rowBtn('cancel','cancel',S.cancelRow,S.cancelRowP,'danger')].filter(Boolean);
+  return h`${p.claimed&&h`<p class="warnbox">${ic('check')}<span>${S.claimed}</span></p>`}${rows.length>0&&h`<section><h2 class="group">${S.options}</h2><div class="rows">${rows}</div></section>`}`;
+}
+function parcelView(){
+  const k=keyOf(G.arg),p=G.mine.find(x=>x.code===G.arg);
+  if(!k)return h`<section class="card empty">${ic('box','xl')}<h1 tabindex="-1">${S.unknown}</h1><a class="btn primary" href="#mine">${S.toMine}</a></section>`;
+  /* لا إنترنت ولا آخر حالة معروفة: الرمزان يبقيان ظاهرين */
+  if(!p)return h`${G.mineErr?failed(G.mineErr):G.mineAt?h`<div class="head"><h1 tabindex="-1">${S.lost}</h1></div>`:skel()}<section class="card"><dl class="facts">${fact(S.dNo,k.code)}${fact(S.yourCode,k.pickPin)}${fact(S.recvCode,k.dropPin)}</dl></section>`;
+  const before=p.status==='waiting'||p.status==='accepted';
+  return h`${'kolicar.city.mine' in MEM&&h`<div class="warnbox">${ic('warn')}<span>${S.noStore}</span></div>${waBtn(read('kolicar.city.me',{}).sp,S.codesMsg(p.code,k.pickPin,k.dropPin),S.saveCodes,'')}`}
+    ${nowPanel(p,k)}${p.status==='delivered'&&rateCard(p)}${p.driverName&&isLive(p)&&driverCard(p)}
+    ${tells(p)&&tellCard(p,k)}${before&&labelCard(p,k)}${detailsCard(p,k)}${optionsCard(p)}`;
+}
+const receipt=p=>[S.receipt(p.code),trip(p),p.desc,S.driverLine(p),S.receiptPicked+stamp(p.picked),p.delivered&&S.receiptDone+stamp(p.delivered),p.status==='returned'&&S.receiptBack,S.receiptPrice,isLive(p)||p.reserve?compText(p.value):p.value&&S.receiptValue(money(p.value))].filter(Boolean).join('\n');
+/* إعادة طلب سابق: تملأ الخطوات ولا ترسل شيئاً */
+function reorder(p,k){
+  const me=read('kolicar.city.me',{});
+  D={from:p.from,to:p.to,pickSpot:p.pickSpot,dropSpot:p.dropSpot,desc:p.desc,payer:p.payer,wait:p.status==='expired'?24:1,value:p.value||'',rn:k.rn||'',rp:k.recvPhone||'',sn:me.sn||k.sn||'',sp:me.sp||''};
+  saveDraft();
+  const g=firstGap();go(g?'send/'+g:'send');
+}
+
+/* ===== السائق ===== */
+const gate=()=>h`<section class="now"><div class="head"><h1 tabindex="-1">${S.gateT}</h1><p>${S.gateP}</p></div><p>${S.gateForm}</p><a class="btn primary" href="${S.registerHref}">${S.register}</a></section>${closedBox(S.closedDriver)}${howCard(S.howDriver)}`;
+const soon=()=>h`<section class="now"><div class="head"><h1 tabindex="-1">${S.gateT}</h1><p>${S.closedDriver}</p></div></section>${howCard(S.howDriver)}`;
+const NO_ACCOUNT=['هذا الهاتف غير مربوط بحساب سائق. سجّل، أو ادخل برمز من الإدارة.','حسابك غير مفعّل بعد.'];
+const jobsFail=()=>failed(G.jobsErr.error,NO_ACCOUNT.includes(G.jobsErr.raw)&&h`<a class="btn primary" href="${S.registerHref}">${S.openAccount}</a>`);
+const full=()=>G.jobs&&G.jobs.due>=G.jobs.credit;
+const fullBox=()=>full()&&h`<div class="warnbox">${ic('warn')}<span>${S.full(money(G.jobs.credit))}</span></div>${teamBtn()}`;
+/* حجوزات أُلغيت دون علم السائق: تبقى أمامه حتى يقرأها */
+const goneBox=()=>G.gone.length>0&&h`<div class="warnbox">${ic('warn')}<div>${G.gone.map(n=>h`<p>${S.gone(n)}</p>`)}</div></div><button type="button" class="btn sm" data-act="okay">${S.okay}</button>`;
+const lineName=n=>S.ends(cn(LINES[n][0]),cn(LINES[n][LINES[n].length-1]));
+const lineRows=()=>h`<section class="pickgroup"><div class="rows">${lineList.map(n=>{const on=n===G.line;return h`<button type="button" class="row ${on?'sel':''}"${on&&h` aria-current="true"`} data-act="setline" data-n="${n}" data-q="${norm(n+' '+LINES[n].map(cn).join(' '))}"><span class="lineno">${n}</span><span><b>${lineName(n)}</b><small>${S.through}${LINES[n].map(cn).join(S.comma)}</small></span>${on&&ic('check')}</button>`})}</div></section>`;
+const searchBox=(label,ph)=>h`<div class="search">${ic('search')}<label class="sr" for="q">${label}</label><input id="q" type="search" placeholder="${ph}" autocomplete="off" enterkeyhint="search"></div>`;
+const jobCard=p=>h`<article class="card job"><div><p class="earn">${S.earn(money(p.price-p.commission))}</p><p class="hint">${S.commission(money(p.commission))}</p></div>${route(p)}
+  <ul class="lines">${li('pin',S.takeAt(pickAt(p)))}${li('pin',S.giveAt(dropAt(p)))}${li('box',p.desc)}${li('cash',p.payer==='recipient'?S.jobRecipient:S.jobSender)}${li('clock',S.jobUntil(at(p.until)))}</ul>
+  <button type="button" class="btn primary" data-act="takesheet" data-code="${p.code}"${full()&&h` disabled`}>${S.take}</button></article>`;
+function jobsView(){
+  if(!account())return gate();
+  if(!OPEN)return soon();
+  if(!G.line)return h`<div class="head"><h1 tabindex="-1">${S.lineT}</h1></div>${closedBox(S.closedDriver)}${searchBox(S.searchLine,S.searchLinePh)}<div>${noMatch(S.noLine)}${lineRows()}</div>`;
+  const d=G.jobs;
+  if(!d||!d.open)return h`<div class="head"><h1 tabindex="-1">${S.tabs.jobs}</h1></div>${G.jobsErr?jobsFail():skel()}`;
+  return h`<section class="now"><div class="lead"><div class="head"><h1 tabindex="-1">${S.onLine(G.line)}</h1><p>${lineName(G.line)}</p></div><button type="button" class="btn sm plain" data-act="line">${S.changeLine}</button></div>${OPEN&&!full()&&h`<p class="live on"><span>${S.onLineP}</span></p>`}</section>
+    ${goneBox()}${closedBox(S.closedDriver)}${fullBox()}<p class="tip">${ic('warn')}<span>${S.safety}</span></p>
+    ${d.open.length?d.open.slice().sort((a,b)=>a.until-b.until).map(jobCard):h`<section class="card empty">${ic('bus','xl')}<h2>${S.noJobs}</h2><p class="hint">${S.noJobsP}</p></section>`}
+    <button type="button" class="quiet" data-act="refresh">${S.refresh}</button>`;
+}
+const person=(role,name,phone,text)=>h`<div class="person"><p><small>${role}</small><b>${name}</b></p><div class="pair">${callBtn(phone)}${waBtn(phone,text)}</div></div>`;
+/* طرد مع السائق: إلى أين، ومتى، وكم يقبض، وزر واحد كبير */
+const dueOf=p=>p.status==='accepted'?p.pickEta:p.dropEta;
+function ownCard(p){
+  const pick=p.status==='accepted',rec=p.payer==='recipient',back=p.issue==='refused',due=dueOf(p),soon=!p.issue&&due>Date.now();
+  const btn=(act,text,cls)=>h`<button type="button" class="${cls}" data-act="${act}" data-code="${p.code}">${text}</button>`;
+  return h`<article class="card own" id="c-${p.code}">${busline(S.ownStages,pick?0:1,'o'+p.code)}
+    <h2 tabindex="-1">${pick?S.goTake(p.senderName):back?S.goBack(p.senderName):S.goGive(p.recvName)}</h2>
+    ${p.issue&&h`<div class="warnbox">${ic('warn')}<span><b>${S.said(S.issue[p.issue])}.</b> ${S.cantWhy(rec)[p.issue][1]}</span></div>`}
+    <ul class="lines">${!p.issue&&due>0&&li('clock',Date.now()>due?h`<b class="late">${S.dueLate(at(due))}</b>`:S.dueAt(at(due)))}
+      ${pick&&li('pin',S.takeAt(pickAt(p)))}${!back&&li('pin',S.giveAt(dropAt(p)))}${p.issue&&li('pin',S.tookAt(pickAt(p)))}${li('box',p.desc)}
+      ${!back&&li('cash',pick?(rec?S.cashSenderNot:S.cashSender):rec?S.cashRecv:S.cashRecvNot)}</ul>
+    ${pick||p.issue?person(S.senderWord,p.senderName,p.senderPhone,soon?S.comingS(p.code,at(due),pickAt(p)):S.driverMsg+p.code):''}${!pick?person(S.dRecv,p.recvName,p.recvPhone,soon?S.comingR(p.code,at(due),dropAt(p)):S.driverMsg+p.code):''}
+    ${pick?h`${btn('took',S.took,'btn primary')}${btn('dropsheet',S.dropRow,'quiet')}`
+      :!p.issue?h`${btn('gave',S.gave,'btn primary')}${btn('cant',S.cant,'btn')}`
+      :h`${back?h`${btn('returned',S.returned,'btn primary')}${btn('gave',S.gaveAfter,'btn')}`:h`${btn('gave',S.gaveAfter,'btn primary')}${btn('returned',S.returned,'btn')}`}${btn('cant',S.changeWhy,'quiet')}`}
+    <details class="mini" id="d-${p.code}"><summary>${S.details}${ic('down')}</summary><dl class="facts">${fact(S.dNo,h`<span class="ltr">${p.code}</span>`)}${fact(S.dFrom,pickAt(p))}${fact(S.dTo,dropAt(p))}${fact(S.dComp,compText(p.value))}${fact(S.commissionWord,money(p.commission))}</dl></details></article>`;
+}
+function ownView(){
+  if(!account())return gate();
+  if(!OPEN)return soon();
+  const head=h`<div class="head"><h1 tabindex="-1">${S.ownTitle}</h1></div>`,d=G.jobs;
+  if(!d)return h`${head}${G.jobsErr?jobsFail():skel()}`;
+  if(!d.mine.length)return h`${head}${goneBox()}<section class="card empty">${ic('carry','xl')}<h2>${S.noOwn}</h2><p class="hint">${S.noOwnP}</p><a class="btn primary" href="#jobs">${S.toJobs}</a></section>`;
+  return h`${head}${goneBox()}${d.mine.slice().sort((a,b)=>dueOf(a)-dueOf(b)).map(ownCard)}`;
+}
+function accountView(){
+  if(!account())return gate();
+  if(!OPEN)return soon();
+  const head=h`<div class="head"><h1 tabindex="-1">${S.accT}</h1></div>`,d=G.jobs;
+  if(!d)return h`${head}${G.jobsErr?jobsFail():skel()}`;
+  return h`${head}<section class="now"><p>${S.due}</p><p class="bigsum">${money(d.due)}</p><div class="meter" aria-hidden="true"><i style="width:${Math.min(100,Math.round(100*d.due/d.credit))}%"></i></div><p>${full()?S.full(money(d.credit)):S.dueP(money(d.credit))}</p>${full()&&teamBtn()}</section>
+    <section class="card"><dl class="facts">${fact(S.delivered,num(d.done))}${fact(S.rating,S.ratingV(d.rating))}${fact(S.myLine,G.line?h`<span class="lineno">${G.line}</span> ${lineName(G.line)}`:'')}</dl><button type="button" class="btn" data-act="line">${G.line?S.changeLine:S.lineT}</button></section>`;
+}
+
+/* ===== البداية والمساعدة ===== */
+const langLink=cls=>h`<a class="${cls}" href="${S.otherHref}" lang="${S.otherLang}" hreflang="${S.otherLang}" data-act="lang">`;
+/* محطات حقيقية من الخط 19، ليعرف الزائر من أول نظرة أن الخدمة على خطوط العاصمة */
+const HERO=[16,28,20];
+const startView=()=>h`<section class="now hero"><div class="text"><div class="head"><h1 tabindex="-1">${S.heroTitle}</h1><p>${S.heroText}</p></div>${logo(true)}</div>${busline(HERO.map(cn),1,'hero',true)}</section>
+  <h2>${S.who}</h2>
+  <button type="button" class="door" data-act="door" data-role="s"><span class="badge">${ic('box')}</span><span><b>${S.doorSend}</b><small>${S.doorSendText}</small></span>${ic('chev','flip')}</button>
+  <button type="button" class="door driver" data-act="door" data-role="d"><span class="badge">${ic('bus')}</span><span><b>${S.doorDrive}</b><small>${S.doorDriveText}</small></span>${ic('chev','flip')}</button>
+  ${closedBox(S.closed)}
+  <a class="quiet" href="${S.intercityHref}" id="intercity">${S.intercity}</a>`;
+function helpView(){
+  const tel=helpPhone(),big=!!read('kolicar.big',0);
+  return h`<div class="head"><h1 tabindex="-1">${S.helpT}</h1></div>${howCard(G.role==='d'?S.howDriver:S.how)}
+  <div class="rows">${(G.role==='d'?S.qaDriver:S.qa).map(([q,a],i)=>h`<details class="qa" id="qa-${i}"><summary>${q}${ic('down')}</summary><div class="in">${a.map(t=>h`<p>${t}</p>`)}</div></details>`)}</div>
+  <section class="card"><fieldset class="field"><legend>${S.textSize}</legend><div class="opts c2">${radio('big',0,!big,S.sizeN)}${radio('big',1,big,S.sizeB)}</div></fieldset></section>
+  <div class="rows">
+    ${tel&&h`<a class="row" href="tel:${phoneOf(tel)}">${ic('phone')}<span><b>${S.helpCall}</b><small><span class="ltr">${tel}</span></small></span></a>`}
+    ${langLink('row')}${ic('globe')}<b>${S.other}</b></a>
+    ${OPEN&&h`<a class="row" id="share" href="${waLink('',S.shareMsg+location.origin+location.pathname.replace(/[^/]*$/,''))}" target="_blank" rel="noopener">${ic('share')}<b>${S.share}</b></a>`}
+    <a class="row" id="intercity" href="${S.intercityHref}">${ic('bus')}<b>${S.intercity}</b></a>
+    <a class="row" href="${S.termsHref}">${ic('doc')}<b>${S.terms}</b></a>
+  </div>`;
+}
+
+/* ===== رسم الشاشة ===== */
+const VIEW={start:startView,send:()=>G.arg?STEP[G.arg]():tripView(),mine:mineView,p:parcelView,jobs:jobsView,own:ownView,account:accountView,help:helpView};
+const TABS={s:[['send','box'],['mine','list'],['help','help']],d:[['jobs','bus'],['own','carry'],['account','wallet'],['help','help']]};
+const SELF=['mine','p','jobs','own','account'];   /* شاشات تتجدد وحدها، وليس فيها ما يكتبه المستعمل */
+const inSteps=()=>G.name==='send'&&!!G.arg;
+function barView(){
+  if(G.name==='p'||inSteps()){
+    const p=inSteps()?D:G.mine.find(x=>x.code===G.arg);
+    return h`<button type="button" class="round" data-act="back" aria-label="${S.back}">${ic('back','flip')}</button><p class="bar-title">${p?trip(p):S.mineTitle}</p>`;
+  }
+  /* الصفحة قسم من التطبيق: سهم الرجوع إليه في مكان الشعار */
+  return h`<a class="round toapp" href="${S.intercityHref}#home" aria-label="${S.toApp}">${ic('back','flip')}</a>${logo()}<span class="wordmark">${S.bar}</span>${G.name==='start'?h`${langLink('pillbtn bar-end')}${S.other}</a>`:h`<button type="button" class="pillbtn bar-end" data-act="role">${S.role}</button>`}`;
+}
+function tabsView(){
+  const n={mine:G.mine.filter(isLive).length,own:G.jobs?G.jobs.mine.length:0},here=G.name==='p'?'mine':G.name;
+  return h`${TABS[G.role].map(([k,i])=>h`<a class="tab" href="#${k}"${k===here&&h` aria-current="page"`}>${ic(i)}<span>${S.tabs[k]}</span>${n[k]>0&&h`<span class="count">${n[k]}</span>`}</a>`)}`;
+}
+const footView=()=>+G.arg<4?h`<button type="button" class="btn primary block" data-act="next">${G.edit?S.done:S.next}</button>`
+  :h`<p class="errbox" id="send-e" role="alert"></p>${!OPEN&&h`<p class="hint">${S.closedShort}</p>`}<div class="pay"><span class="sum"><b>${money(price)}</b><small>${S.cash}</small></span><button type="button" class="btn primary ${G.sending?'is-busy':''}" data-act="next"${(!OPEN||G.sending)&&h` disabled`}>${S.create}</button></div>`;
+function foot(fresh){drawn.foot='';paint('foot',footView().s,fresh)}
+/* لا نعيد رسم ما لم يتغير، فلا تقفز الشاشة ولا يضيع مكان القراءة */
+const drawn={},busAt={hero:0};
+/* أين كان التركيز قبل إعادة الرسم؟ نعيده إلى العنصر نفسه، أو إلى عنوان الشاشة إن اختفى */
+const spotOf=e=>{
+  const names=['data-act','data-code','data-role','data-n','href'].filter(n=>e.hasAttribute(n));
+  return e.id?'#'+CSS.escape(e.id):e.matches('summary')?'#'+CSS.escape(e.parentNode.id)+'>summary':names.map(n=>`[${n}="${CSS.escape(e.getAttribute(n))}"]`).join('')||'h1';
+};
+function paint(id,html,fresh){
+  if(drawn[id]===html)return false;
+  const box=$(id),f=document.activeElement,spot=!fresh&&f&&f!==box&&box.contains(f)&&spotOf(f);
+  drawn[id]=html;box.innerHTML=html;
+  if(spot){const e=box.querySelector(spot)||box.querySelector('h1');if(e)e.focus({preventScroll:true})}
+  return true;
+}
+function draw(moved){
+  paint('bar',barView().s);
+  const tabs=!!G.role&&G.name!=='start'&&!inSteps();
+  $('tabs').hidden=!tabs;if(tabs)paint('tabs',tabsView().s);
+  $('foot').hidden=!inSteps();if(inSteps()&&moved)foot(true);
+  const v=$('view');
+  if(moved)drawn.view='';else if(!SELF.includes(G.name))return;
+  const opened=[...v.querySelectorAll('details[open]')].map(d=>d.id),top=v.scrollTop;
+  if(!paint('view',VIEW[G.name]().s,moved))return;
+  G.shown=performance.now();                       /* ما تبدّل تحت الإصبع لا يُضغط خطأً */
+  const t=v.querySelector('h1');if(t)document.title=t.textContent+' · '+S.brand;
+  if(moved){v.scrollTop=0;if(t)t.focus({preventScroll:true})}
+  else{opened.forEach(i=>{const d=$(i);if(d)d.open=true});v.scrollTop=top}
+  /* الحافلة تسير من محطتها السابقة إلى الحالية */
+  v.querySelectorAll('.busline').forEach(b=>{
+    const k=b.dataset.bus,to=+b.dataset.i,from=busAt[k];busAt[k]=to;
+    if(from!==undefined&&from!==to){b.style.setProperty('--i',from);b.querySelector('.bus').getBoundingClientRect();b.style.setProperty('--i',to)}
+  });
+}
+const depth=()=>(history.state&&history.state.n)||0;
+const mark=(path,n,replace,m)=>{try{history[replace?'replaceState':'pushState']({n,m},'','#'+path)}catch(e){}};
+const here=()=>G.name+(G.arg?'/'+G.arg:'');
+/* بعد الفعل يرى المستعمل نتيجته: بطاقة الطرد نفسها، أو أعلى الشاشة */
+function reveal(code){
+  const c=$('c-'+code),t=(c||$('view')).querySelector(c?'h2':'h1');
+  if(c)c.scrollIntoView({block:'start'});else $('view').scrollTop=0;
+  if(t)t.focus({preventScroll:true});
+}
+/* الضغط على القسم المفتوح نفسه يرجع إلى أعلاه فقط */
+function go(path,replace){if(path===here()&&!replace){$('view').scrollTop=0;return}mark(path,depth()+(replace?0:1),replace);show(path)}
+/* رجوع: إلى الشاشة السابقة إن كانت من التطبيق، وإلا إلى الشاشة الأم */
+function leave(parent){if(depth()>0)history.back();else go(parent,true)}
+function show(path){
+  let [name,arg]=String(path||'').split('/');
+  if(!Object.prototype.hasOwnProperty.call(VIEW,name)){name='start';arg=''}
+  if(name==='send'&&arg){                         /* لا تُفتح خطوة قبل ما يسبقها */
+    /* رجع من «تعديل» وترك خانة ناقصة: يعود ما كان مكتوباً */
+    if(G.edit&&arg!==G.edit&&Object.keys(faults(+G.edit)).length){D=G.was;saveDraft()}
+    const g=firstGap(),n=+arg;
+    if(!(n>=1&&n<=g)){arg=g?String(g):'';mark(g?'send/'+g:'send',depth(),true)}
+  }
+  if(name!=='p')arg=name==='send'?arg:'';
+  if(['send','mine','p'].includes(name))setRole('s');
+  if(['jobs','own','account'].includes(name))setRole('d');
+  if(G.name!==name||G.arg!==arg)G.stars=0;
+  if(name!=='send'||G.edit!==arg)G.edit='';
+  G.name=name;G.arg=arg||'';G.shown=performance.now();
+  $('toast').hidden=true;shut();draw(true);enter();
+}
+function setRole(r){if(G.role===r)return;G.role=r;G.mineAt=G.jobsAt=0;write('kolicar.city.tab',r)}
+/* ما تحتاجه الشاشة من الخادم عند فتحها */
+async function enter(){
+  if(G.name==='start'||inSteps())return;
+  if(G.name==='send')loadAvail();
+  if(G.role==='s'&&mineKeys().length&&Date.now()-G.mineAt>8000){await loadMine(true);draw()}
+  if(G.role==='d'&&account()&&Date.now()-G.jobsAt>8000){await loadJobs(true);draw()}
+}
+
+/* ===== النوافذ ===== */
+function sheet(title,body,tall){
+  const back=G.sheet?G.sheet.back:document.activeElement;
+  /* زر الرجوع في الهاتف يغلق النافذة فقط. مكانها في سجل الرجوع يُضاف الآن مع الضغطة، لأن المتصفح يتخطى ما يُضاف دونها */
+  if(!G.sheet&&!(history.state||{}).m)mark(here(),depth()+1,false,1);
+  G.sheet={back};G.shown=performance.now();
+  $('sheet').className='sheet'+(tall?' tall':'');
+  $('sheet').innerHTML=h`<div class="sheet-head"><h2 id="sheet-title" tabindex="-1">${title}</h2><button type="button" class="round" data-act="close" aria-label="${S.close}">${ic('x')}</button></div>${body}`.s;
+  $('sheet-wrap').hidden=false;$('app').inert=true;$('sheet').scrollTop=0;
+  $('sheet-title').focus({preventScroll:true});
+}
+function shut(){
+  if(!G.sheet)return;
+  const b=G.sheet.back,id=b&&b.id;G.sheet=null;G.shown=performance.now();
+  $('sheet-wrap').hidden=true;$('sheet').innerHTML='';$('app').inert=false;
+  const t=b&&b.isConnected?b:id&&$(id);if(t)t.focus({preventScroll:true});
+}
+const close=()=>{shut();draw()};
+const sheetErr=h`<p class="errbox" id="sheet-e" role="alert"></p>`;
+const fail=(text,kind='bad')=>{const e=$('sheet-e');if(e)e.textContent=text;else toast(text,kind)};
+let toastTimer=0;
+function toast(text,kind=''){
+  const t=$('toast');t.className='toast '+kind;t.setAttribute('role',kind==='bad'?'alert':'status');t.textContent=text;t.hidden=false;
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.hidden=true},Math.max(3500,text.length*75));
+}
+/* سؤال قبل ما لا رجعة فيه: ماذا سيحدث، ثم الزر باسمه */
+const ask=(title,lines,act,yes,code)=>sheet(title,h`${lines}${sheetErr}<button type="button" class="btn danger" data-act="${act}" data-code="${code}">${yes}</button><button type="button" class="btn" data-act="close">${S.no}</button>`);
+
+function communeSheet(f){
+  const a=has(D.from)?+D.from:-1,list=order.filter(i=>f==='from'||i!==a);
+  const ok=i=>f==='from'?C.some((c,b)=>reachable(i,b)):reachable(a,i),yes=list.filter(ok),no=list.filter(i=>!ok(i));
+  const row=(i,on)=>{const sel=has(D[f])&&+D[f]===i;return h`<button type="button" class="row ${sel?'sel':on?'':'off'}"${sel&&h` aria-current="true"`} data-act="${on?'set':'whynot'}" data-f="${f}" data-i="${i}" data-q="${norm(cn(i))}">${ic('pin')}<b>${cn(i)}</b>${sel&&ic('check')}</button>`};
+  const group=(t,items,on)=>items.length>0&&h`<section class="pickgroup"><h3 class="group">${t}</h3><div class="rows">${items.map(i=>row(i,on))}</div></section>`;
+  sheet(f==='from'?S.pickFrom:S.pickTo,h`${searchBox(S.searchCommune,S.searchCommunePh)}
+    <div class="pick">${f==='from'&&h`<div class="field" id="loc"><button type="button" class="btn sm call" data-act="locate">${ic('locate')}${S.locate}</button><p class="hint loc-msg" role="status">${S.locNote}</p></div>`}
+    ${noMatch(S.noMatch)}${f==='from'&&!no.length?h`<section class="pickgroup"><div class="rows">${yes.map(i=>row(i,true))}</div></section>`:h`${group(S.yes,yes,true)}${group(S.no_,no,false)}`}</div>`,true);
+}
+const lineSheet=()=>sheet(S.lineT,h`${searchBox(S.searchLine,S.searchLinePh)}<div class="pick">${noMatch(S.noLine)}${lineRows()}</div>`,true);
+function filterRows(q){
+  const w=norm(q);let any=false;
+  document.querySelectorAll('.pickgroup').forEach(g=>{
+    let n=0;g.querySelectorAll('.row').forEach(r=>{const on=!w||r.dataset.q.includes(w);r.hidden=!on;if(on)n++});
+    g.hidden=!n;if(n)any=true;
+  });
+  $('nomatch').textContent=any?'':$('nomatch').dataset.t;if($('loc'))$('loc').hidden=!!w;
+}
+/* تغيير البلدية يمحو مكان اللقاء، إلا إذا كان اسماً يصلح لكل بلدية */
+function setCommune(f,i){
+  if(String(D[f])!==String(i)){const s=f==='from'?'pickSpot':'dropSpot';if(!S.spots.includes(D[s]))D[s]=''}
+  D[f]=i;if(f==='from'&&has(D.to)&&!reachable(i,+D.to))D.to='';
+  saveDraft();$('toast').hidden=true;shut();draw(true);loadAvail();
+  const b=$(has(D.to)||f==='to'?'b-'+f:'b-to');if(b)b.focus({preventScroll:true});
+}
+
+/* تحديد الموقع: أقرب بلدية، ويمكن للمستعمل تغييرها */
+function km(a,b,c,d){const r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)*r/2),y=(c-a)*r;return Math.sqrt(x*x+y*y)*6371}
+function nearest(lat,lon){let best=0,min=Infinity;C.forEach((c,i)=>{const d=km(lat,lon,c[1],c[2]);if(d<min){min=d;best=i}});return [best,min]}
+const tellLoc=t=>document.querySelectorAll('.loc-msg').forEach(e=>{e.innerHTML=h`${t}`.s});
+function onPlace(lat,lon){
+  const [i,d]=nearest(lat,lon);
+  if(d>8)return tellLoc(h`${S.outside}<a class="btn sm block" href="${S.intercityHref}">${S.intercity}</a>`);
+  setCommune('from',i);toast(S.nearest(cn(i)));
+}
+/* إن اختار المرسل بلديته بيده قبل وصول الموقع بقي اختياره */
+const locate=()=>new Promise(done=>{
+  const from=D.from,wanted=()=>G.name==='send'&&!G.arg&&D.from===from&&(!G.sheet||!!$('loc'));
+  if(!navigator.geolocation){tellLoc(S.noGeo);return done()}
+  tellLoc(S.locating);
+  navigator.geolocation.getCurrentPosition(p=>{if(wanted())onPlace(p.coords.latitude,p.coords.longitude);done()},()=>{tellLoc(S.geoFail);done()},{timeout:10000});
+});
+
+/* نافذة الرمز: ما يفعله السائق أولاً، ثم الرمز، ثم الزر */
+function pinSheet(kind,p){
+  const rec=p.payer==='recipient';
+  const todo={took:[['box',S.chkOpen(p.desc)],['cancel',S.chkBan],['cash',rec?S.cashSenderNot:S.cashSender]],
+    gave:[['box',S.chkSee],['cash',rec?S.cashRecv:S.cashRecvNot]],
+    returned:[['box',S.chkBack],['cash',priceBack(p,[S.backKeep,S.cashSender,S.backRefund,S.backFree])]]}[kind];
+  const title={took:S.tookT(p.senderName),gave:S.gaveT(p.recvName),returned:S.returnT(p.senderName)}[kind];
+  sheet(title,h`<ul class="lines">${todo.map(([i,t])=>li(i,t))}</ul>
+    ${kind!=='took'&&h`<label class="check"><input type="checkbox" id="reserve"><span>${S.reserve[kind]}</span></label>`}
+    <div class="field"><label for="pin">${kind==='gave'?S.pinRecv:S.pinSender}</label><input id="pin" class="pin" inputmode="numeric" autocomplete="off" maxlength="4" aria-describedby="pin-e pin-h" enterkeyhint="done">${errLine('pin')}<p class="hint" id="pin-h">${S.pinHint}</p><div id="team" hidden>${teamBtn()}</div></div>
+    ${kind==='took'&&h`<fieldset class="field"><legend>${S.etaQ}</legend><div class="opts c2">${[15,30,60,120].map(m=>radio('eta',m,false,S.etas[m]))}</div>${errLine('eta')}<p class="hint">${S.giveAt(dropAt(p))}</p></fieldset>`}
+    ${sheetErr}<button type="button" class="btn primary" data-act="pin" data-kind="${kind}" data-code="${p.code}">${{took:S.took,gave:p.issue?S.gaveAfter:S.gave,returned:S.returned}[kind]}</button>`);
+  G.sheet.who=title;
+}
+function sendPin(kind,code){
+  const pin=digits($('pin').value),eta=document.querySelector('input[name=eta]:checked'),box=$('reserve');
+  showFault('pin',pin.length===4?'':S.ePin);
+  if(kind==='took')showFault('eta',eta?'':S.eEta);
+  if(pin.length!==4){$('pin').focus();return}
+  if(kind==='took'&&!eta){$('eta-15').focus();return}
+  const issue=(own(code)||{}).issue,more={code,pin,eta:eta?+eta.value:0,reserve:!!(box&&box.checked)},left=Date.now()+more.eta*6e4;
+  return run(()=>driver({took:'cityPickup',gave:'cityDeliver',returned:'cityReturn'}[kind],more),{code,show:true,text:{took:S.tookOk,gave:S.gaveOk,returned:S.returnedOk}[kind],
+    ok:()=>kind==='took'?(own(code)||{}).status==='picked':!!G.jobs&&!own(code),
+    now:()=>kind==='took'?Object.assign(own(code)||{},{status:'picked',dropEta:left}):leaveBus(code),
+    wrong:(r,open,named)=>{
+      const m=r.locked?S.locked[kind](issue):S.wrongPin(r.left);
+      if(!open)return toast(named(m),'bad');
+      showFault('pin',m);$('team').hidden=!r.locked;$('pin').focus();$('pin').select();
+    }});
+}
+const leaveBus=code=>{if(G.jobs)G.jobs.mine=G.jobs.mine.filter(p=>p.code!==code)};
+/* كل فعل على طرد يمر من هنا: الطلب، ثم النتيجة على الشاشة فوراً، ثم تحديث هادئ من الخادم.
+   قد يغلق المستعمل النافذة قبل وصول الجواب: لا نلمس إلا النافذة التي بدأ منها، ونسمّي الطرد في الرسالة.
+   وإن رفض الخادم نجدد البيانات أولاً: ربما نجحت محاولة سابقة ضاع جوابها.
+   ok: هل تحقق الفعل؟ now: حال الطرد بعده، wrong: رمز خاطئ، path: إلى أين بعده، show: أظهر بطاقة الطرد */
+async function run(ask,o){
+  if(G.acting)return fail(S.busy,'');
+  const w=G.sheet,driving=G.role==='d',p=driving?own(o.code)||((G.jobs||{}).open||[]).find(x=>x.code===o.code):sent(o.code),
+    who=w&&w.who||p&&p.desc,named=t=>who?who+S.colon+t:t,reload=()=>driving?loadJobs(true):loadMine(true);
+  if($('sheet-e'))$('sheet-e').textContent='';
+  if(o.drop)keep(dropped().concat(o.code));
+  G.acting=true;
+  let r,known=false;
+  try{
+    r=await ask();
+    if(!r.ok&&!r.net){await reload();known=o.ok()}
+  }finally{G.acting=false}
+  const open=G.sheet===w;
+  if(r.ok&&r.result&&r.result.ok===false)return o.wrong(r.result,open,named);
+  if(!r.ok&&!known)return open?fail(r.error):toast(named(r.error),'bad');
+  if(!known)o.now(r.result);
+  if(driving){keep(dropped());G.jobsAt=Date.now()}
+  if(!open){if(!G.sheet)draw()}
+  else if(o.path&&here()!==o.path)go(o.path);
+  else{shut();draw()}
+  toast(open?o.text:named(o.text),'ok');
+  if(open&&o.show)reveal(o.code);
+  if(!known){await reload();if(!G.sheet)draw()}
+}
+async function copy(id){
+  const e=$(id),text=e.textContent;
+  try{await navigator.clipboard.writeText(text);return toast(S.copied,'ok')}catch(x){}
+  const s=getSelection(),r=document.createRange();r.selectNodeContents(e);s.removeAllRanges();s.addRange(r);
+  let ok=false;try{ok=document.execCommand('copy')}catch(x){}
+  toast(ok?S.copied:S.copyFail,ok?'ok':'');
+}
+
+/* ===== الأفعال: كل زر يحمل اسم فعله في data-act ===== */
+const sent=code=>G.mine.find(p=>p.code===code),parcel=()=>sent(G.arg),own=code=>((G.jobs||{}).mine||[]).find(p=>p.code===code);
+const change=(code,x)=>Object.assign(sent(code)||{},x);
+/* سائق لم يعد في الطلب: الخادم نسي اسمه، فنكتبه في أول الشكوى إن بقي له مكان. كلام المرسل لا يُقطع */
+const leftBy=(p,text='')=>{const t=(p.left?S.driver+S.colon+p.left+'. ':'')+text;return t.length>300?text:t};
+/* نافذة لطرد قد يكون اختفى من القائمة قبل الضغط */
+const withP=(p,open)=>p?open(p):draw();
+const ACT={
+  back:()=>G.name==='p'?(depth()>0&&G.from==='mine'?history.back():go('mine',true)):leave(+G.arg>1?'send/'+(G.arg-1):'send'),
+  role:()=>go('start'),
+  door:d=>{setRole(d.role);go(d.role==='d'?'jobs':'send')},
+  lang:()=>{try{localStorage.setItem('kolicar.lang',S.otherLang)}catch(e){}location.href=S.otherHref+location.search+(location.hash||'')},
+  retry:async()=>{if(G.role==='d')await loadJobs();else await loadMine();draw()},
+  refresh:async()=>{const r=await loadJobs();draw();if(r.ok)toast(S.refreshed);else toast(r.error,'bad')},
+  close,next,locate,
+  pick:d=>d.f==='to'&&!has(D.from)?(showFault('trip',S.eFrom),$('b-from').focus()):communeSheet(d.f),
+  set:d=>setCommune(d.f,+d.i),
+  whynot:d=>toast(d.f==='to'?S.whyNot(cn(D.from),cn(d.i)):S.whyFrom(cn(d.i))),
+  sug:d=>{const f=$(d.for);f.value=d.v;f.dispatchEvent(new Event('input',{bubbles:true}))},
+  edit:d=>{G.edit=d.step;G.was={...D};go('send/'+d.step)},
+  again:()=>reorder(parcel(),keyOf(G.arg)),
+  copy:d=>copy(d.id),
+  receipt:()=>{const p=parcel(),t=receipt(p);sheet(S.receiptT,h`<div class="label" id="receipt">${t}</div><button type="button" class="btn" data-act="copy" data-id="receipt">${ic('copy')}${S.copy}</button>${waBtn(keyOf(G.arg).recvPhone,t,S.tell,'wa')}`)},
+  cancel:()=>withP(parcel(),p=>ask(S.cancelT,h`<p>${S.cancelP1}</p>${p.status==='accepted'&&h`<div class="warnbox">${ic('phone')}<span>${S.cancelP2(p.driverName)}</span></div>${callBtn(p.driverPhone,S.callDriver)}`}`,'cancelyes',S.cancelYes,p.code)),
+  cancelyes:d=>run(()=>sender('cityCancel',d.code),{code:d.code,show:true,text:S.cancelled,ok:()=>['cancelled','expired'].includes((sent(d.code)||{}).status),now:()=>change(d.code,{status:'cancelled'})}),
+  noshow:()=>withP(parcel(),p=>ask(S.noShowT(p.driverName),h`<p>${S.noShowP}</p>${callBtn(p.driverPhone,S.callDriver)}`,'noshowyes',S.noShowYes,p.code)),
+  noshowyes:d=>run(()=>sender('cityNoShow',d.code),{code:d.code,show:true,text:S.noShowDone,ok:()=>(sent(d.code)||{}).status==='waiting',now:()=>change(d.code,{status:'waiting',driverName:'',until:0})}),
+  complain:()=>withP(parcel(),p=>sheet(S.complainT,h`<div class="field"><label class="sr" for="claim">${S.complainT}</label><textarea id="claim" rows="4" maxlength="${300-leftBy(p).length}" placeholder="${S.complainPh}" aria-describedby="claim-e claim-h">${G.claims[G.arg]}</textarea>${errLine('claim')}<p class="hint" id="claim-h">${S.complainHint}</p></div>${sheetErr}<button type="button" class="btn primary" data-act="claimyes" data-code="${G.arg}">${S.complainSend}</button>`)),
+  claimyes:d=>{const text=$('claim').value.trim();showFault('claim',text?'':S.eComplain);if(!text)return $('claim').focus();
+    return run(()=>sender('cityReport',d.code,{text:leftBy(sent(d.code)||{},text)}),{code:d.code,text:S.claimed,ok:()=>!!(sent(d.code)||{}).claimed,now:()=>{change(d.code,{claimed:true});delete G.claims[d.code];write('kolicar.city.claims',G.claims)}})},
+  rate:()=>{const code=G.arg,stars=G.stars;return run(()=>sender('cityRate',code,{stars}),{code,text:S.thanks,ok:()=>!!(sent(code)||{}).myStars,now:()=>change(code,{myStars:stars})})},
+  line:lineSheet,
+  setline:async d=>{G.line=d.n;write('kolicar.city.line',d.n);if(G.jobs)G.jobs.open=null;shut();draw(true);await loadJobs();draw()},
+  okay:()=>{G.gone=[];write('kolicar.city.gone',[]);draw()},
+  takesheet:d=>withP(((G.jobs||{}).open||[]).find(x=>x.code===d.code),p=>sheet(S.takeT,h`${route(p)}<p>${S.takeP(pickAt(p))}</p><div class="opts c2">${[15,30,60,120].map(m=>h`<button type="button" class="btn" data-act="take" data-code="${p.code}" data-eta="${m}">${S.etas[m]}</button>`)}</div>${sheetErr}`)),
+  take:d=>run(()=>driver('cityTake',{code:d.code,line:G.line,eta:+d.eta}),{code:d.code,show:true,text:S.taken,path:'own',ok:()=>!!own(d.code),
+    now:p=>{if(G.jobs){if(G.jobs.open)G.jobs.open=G.jobs.open.filter(x=>x.code!==p.code);G.jobs.mine=G.jobs.mine.filter(x=>x.code!==p.code).concat([p])}}}),
+  dropsheet:d=>withP(own(d.code),p=>ask(S.dropT,h`<p>${S.dropP}</p>${callBtn(p.senderPhone,S.callSender)}`,'dropyes',S.dropYes,p.code)),
+  dropyes:d=>run(()=>driver('cityDrop',{code:d.code}),{code:d.code,drop:true,show:true,text:S.dropped,ok:()=>!!G.jobs&&!own(d.code),now:()=>leaveBus(d.code)}),
+  took:d=>withP(own(d.code),p=>pinSheet('took',p)),gave:d=>withP(own(d.code),p=>pinSheet('gave',p)),returned:d=>withP(own(d.code),p=>pinSheet('returned',p)),
+  pin:d=>sendPin(d.kind,d.code),
+  cant:d=>withP(own(d.code),p=>sheet(S.cantT,h`<p>${S.cantP}</p><div class="rows">${Object.entries(S.cantWhy(p.payer==='recipient')).map(([r,[why,then]])=>h`<button type="button" class="row ${p.issue===r?'sel':''}"${p.issue===r&&h` aria-current="true"`} data-act="issue" data-code="${p.code}" data-r="${r}">${ic({absent:'user',shift:'clock',bus:'bus',refused:'cancel'}[r])}<span><b>${why}</b><small>${then}</small></span></button>`)}</div>${sheetErr}`)),
+  issue:d=>run(()=>driver('cityIssue',{code:d.code,reason:d.r}),{code:d.code,show:true,text:S.reported,ok:()=>(own(d.code)||{}).issue===d.r,now:()=>Object.assign(own(d.code)||{},{issue:d.r})})
+};
+
+document.addEventListener('click',async e=>{
+  /* ضغطة ثانية سريعة كانت موجهة إلى الشاشة السابقة: لا تضغط زراً ظهر للتو تحت الإصبع. لوحة المفاتيح (detail = 0) لا تتأثر */
+  if(e.detail&&performance.now()-G.shown<400)return e.preventDefault();
+  const a=e.target.closest('a[href^="#"]');
+  if(a){e.preventDefault();if(a.id==='skip')return $('view').focus();G.from=G.name;return go(a.getAttribute('href').slice(1))}
+  if(e.target.id==='toast'){e.target.hidden=true;return}      /* قد تغطي الرسالة زراً */
+  if(e.target.id==='sheet-wrap')return close();
+  const b=e.target.closest('[data-act]');
+  if(!b||b.disabled)return;
+  if(b.dataset.act==='lang')e.preventDefault();
+  const r=ACT[b.dataset.act](b.dataset);
+  if(!r||!r.then)return;
+  b.disabled=true;b.classList.add('is-busy');
+  try{await r}finally{b.disabled=false;b.classList.remove('is-busy')}
+});
+document.addEventListener('input',e=>{
+  const f=e.target;
+  if(f.id==='q')return filterRows(f.value);
+  if(f.id==='claim'){G.claims[G.arg]=f.value;write('kolicar.city.claims',G.claims)}
+  if(f.id==='pin'||f.id==='claim')return showFault(f.id,'');
+  if(!f.dataset.f)return;
+  D[f.id]=f.value;saveDraft();showFault(f.id,'');
+  if(f.id==='value')$('value-h').textContent=compHint();
+  document.querySelectorAll('.sug[data-for="'+f.id+'"]').forEach(s=>s.setAttribute('aria-pressed',String(s.dataset.v===f.value)));
+});
+document.addEventListener('change',e=>{
+  const f=e.target;
+  if(f.name==='payer'||f.name==='wait'){D[f.name]=f.value;saveDraft()}
+  if(f.name==='stars'){G.stars=+f.value;draw()}
+  if(f.name==='eta')showFault('eta','');
+  if(f.name==='big'){write('kolicar.big',+f.value);bigText()}
+  /* ترتيب الرقم فقط. يأتي هذا الحدث أيضاً حين تُزال الخانة من الشاشة، فلا يكتب رقمها في طلب تغيّر بعدها */
+  if(f.type==='tel'&&phoneOk(f.value)&&D[f.id]===f.value)f.value=D[f.id]=showPhone(f.value),saveDraft();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&G.sheet)return close();
+  if(e.key!=='Enter'||!e.target.matches('input:not([type=radio]):not([type=checkbox])'))return;
+  e.preventDefault();
+  if(e.target.id==='q'){const r=[...document.querySelectorAll('.pickgroup .row:not(.off)')].filter(x=>!x.hidden);return r.length===1?r[0].click():e.target.blur()}
+  if(e.target.id==='pin')return $('eta-15')?$('eta-15').focus():document.querySelector('[data-act=pin]').click();
+  const all=[...document.querySelectorAll('#view input[data-f]')],n=all[all.indexOf(e.target)+1];
+  if(n)n.focus();else document.querySelector('#foot [data-act=next]').click();
+});
+/* زر الرجوع في الهاتف: يغلق النافذة أولاً، ثم يرجع إلى الشاشة السابقة */
+addEventListener('popstate',()=>{
+  const path=location.hash.slice(1);
+  if(G.sheet){close();if(path!==here())mark(here(),depth()+1);return}
+  if(path===here()){if(depth()>0&&!history.state.m)history.back();return}   /* مكان نافذة أُغلقت: نمرّ عليه راجعين، ونقف عنده إن جئنا بزر التقدم */
+  /* خطوات طلب أُرسل: لا معنى للرجوع إليها */
+  if(/^send\/\d/.test(path)&&!firstGap()&&depth()>0)return history.back();
+  show(path||'start');
+});
+
+/* تحديث تلقائي كل 30 ثانية: لا يلمس النوافذ ولا ما يكتبه المستعمل */
+async function tick(){
+  if(document.hidden||G.acting)return;
+  const ask=G.name!=='start';
+  if(ask&&G.role==='d'&&account())await loadJobs(true);
+  else if(ask&&G.role!=='d'&&(G.mine.some(isLive)||mineKeys().length&&!G.mineAt))await loadMine(true);
+  else if(G.offline)await api('cityDrivers',{from:0,to:0},true);   /* لا شيء نطلبه هنا: سؤال صغير، ليختفي التنبيه حين يعود الإنترنت */
+  if(!G.sheet)draw();
+}
+setInterval(tick,30000);
+document.addEventListener('visibilitychange',tick);
+addEventListener('online',()=>{online(true);tick()});
+addEventListener('offline',()=>online(false));
+
+/* ===== البداية ===== */
+const bigText=()=>document.documentElement.classList.toggle('big',!!read('kolicar.big',0));
+bigText();
+$('skip').textContent=S.skip;$('tabs').setAttribute('aria-label',S.tabsLabel);
+/* اللغة نفسها في التطبيق الرئيسي، ما لم يختر المستعمل غيرها */
+try{if(!localStorage.getItem('kolicar.lang'))localStorage.setItem('kolicar.lang',LANG)}catch(e){}
+/* لتُفتح الصفحة دون إنترنت: عامل الخدمة هو عامل التطبيق الرئيسي نفسه، يحفظ ما يمر عليه. لا يعمل في النسخة التجريبية */
+if('serviceWorker' in navigator&&isSecureContext&&/^https?:/.test((window.KOLICAR||{}).api)){
+  const sw=navigator.serviceWorker;
+  if(!sw.controller)sw.addEventListener('controllerchange',()=>[location.pathname,'config.js','city-data.js'].forEach(u=>fetch(u).catch(()=>{})),{once:true});
+  /* لُمس إشعار من التطبيق الرئيسي وهذه الصفحة هي المفتوحة: نفتح ما يخصه */
+  sw.addEventListener('message',e=>{const m=e.data||{};if(m.kc==='open'&&m.url)location.href=m.url});
+  sw.register('sw.js').catch(()=>{});
+}
+{
+  const t=read('kolicar.city.tab','')||{driver:'d',customer:'s'}[read('kolicar.role','')]||'';
+  if(t==='s'||t==='d')G.role=t;
+  const first=location.hash.slice(1)||(G.role==='d'?'jobs':G.role!=='s'?'start':G.mine.some(isLive)?'mine':'send');
+  mark(first,0,true);show(first);
+}
+</script>
+</body>
+</html>

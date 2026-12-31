@@ -95,6 +95,7 @@ main>*{flex:none}
 .btn.primary{background:linear-gradient(180deg,var(--primary-hi),var(--primary));color:var(--primary-ink);box-shadow:0 5px 14px rgba(31,86,216,.26)}
 .btn.wa{background:var(--wa);color:#fff}
 .btn.call{background:var(--primary-soft);color:var(--primary)}
+.btn.mail span{min-width:0}.btn.mail small{display:block;font-size:.82rem;font-weight:400;overflow-wrap:anywhere}
 .btn.danger{background:var(--bad-soft);color:var(--bad)}
 .btn.sm{min-height:48px;padding:8px 16px;font-size:.98rem;border-radius:14px}
 .btn[disabled]{opacity:.6;cursor:not-allowed;box-shadow:none}
@@ -159,6 +160,7 @@ main>*{flex:none}
 .door .badge{display:grid;place-items:center;width:62px;height:62px;border-radius:19px;background:var(--primary);color:var(--primary-ink)}
 .door .badge .ic{width:33px;height:33px}
 .door.driver .badge{background:var(--gold);color:var(--gold-ink)}
+a.door{text-decoration:none}.door.city .badge{background:var(--primary-soft);color:var(--primary)}
 @media (max-width:380px){.door{gap:12px;padding:14px}.door .badge{width:50px;height:50px;border-radius:16px}.door .badge .ic{width:28px;height:28px}}
 
 .trip{position:relative;gap:0;padding:6px}
@@ -483,7 +485,7 @@ const sum=(a,f)=>a.reduce((s,x)=>s+(Number(f(x))||0),0);
 function at(t){
   if(!t)return '';
   const k=Math.round((dayStart(t)-dayStart())/864e5),s=fmtWith(hourF,t);
-  return k===0?`aujourd’hui à ${s}`:k===-1?`hier à ${s}`:when(t);
+  return k===0?`aujourd’hui à ${s}`:k===-1?`hier à ${s}`:`le ${when(t)}`;
 }
 
 const WILAYAS=[[1,'Adrar',27.87,-0.29,'أدرار'],[2,'Chlef',36.16,1.33,'الشلف'],[3,'Laghouat',33.80,2.88,'الأغواط'],[4,'Oum El Bouaghi',35.88,7.11,'أم البواقي'],[5,'Batna',35.56,6.17,'باتنة'],[6,'Béjaïa',36.75,5.06,'بجاية'],[7,'Biskra',34.85,5.73,'بسكرة'],[8,'Béchar',31.62,-2.22,'بشار'],[9,'Blida',36.47,2.83,'البليدة'],[10,'Bouira',36.37,3.90,'البويرة'],[11,'Tamanrasset',22.79,5.53,'تمنراست'],[12,'Tébessa',35.40,8.12,'تبسة'],[13,'Tlemcen',34.88,-1.32,'تلمسان'],[14,'Tiaret',35.37,1.32,'تيارت'],[15,'Tizi Ouzou',36.71,4.05,'تيزي وزو'],[16,'Alger',36.75,3.06,'الجزائر'],[17,'Djelfa',34.67,3.25,'الجلفة'],[18,'Jijel',36.82,5.77,'جيجل'],[19,'Sétif',36.19,5.41,'سطيف'],[20,'Saïda',34.83,0.15,'سعيدة'],[21,'Skikda',36.88,6.91,'سكيكدة'],[22,'Sidi Bel Abbès',35.19,-0.63,'سيدي بلعباس'],[23,'Annaba',36.90,7.77,'عنابة'],[24,'Guelma',36.46,7.43,'قالمة'],[25,'Constantine',36.37,6.61,'قسنطينة'],[26,'Médéa',36.26,2.75,'المدية'],[27,'Mostaganem',35.93,0.09,'مستغانم'],[28,'M’Sila',35.70,4.54,'المسيلة'],[29,'Mascara',35.40,0.14,'معسكر'],[30,'Ouargla',31.95,5.33,'ورقلة'],[31,'Oran',35.70,-0.63,'وهران'],[32,'El Bayadh',33.68,1.02,'البيض'],[33,'Illizi',26.48,8.47,'إليزي'],[34,'Bordj Bou Arréridj',36.07,4.76,'برج بوعريريج'],[35,'Boumerdès',36.76,3.48,'بومرداس'],[36,'El Tarf',36.77,8.31,'الطارف'],[37,'Tindouf',27.67,-8.15,'تندوف'],[38,'Tissemsilt',35.61,1.81,'تيسمسيلت'],[39,'El Oued',33.37,6.86,'الوادي'],[40,'Khenchela',35.43,7.14,'خنشلة'],[41,'Souk Ahras',36.29,7.95,'سوق أهراس'],[42,'Tipaza',36.59,2.45,'تيبازة'],[43,'Mila',36.45,6.26,'ميلة'],[44,'Aïn Defla',36.26,1.97,'عين الدفلى'],[45,'Naâma',33.27,-0.31,'النعامة'],[46,'Aïn Témouchent',35.30,-1.14,'عين تموشنت'],[47,'Ghardaïa',32.49,3.67,'غرداية'],[48,'Relizane',35.74,0.56,'غليزان'],[49,'Timimoun',29.26,0.24,'تيميمون'],[50,'Bordj Badji Mokhtar',21.33,0.95,'برج باجي مختار'],[51,'Ouled Djellal',34.42,5.07,'أولاد جلال'],[52,'Béni Abbès',30.13,-2.17,'بني عباس'],[53,'In Salah',27.20,2.47,'عين صالح'],[54,'In Guezzam',19.57,5.77,'عين قزام'],[55,'Touggourt',33.10,6.06,'تقرت'],[56,'Djanet',24.55,9.48,'جانت'],[57,'El M’Ghair',33.95,5.92,'المغير'],[58,'El Meniaa',30.58,2.88,'المنيعة']];
@@ -557,6 +559,7 @@ const ICON={
   copy:'<rect x="8.5" y="8.5" width="11" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
   star:'<path d="m12 3.8 2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8L12 3.8Z"/>',
   locate:'<circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/>',
   doc:'<path d="M6 3.5h12v17l-2.4-1.6-2.4 1.6-2.4-1.6-2.4 1.6L6 18.9V3.5Z"/><path d="M9.5 8.5h5M9.5 12.5h5"/>',
   swap:'<path d="M4 9h14l-3.5-3.5M20 15H6l3.5 3.5"/>',
   cancel:'<circle cx="12" cy="12" r="8.5"/><path d="m9 9 6 6M15 9l-6 6"/>',
@@ -593,12 +596,12 @@ let meWas='{}';
 function takeOthers(){
   const me=Store.me,now=obj(lsGet(LS_ME)),txt=JSON.stringify(now),was=JSON.parse(meWas),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
   if(!now.key||now.key!==me.key||txt===meWas)return false;
-  ['driverId','name','phone','push'].forEach(k=>{if(k in now&&same(me[k],was[k]))me[k]=now[k]});
+  ['driverId','name','phone','push','left'].forEach(k=>{if(k in now&&same(me[k],was[k]))me[k]=now[k]});
   const sent={...obj(me.sent)};Object.entries(obj(now.sent)).forEach(([c,k])=>{sent[c]={...obj(k),...obj(sent[c])}});me.sent=sent;
   const mine=arr(me.tracked);me.tracked=mine.concat(arr(now.tracked).filter(c=>!mine.includes(c)&&!arr(was.tracked).includes(c))).slice(0,8);
   meWas=txt;return true;
 }
-const saveMe=()=>{takeOthers();noStore=!lsSet(LS_ME,Store.me);meWas=JSON.stringify(Store.me)};
+const saveMe=()=>{takeOthers();noStore=!lsSet(LS_ME,Store.me);if(!noStore)meWas=JSON.stringify(Store.me)};
 const hasServer=()=>!!(window.google&&google.script&&google.script.run);
 const READS=new Set(['ver','load','track','kyc','photo','checkAdmin','promo']);
 const API=()=>String((window.KOLICAR||{}).api||'').trim();
@@ -825,7 +828,7 @@ const topups=()=>Object.values(Store.d.topups||{}).sort((a,b)=>(b.createdAt||0)-
 const topupsOf=id=>topups().filter(t=>t.driverId===id);
 const UNSURE={};
 async function payOnce(action,p,who,same){
-  const k=action+' '+who,old=UNSURE[k],again=old&&Date.now()-old.t<6e5&&Date.now()>=old.t,had=again?old.had:topupsOf(who).map(t=>t.id);
+  const k=action+' '+who,old=UNSURE[k],again=old&&(action==='topup'||Date.now()-old.t<6e5&&Date.now()>=old.t),had=again?old.had:topupsOf(who).map(t=>t.id);
   const ask=async()=>{const x=await fresh();return !x.ok||topupsOf(who).some(t=>!had.includes(t.id)&&same(t))?x:null};
   if(again){const x=await ask();if(x){if(x.ok)delete UNSURE[k];return x}}
   UNSURE[k]={had,t:Date.now()};
@@ -867,7 +870,7 @@ function activeList(){const a=Store.settings.activeWilayas;const l=Array.isArray
 function defaultPair(){const a=activeList();const f=a.includes(21)?21:a[0];const t=a.includes(16)&&f!==16?16:a.find(x=>x!==f);return [f,t]}
 const G={name:'home',arg:'',app:'',edit:'',was:null,from:'',
   sheet:null,shown:0,acting:false,sending:false,blank:false,
-  stars:0,decl:false,promo:null,photo:null,gone:[]};
+  stars:0,decl:false,promo:null,photo:null,gone:[],err:''};
 const ACT={},VIEWS={};
 const S={apf:'all',apq:'',adf:'all',adq:'',awf:'pending',sheet:null,confirmFn:null,chart:null,get route(){return G.name}};
 const LS_D='kolicar.draft',LS_J='kolicar.join';
@@ -901,7 +904,7 @@ const stepHead=(labels,n,key,title,text)=>h`${busline(labels,n-1,key)}<div class
 const stop=(id,label,todo,wait)=>{const v=bag(id)[id];return h`<button type="button" class="stopbtn ${has(v)?'':wait?'wait':'todo'}" id="b-${id}" data-act="pick" data-f="${id}"><i class="dot ${/from$/.test(id)?'o':'d'}"></i><span><small>${label}</small><b>${has(v)?wn(v):todo}</b></span>${ic('chev','flip')}</button>`};
 const helpPhone=()=>{const p=Store.settings.contactPhone||(window.KOLICAR||{}).phone;return validMobile(normPhone(p))||digits(p).length>=9?String(p):''};
 const helpMail=()=>{const m=String((window.KOLICAR||{}).email||'').trim();return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(m)?m:''};
-const teamBtn=(label,cls='sm call')=>helpPhone()?callBtn(helpPhone(),label||'Appeler l’équipe Kolicar',cls):helpMail()&&h`<a class="btn ${cls}" href="mailto:${helpMail()}">${ic('chat')}Écrire à l’équipe Kolicar</a>`;
+const teamBtn=(label,cls='sm call')=>helpPhone()?callBtn(helpPhone(),label||'Appeler l’équipe Kolicar',cls):helpMail()&&h`<a class="btn ${cls} mail" href="mailto:${helpMail()}">${ic('mail')}<span>Écrire à l’équipe Kolicar<small dir="ltr">${helpMail()}</small></span></a>`;
 const safeImg=s=>typeof s==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(s)?s:'';
 function shrinkImage(file,max,q){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const img=new Image();img.onload=()=>{const s=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',q))};img.onerror=rej;img.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
 
@@ -955,7 +958,9 @@ function paint(id,html,fresh){
 }
 const live=()=>G.blank||['home','help','mine','p','driver','carry'].includes(G.name)||['send','wallet'].includes(G.name)&&!G.arg||G.name==='track'&&!!G.arg;
 const STEPPED=()=>['send','join'].includes(G.name)&&!!G.arg;
-function foot(fresh){drawn.foot='';paint('foot',footView().s,fresh)}
+function foot(fresh){paint('foot',footView().s,fresh)}
+const errFoot=()=>h`<p class="errbox" id="send-e" role="alert">${G.err}</p>${/équipe.Kolicar/.test(G.err)&&teamBtn()}`;
+function stopped(why){G.err=why;foot();$('#foot [data-act=next]').focus()}
 const footView=()=>G.name==='join'?joinFoot():sendFoot();
 function draw(moved){
   const adm=inAdmin(),sub=!!subTitle(),tabs=!sub&&G.name!=='home'&&(!adm||adminAllowed()),steps=STEPPED()&&!G.blank,v=$('#view');
@@ -1029,7 +1034,7 @@ function show(path){
   if(name==='p'&&!arg)name='mine';
   if(['send','mine','p'].includes(name))setRole('customer');
   if(appOf(name)==='driver')setRole('driver');
-  if(G.name!==name||G.arg!==arg){G.stars=0;G.sum=undefined}
+  if(G.name!==name||G.arg!==arg){G.stars=0;G.sum=undefined;G.err=''}
   if(name!=='send'||G.edit!==(arg||'trip'))G.edit='';
   G.name=name;G.arg=arg||'';if(appOf(name))G.app=appOf(name);G.shown=performance.now();
   $('#toast').hidden=true;shut();draw(true);
@@ -1173,6 +1178,7 @@ function tripView(){
   ${!has(D.from)&&h`<div class="field">${locBtn('from')}</div>`}
   <button type="button" class="btn primary block" data-act="next">${G.edit?'Terminé':'Suivant'}</button>
   ${tripInfo()}
+  ${!G.edit&&h`<a class="quiet" href="city.fr.html#start">Envoyer dans Alger ?</a>`}
   ${howCard(HOW_SEND)}`;
 }
 
@@ -1203,7 +1209,7 @@ const STEP={
 };
 function sendFoot(){
   const last=G.arg==='4',p=SIZES[D.size]?priceFor(D.size):0,d=promoCut();
-  return h`${last&&h`<p class="errbox" id="send-e" role="alert"></p>`}<div class="pay">${p>0&&h`<span class="sum"><b>${DA(p-d)}</b><small>${d>0?`au lieu de ${DA(p)}`:'en espèces au chauffeur'}</small></span>`}<button type="button" class="btn primary ${G.sending?'is-busy':''}" data-act="next"${G.sending&&h` disabled`}>${last?'Créer l’envoi':G.edit?'Terminé':'Suivant'}</button></div>`;
+  return h`${last&&errFoot()}<div class="pay">${p>0&&h`<span class="sum"><b>${DA(p-d)}</b><small>${d>0?`au lieu de ${DA(p)}`:'en espèces au chauffeur'}</small></span>`}<button type="button" class="btn primary ${G.sending?'is-busy':''}" data-act="next"${G.sending&&h` disabled`}>${last?'Créer l’envoi':G.edit?'Terminé':'Suivant'}</button></div>`;
 }
 function faults(step){
   const e={},need=(id,m)=>{if(!String(D[id]||'').trim())e[id]=m},tel=id=>{if(!validMobile(normPhone(D[id])))e[id]=E_PHONE};
@@ -1250,7 +1256,7 @@ async function create(){
   if(!$('#decl').checked)return clean({decl:'Cochez d’abord la case pour confirmer le contenu.'});
   const v=id=>String(D[id]||'').trim(),onLast=()=>G.name==='send'&&G.arg==='4';
   const q={from:+D.from,to:+D.to,size:D.size,desc:v('desc').slice(0,80),value:Math.min(amountOf(D.value),1e7),senderName:v('sn'),senderPhone:normPhone(D.sp),recvName:v('rn'),recvPhone:normPhone(D.rp),payer:D.payer==='receiver'?'receiver':'sender',promo:codeOf(D.promo)};
-  G.sending=true;foot();
+  G.sending=true;G.err='';foot();
   let bad='',done=null;
   try{
     if(q.promo&&!(G.promo&&G.promo.code===q.promo&&G.promo.k===promoKey())&&!await checkPromo(true))bad='Vérifiez le code de réduction, ou effacez-le.';
@@ -1267,7 +1273,7 @@ async function create(){
   }finally{G.sending=false}
   if(!done){
     if(!onLast())return toast(bad,'bad');
-    foot();$('#send-e').textContent=bad;return $('#foot [data-act=next]').focus();
+    return stopped(bad);
   }
   const me=Store.me,code=done.code;
   me.sent={...(me.sent||{}),[code]:{...done.pins,t:Date.now()}};me.name=q.senderName;me.phone=q.senderPhone;saveMe();
@@ -1340,12 +1346,13 @@ const details=(p,k)=>h`<details class="card more" id="details"><summary>Détails
   ${!isOn(p)&&p.driverName&&fact('Chauffeur',p.driverName,', ',ltr(p.driverPlate))}</dl>${timeline(p)}</div></details>`;
 const receipt=p=>[`Reçu Kolicar : colis ${p.code}`,routeTxt(p.from,p.to),`${p.desc} · ${kg(p.size)}`,`Expéditeur : ${p.senderName}`,`Destinataire : ${p.recvName}`,`Chauffeur : ${p.driverName}, bus ${p.driverPlate}`,`Colis pris le ${when(evAt(p,'picked'))}`,evAt(p,'delivered')&&p.status==='delivered'?`Remis le ${when(evAt(p,'delivered'))}`:'',`Prix : ${DA(p.price)}, ${payerIs(p)}`,p.value>0?`Valeur déclarée : ${DA(p.value)}`:''].filter(Boolean).join('\n');
 const receiptBox=p=>raw(esc(receipt(p)).replace(esc(p.driverPlate),x=>`<span class="ltr">${x}</span>`));
+const problem=p=>(helpPhone()||helpMail())&&h`<a class="row" href="${helpPhone()?'tel:'+normPhone(helpPhone()):'mailto:'+helpMail()+'?subject='+encodeURIComponent('Kolicar, colis '+p.code)}">${ic(helpPhone()?'phone':'mail')}<span><b>Un problème avec ce colis ?</b><small>${helpPhone()?'Appelez l’équipe Kolicar':'Écrivez à l’équipe Kolicar'}</small></span></a>`;
 function options(p,k){
   const code=h` data-code="${p.code}"`,rows=[
     p.status==='delivered'&&rowBtn('again','refresh','Refaire un envoi identique','','',code),
     k&&!stale(p,k)&&isOn(p)&&rowBtn('copymsg','copy','Copier le message du destinataire','Avec le lien de suivi et son code','',code),
     evAt(p,'picked')&&p.status!=='cancelled'&&rowBtn('receipt','doc','Reçu de prise en charge','Qui a pris le colis, et quand','',code),
-    helpPhone()&&h`<a class="row" href="tel:${normPhone(helpPhone())}">${ic('phone')}<span><b>Un problème avec ce colis ?</b><small>Appelez l’équipe Kolicar</small></span></a>`,
+    problem(p),
     ['waiting','accepted'].includes(p.status)&&rowBtn('cancel','cancel','Annuler l’envoi','Gratuit avant la prise en charge','danger',code)].filter(Boolean);
   return rows.length>0&&h`<section><h2 class="group">Options</h2><div class="rows">${rows}</div></section>`;
 }
@@ -1409,10 +1416,11 @@ function trackResult(code){
     ${p.status==='delivered'&&rateCard(p)}
     ${p.driverName&&isOn(p)&&p.status!=='waiting'&&driverCard(p)}
     ${isOn(p)&&!p.example&&bell('track',p.code)}${details(p)}
+    ${!p.example&&problem(p)&&h`<div class="rows">${problem(p)}</div>`}
     <a class="quiet" href="#track">Suivre un autre colis</a>`;
 }
 const carried=()=>parcels().filter(p=>p.driverId===Store.me.driverId&&ACTIVE.includes(p.status));
-const onBoard=()=>carried().filter(p=>p.status!=='accepted');
+const onBoard=()=>myDriver()?carried().filter(p=>p.status!=='accepted'):[];
 const onMyLine=()=>{const d=myDriver();return d?parcels().filter(p=>p.status==='waiting'&&onLine(p,d)):[]};
 const lineName=d=>`${wn(d.from)} – ${wn(d.to)}`;
 const gain=p=>p.price-p.commission;
@@ -1461,7 +1469,7 @@ const JOIN={
   <div class="field"><label class="check"><input type="checkbox" id="commit" aria-describedby="commit-e"><span>Je m’engage à vérifier chaque colis avant de le prendre, à ne le remettre qu’avec le code du destinataire, à traiter avec les clients de Kolicar uniquement via l’application, et j’accepte les <a href="terms.fr.html" target="_blank" rel="noopener">conditions d’utilisation</a>.</span></label>${errLine('commit')}</div>`
 };
 const docBox=()=>h`${thumb(G.doc,'Photo de votre pièce')}${photoBtn('d-photo','Ajouter la photo',G.doc)}${errLine('d-photo')}<p class="hint">Seul le propriétaire de l’application la voit, pour vérifier votre identité.</p>`;
-const joinFoot=()=>h`${G.arg==='4'&&h`<p class="errbox" id="send-e" role="alert"></p>`}<button type="button" class="btn primary block ${G.sending?'is-busy':''}" data-act="next"${G.sending&&h` disabled`}>${G.arg==='4'?'Envoyer la demande':'Suivant'}</button>`;
+const joinFoot=()=>h`${G.arg==='4'&&errFoot()}<button type="button" class="btn primary block ${G.sending?'is-busy':''}" data-act="next"${G.sending&&h` disabled`}>${G.arg==='4'?'Envoyer la demande':'Suivant'}</button>`;
 function joinFaults(n){
   const e={},need=(id,m)=>{if(!String(J[id]||'').trim())e[id]=m};
   if(n===1){if(!has(J.j_from))e.j_from='Choisissez le début de votre ligne.';else if(!has(J.j_to)||+J.j_to===+J.j_from)e.j_to='Choisissez la fin de votre ligne.'}
@@ -1483,28 +1491,33 @@ async function register(){
   if(!clean(e))return;
   const v=id=>String(J[id]||'').trim(),stay=()=>G.name==='join'&&G.arg==='4';
   const driver={name:v('j_name'),phone:normPhone(J.j_phone),plate:latin(v('j_plate')),company:v('j_company'),from:+J.j_from,to:+J.j_to,ref:codeOf(J.j_ref)};
-  G.sending=true;foot();
+  G.sending=true;G.err='';foot();
   let r;try{r=await call('registerDriver',{driver,photo:G.doc},{quiet:true})}finally{G.sending=false}
   const d=r.ok&&((r.data||{}).drivers||{})[r.result.driverId],st=d&&(((r.data||{}).verify||{})[d.id]||{}).status||'pending';
-  const bad=!r.ok?errText(r):d&&normPhone(d.phone)!==driver.phone?'Ce téléphone est lié au compte d’un autre chauffeur : votre demande n’a pas été enregistrée. Inscrivez-vous depuis votre propre téléphone, ou contactez l’équipe Kolicar.':'';
-  if(bad){
+  const other=d&&normPhone(d.phone)!==driver.phone,known=!r.ok&&/déjà inscrit/.test(r.error||'');
+  if(!r.ok||other){
+    const bad=other?'Demande non enregistrée : un compte chauffeur existe déjà sur ce téléphone.':known?'Ce numéro est déjà inscrit.':errText(r);
     if(d)call('load',{},{quiet:true,silent:true});
     if(!stay())return toast(bad,'bad');
-    foot();$('#send-e').textContent=bad;return $('#foot [data-act=next]').focus();
+    stopped(bad);
+    if(known)loginSheet(typed(driver.phone));
+    if(other)sheet('Un compte existe sur ce téléphone',h`<p>${`Son numéro est le ${fmtPhone(d.phone)}. Votre nouvelle demande n’a pas été enregistrée.`}</p><p>Si c’est votre compte et que le numéro est faux, contactez l’équipe Kolicar pour le corriger. S’il est à un autre chauffeur, inscrivez-vous depuis votre propre téléphone.</p>${d.id!==Store.me.left&&h`<button type="button" class="btn primary" data-act="openacc" data-id="${d.id}">C’est mon compte, l’ouvrir</button>`}${teamBtn()}<button type="button" class="btn" data-act="close">Compris</button>`);
+    return;
   }
-  const flat=s=>String(s||'').replace(/\s+/g,' ').trim(),kept=d&&(st!=='pending'||flat(d.name)!==flat(driver.name)||flat(d.plate)!==flat(driver.plate)||+d.from!==driver.from||+d.to!==driver.to);
+  const flat=s=>String(s||'').replace(/\s+/g,' ').trim(),kept=d&&(d.id===Store.me.left||st!=='pending'||flat(d.company)!==flat(driver.company)||flat(d.name)!==flat(driver.name)||flat(d.plate)!==flat(driver.plate)||+d.from!==driver.from||+d.to!==driver.to);
   Store.me.driverId=r.result.driverId;saveMe();lsDel('kolicar.ref');J={};G.doc=null;saveDraft();
   await call('load',{},{quiet:true});
   go('driver',true);
   if(!kept)return toast('Demande reçue.','ok');
   sheet('Vous avez déjà un compte',h`<p>Voici le compte déjà enregistré sur ce téléphone ; rien n’y a été modifié. Pour corriger vos données, contactez l’équipe Kolicar.</p>${teamBtn()}<button type="button" class="btn" data-act="close">Compris</button>`);
 }
-const loginSheet=()=>sheet('Accès à un compte chauffeur',h`<p>Appelez l’équipe Kolicar pour obtenir un code d’accès à 6 chiffres, valable deux jours.</p>${teamBtn()}
-  <div class="field"><label for="lg-phone">Votre numéro enregistré</label><input id="lg-phone" type="tel" inputmode="tel" dir="ltr" maxlength="26" autocomplete="tel-national" placeholder="${PHONE_PH}" aria-describedby="lg-phone-e">${errLine('lg-phone')}</div>
+async function openAccount(id){Store.me.driverId=id;saveMe();J={};G.doc=null;saveDraft();await call('load',{},{quiet:true});shut();go('driver',true)}
+const loginSheet=known=>sheet(known?'Ce numéro est déjà inscrit':'Accès à un compte chauffeur',h`${known&&h`<p>Si ce compte est à vous, entrez avec un code. Si vous vous êtes trompé de numéro, fermez cette fenêtre et corrigez-le.</p>`}<p>Contactez l’équipe Kolicar pour obtenir un code d’accès à 6 chiffres, valable deux jours.</p>${teamBtn()}
+  <div class="field"><label for="lg-phone">Votre numéro enregistré</label><input id="lg-phone" type="tel" value="${known||''}" inputmode="tel" dir="ltr" maxlength="26" autocomplete="tel-national" placeholder="${PHONE_PH}" aria-describedby="lg-phone-e">${errLine('lg-phone')}</div>
   <div class="field"><label for="lg-code">Code d’accès</label><input id="lg-code" class="pin six" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-describedby="lg-code-e">${errLine('lg-code')}</div>
   ${sheetErr}<button type="button" class="btn primary" data-act="enter">Entrer</button>`);
 async function linked(phone){
-  const r=await call('registerDriver',{driver:{}},{quiet:true}),id=r.ok&&r.result?r.result.driverId:'',d=((r.data||{}).drivers||{})[id];
+  const r=await call('registerDriver',{driver:{phone}},{quiet:true}),id=r.ok&&r.result?r.result.driverId:'',d=((r.data||{}).drivers||{})[id];
   if(d&&normPhone(d.phone)===phone)return id;
   if(d)call('load',{},{quiet:true,silent:true});
   return '';
@@ -1514,14 +1527,16 @@ async function login(){
   showFault('lg-phone',bad.phone);showFault('lg-code',bad.code);
   if(bad.phone||bad.code)return $(bad.phone?'#lg-phone':'#lg-code').focus();
   fail('');
-  const r=await call('driverLogin',{phone,code},{quiet:true}),id=r.ok?(r.result.ok?r.result.driverId:''):r.busy?'':await linked(phone);
+  const r=await call('driverLogin',{phone,code},{quiet:true});
+  if(unsure(r)){Store.me.lost=phone;saveMe()}
+  const id=r.ok?(r.result.ok?r.result.driverId:''):!r.busy&&Store.me.lost===phone?await linked(phone):'';
   if(!id)return fail(r.ok?r.result.error:errText(r));
-  Store.me.driverId=id;saveMe();
+  Store.me.driverId=id;delete Store.me.lost;saveMe();
   await call('load',{},{quiet:true});
   shut();go('driver',true);toast('Vous êtes connecté à votre compte sur ce téléphone.','ok');
 }
 function leaveAccount(){
-  Store.me.driverId=null;saveMe();lsDel(LS_SEEN);G.gone=[];lsDel(LS_GONE);
+  Store.me.left=Store.me.driverId||Store.me.left;Store.me.driverId=null;delete Store.me.lost;saveMe();lsDel(LS_SEEN);G.gone=[];lsDel(LS_GONE);
   Store.d={...Store.d,drivers:{},driverLost:false,parcels:Object.fromEntries(Object.entries(Store.d.parcels).filter(([,p])=>p.own))};
   shut();go('driver',true);draw(true);call('load',{},{quiet:true,silent:true});
 }
@@ -1532,7 +1547,7 @@ function blockedBox(d,list){
   const x=monthly()?duesOf(d.id):null,min=list.reduce((m,p)=>Math.min(m,+p.commission||0),Infinity),free=availOf(d.id);
   const st=Store.settings,w=inCheck(d.id),short=!x&&list.length>0&&free<min;
   const win=list.length>0&&say('cash',`Sur votre ligne : ${plural(list.length,PARCELS)}, gain possible ${DA(sum(list,gain))}.`);
-  if(w>0&&(x?x.blocked&&(!x.late||w>=x.overdue)&&(!x.over||x.debt-w<st.creditLimit):short&&free+w>=min))return h`<section class="now">${head('Paiement en cours de vérification',`Numéro de virement reçu (${DA(w)}). Les réservations reprennent dès qu’il est vérifié : ne payez pas une deuxième fois.`)}${win}${teamBtn()}</section>`;
+  if(w>0&&(x?x.blocked&&(!x.late||w>=x.overdue)&&x.debt-w<st.creditLimit&&Math.max(0,x.debt-w)+reservedOf(d.id)+(list.length?min:0)<=st.creditLimit:short&&free+w>=min))return h`<section class="now">${head('Paiement en cours de vérification',`Numéro de virement reçu (${DA(w)}). Les réservations reprennent dès qu’il est vérifié : ne payez pas une deuxième fois.`)}${win}${teamBtn()}</section>`;
   if(x&&x.blocked)return h`<section class="now">${head('Compte suspendu jusqu’au paiement',x.late?`Les commissions du mois dernier (${DA(x.overdue)}) ne sont pas réglées. La date limite était le ${Store.settings.dueDay} de ce mois.`:`Vous devez ${DA(x.debt)}, le maximum autorisé.`)}${checking(d.id)}${win}<a class="btn primary" href="#wallet/pay">Régler maintenant</a></section>`;
   if(short)return h`<section class="now">${head('Solde insuffisant pour réserver',`La plus petite commission sur votre ligne est de ${DA(min)}, et votre solde disponible est de ${DA(free)}.`)}${checking(d.id)}${win}<a class="btn primary" href="#wallet/pay">Recharger</a></section>`;
   return null;
@@ -1635,7 +1650,7 @@ function sendPin(kind,code){
     ok:()=>pick?now()==='picked':now()==='delivered',
     text:pick?`Colis pris. Commission de ${DA(fee)} ${monthly()?'ajoutée':'déduite'}. Bonne route !`:'Colis remis. Merci !',
     wrong:(x,open)=>{
-      const m=x.locked?`Remise bloquée après ${MAX_FAIL} essais. Appelez l’équipe Kolicar.`:`Code incorrect. ${plural(x.left,['Il reste 1 essai','Il reste 2 essais','essais restants','essais restants'])}.`;
+      const m=x.locked?`Remise bloquée après ${MAX_FAIL} essais. Contactez l’équipe Kolicar.`:`Code incorrect. ${plural(x.left,['Il reste 1 essai','Il reste 2 essais','essais restants','essais restants'])}.`;
       if(!open)return toast(m,'bad');
       if(x.locked){close();return toast(m,'bad')}
       showFault('pin',m);$('#pin').value='';$('#pin').focus();
@@ -1650,7 +1665,7 @@ function walletView(){
   if(!driverVerified())return driverView();
   if(G.arg==='pay')return payView();
   const d=myDriver(),st=Store.settings,x=monthly()?duesOf(d.id):null,free=availOf(d.id),res=reservedOf(d.id),done=parcels().filter(p=>p.driverId===d.id&&p.status==='delivered'),fees=x?sum(parcels().flatMap(p=>(p.fees||[]).filter(f=>f.driverId===d.id&&f.t>=monthStart())),f=>f.amount):feesOf(d.id),L=ledgerOf(d.id).slice(0,20);
-  const top=x?h`<h1 tabindex="-1" class="lab">${x.bal>0?'Solde en votre faveur':'Vous devez'}</h1><p class="bigsum">${DA(x.bal>0?x.bal:x.debt)}</p>${x.debt>0&&h`<div class="meter" aria-hidden="true"><i style="width:${Math.min(100,Math.round(100*x.debt/st.creditLimit))}%"></i></div>`}<p>${x.late?`Dont ${DA(x.overdue)} du mois dernier, à régler au plus tard le ${st.dueDay}. Les réservations sont suspendues jusqu’au paiement.`:x.over?`Vous avez atteint le plafond de ${DA(st.creditLimit)}. Les réservations sont suspendues jusqu’au paiement.`:x.overdue>0?`Dont ${DA(x.overdue)} du mois dernier, à régler au plus tard le ${st.dueDay} de ce mois.`:x.debt>0?`À régler au plus tard le ${st.dueDay} du mois prochain. Plafond : ${DA(st.creditLimit)}.`:'Rien à régler pour le moment.'}</p>`
+  const top=x?h`<h1 tabindex="-1" class="lab">${x.bal>0?'Solde en votre faveur':'Vous devez'}</h1><p class="bigsum">${DA(x.bal>0?x.bal:x.debt)}</p>${x.debt>0&&h`<div class="meter" aria-hidden="true"><i style="width:${Math.min(100,Math.round(100*x.debt/st.creditLimit))}%"></i></div>`}<p>${x.late?`Dont ${DA(x.overdue)} du mois dernier : la date limite était le ${st.dueDay}. Les réservations sont suspendues jusqu’au paiement.`:x.over?`Vous avez atteint le plafond de ${DA(st.creditLimit)}. Les réservations sont suspendues jusqu’au paiement.`:x.overdue>0?`Dont ${DA(x.overdue)} du mois dernier, à régler au plus tard le ${st.dueDay} de ce mois.`:x.debt>0?`À régler au plus tard le ${st.dueDay} du mois prochain. Plafond : ${DA(st.creditLimit)}.`:'Rien à régler pour le moment.'}</p>`
     :h`<h1 tabindex="-1" class="lab">Solde disponible</h1><p class="bigsum">${DA(free)}</p><p>${res>0?`Plus ${DA(res)} réservés pour les commissions en cours.`:'La commission de chaque colis en est déduite à la prise en charge.'}</p>`;
   return h`<section class="now">${top}${checking(d.id)}<a class="btn ${x&&x.debt>0&&!due()?'plain':'primary'}" href="#wallet/pay">${x?'Régler':'Recharger'}</a></section>
     ${st.bonusPct>0&&h`<p class="tip">${ic('gift')}<span>${`Versez ${DA(st.bonusMin)} ou plus, et recevez ${st.bonusPct} % en bonus.`}</span></p>`}
@@ -1663,7 +1678,7 @@ function payView(){
   const st=Store.settings,d=due(),amounts=[...new Set([d,1000,2000,5000].filter(Boolean))],card=!!st.card,by=card?G.by||'card':'bm';
   if(G.sum===undefined)G.sum=String(d||'');
   return h`${head(monthly()?'Montant à régler':'Montant à recharger')}${checking(Store.me.driverId)}
-    <div class="field"><label class="sr" for="sum">Montant en dinars</label><div class="money"><input id="sum" type="text" inputmode="numeric" dir="ltr" autocomplete="off" value="${G.sum}" placeholder="0" aria-describedby="sum-e"><span>DA</span></div>${errLine('sum')}<div class="sugs">${amounts.map(a=>h`<button type="button" class="sug" data-act="sum" data-v="${a}" aria-pressed="${String(amountOf(G.sum)===a)}">${DA(a)}${a===d&&d>0?', tout le dû':''}</button>`)}</div></div>
+    <div class="field"><label class="sr" for="sum">Montant en dinars</label><div class="money"><input id="sum" type="text" inputmode="numeric" dir="ltr" autocomplete="off" value="${G.sum}" placeholder="0" aria-describedby="sum-e"><span>DA</span></div>${errLine('sum')}<div class="sugs">${amounts.map(a=>h`<button type="button" class="sug" data-act="sum" data-v="${a}" aria-pressed="${String(amountOf(G.sum)===a)}">${DA(a)}${a===d&&d>0?inCheck(Store.me.driverId)>0?', le reste dû':', tout le dû':''}</button>`)}</div></div>
     ${card&&h`<fieldset class="field"><legend>Comment payer ?</legend><div class="opts">${radio('by','card',by==='card','Carte Edahabia ou CIB','Montant ajouté aussitôt')}${radio('by','bm',by==='bm','Virement BaridiMob','Ajouté après vérification')}</div></fieldset>`}
     ${by==='card'?h`<section class="card">${st.card==='test'&&warnbox('Mode test : aucun argent réel n’est débité, et les vraies cartes ne fonctionnent pas.')}<p>Nous vous envoyons vers la page de paiement sécurisée Chargily Pay, puis vous revenez à Kolicar. Votre numéro de carte ne passe pas par notre application.</p><p class="errbox" id="pay-e" role="alert"></p><button type="button" class="btn primary" data-act="paycard">${raw(GOLD)}Payer par carte</button></section>`
       :h`<section class="card"><ol class="how"><li><span>Ouvrez BaridiMob et choisissez « Virement ».</span></li><li><div>${st.rip?h`<p>Virez le montant vers ce compte :</p><div class="rip"><b class="ltr" id="rip">${st.rip}</b><button type="button" class="btn sm" data-act="rip">${ic('copy')}Copier</button></div>`:h`<p>Virez le montant vers le compte de la plateforme. L’équipe vous donnera son numéro.</p>`}</div></li><li><span>Écrivez ici le numéro de l’opération affiché.</span></li></ol>
@@ -1677,10 +1692,11 @@ async function topup(){
   const ref=latin(G.ref).trim();showFault('ref',ref.length<4?'Saisissez le numéro tel qu’il apparaît dans BaridiMob.':'');
   if(ref.length<4)return $('#ref').focus();
   payErr('');
-  const amount=amountOf(G.sum),flat=s=>String(s||'').replace(/\s+/g,''),r=await payOnce('topup',{amount,ref},Store.me.driverId,t=>t.amount===amount&&flat(t.ref)===flat(ref));
+  const id=Store.me.driverId,amount=amountOf(G.sum),flat=s=>String(s||'').replace(/\s+/g,''),same=t=>t.amount===amount&&flat(t.ref)===flat(ref);
+  const old=topupsOf(id).find(t=>same(t)&&['pending','approved'].includes(topStatus(t))),r=old?{ok:true}:await payOnce('topup',{amount,ref},id,same);
   if(!r.ok)return payErr(errText(r));
   G.sum=undefined;G.ref='';if(G.name==='wallet')go('wallet',true);
-  toast('Numéro reçu. Le montant sera ajouté après vérification du virement.','ok');
+  toast(!old?'Numéro reçu. Le montant sera ajouté après vérification du virement.':topStatus(old)==='approved'?'Ce virement est déjà compté sur votre compte.':'Ce numéro nous est déjà parvenu. Le montant sera ajouté après vérification du virement.','ok');
 }
 async function payCard(){
   if(sumFault())return;
@@ -1691,7 +1707,7 @@ async function payCard(){
   toast('Redirection vers la page de paiement…');
   location.href=r.result.url;
 }
-const payAsked={};
+const payAsked={},askedAt={};
 async function payReturn(id,quiet){
   if(!id||payAsked[id])return;payAsked[id]=1;
   const r=await call('payCheck',{id},{quiet:true,silent:quiet});
@@ -1703,7 +1719,8 @@ async function payReturn(id,quiet){
 }
 function payPending(){
   if(!driverVerified())return;
-  topupsOf(Store.me.driverId).filter(t=>t.kind==='card'&&topStatus(t)==='paying'&&Date.now()-(t.createdAt||0)>6e4).slice(0,2).forEach(t=>payReturn(t.id,true));
+  const now=Date.now(),t=topupsOf(Store.me.driverId).find(t=>t.kind==='card'&&topStatus(t)==='paying'&&now-(t.createdAt||0)>6e4&&!(Math.abs(now-askedAt[t.id])<6e4));
+  if(t){askedAt[t.id]=now;payReturn(t.id,true)}
 }
 const door=(role,icon,title,text)=>h`<button type="button" class="door ${role}" data-act="door" data-role="${role}"><span class="badge">${ic(icon)}</span><span><b>${title}</b><small>${text}</small></span>${ic('chev','flip')}</button>`;
 const installRow=()=>isApp()?'':isIOS()?rowBtn('ios-how','share','Installer Kolicar sur iPhone','Une icône sur l’écran, et des notifications'):rowLink('download.fr.html','mobile','Application Android','À télécharger sur votre téléphone',true);
@@ -1714,6 +1731,7 @@ function homeView(){
   <h2>Que voulez-vous faire ?</h2>
   ${door('customer','box','Envoyer un colis','Et le suivre jusqu’à l’arrivée')}
   ${door('driver','bus','Je suis chauffeur de bus','Je transporte des colis et j’encaisse')}
+  <a class="door city" href="city.fr.html#start"><span class="badge">${ic('pin')}</span><span><b>Dans Alger</b><small>D’une commune à l’autre, ouverture prochaine</small></span>${ic('chev','flip')}</a>
   <div class="rows">${rowLink('#track','pin','Suivre un colis qui m’est destiné','Avec le code de suivi reçu')}${rowLink('#help','help','Comment fonctionne Kolicar ?')}${installRow()}${adminRow()}</div>`;
 }
 
@@ -1726,7 +1744,7 @@ const qaSend=()=>[
   ['Qu’est-il interdit d’envoyer ?','Argent et chèques, or et bijoux, médicaments, produits inflammables, armes, stupéfiants, animaux, et aliments qui se gâtent en route.']];
 const qaDrive=()=>[
   ['Combien je gagne par colis ?',`Votre gain s’affiche avant la réservation : le prix moins la commission (${Store.settings.commission} %).`,'Vous encaissez le prix entier en espèces, auprès de l’expéditeur ou du destinataire.'],
-  ['Comment payer la commission ?',Store.settings.card?'Depuis « Mon solde » : par carte Edahabia ou CIB, par virement BaridiMob, ou en espèces au propriétaire.':'Depuis « Mon solde » : par virement BaridiMob, ou en espèces au propriétaire.'],
+  ['Comment payer la commission ?',`Depuis « Mon solde » : ${Store.settings.card?'par carte Edahabia ou CIB, ou par virement BaridiMob':'par virement BaridiMob'}${helpPhone()?', ou en espèces au propriétaire':''}.`],
   ['Je ne peux plus prendre un colis réservé, que faire ?','Appelez l’expéditeur, puis annulez la réservation depuis « À bord ».',Store.settings.cancelFee&&'La commission du colis vous est comptée ; vous voyez le montant avant de confirmer.'],
   ['Le destinataire n’a pas son code, que faire ?','C’est l’expéditeur qui l’a. Demandez au destinataire de l’appeler.','Ne remettez pas le colis sans le code : c’est votre preuve de remise.'],
   ['Le destinataire n’est pas venu, que faire ?','Appelez-le, ainsi que l’expéditeur, depuis « À bord ». Sans réponse, contactez l’équipe Kolicar.']];
@@ -1735,7 +1753,7 @@ function helpView(){
   const drive=app()==='driver',phone=helpPhone(),mail=helpMail(),u=appUrl();
   return h`${head('Aide')}${howCard(drive?HOW_DRIVE():HOW_SEND)}
   <div class="rows">${(drive?qaDrive():qaSend()).map(([q,...a],i)=>h`<details class="qa" id="qa-${i}"><summary>${q}${ic('down')}</summary><div class="in">${a.filter(Boolean).map(t=>h`<p>${t}</p>`)}</div></details>`)}</div>
-  ${(phone||mail)&&h`<div class="rows">${phone&&rowLink('tel:'+normPhone(phone),'phone','Appeler l’équipe Kolicar',ltr(fmtPhone(phone)))}${mail&&rowLink('mailto:'+mail,'chat','Écrire à l’équipe Kolicar',ltr(mail))}</div>`}
+  ${(phone||mail)&&h`<div class="rows">${phone&&rowLink('tel:'+normPhone(phone),'phone','Appeler l’équipe Kolicar',ltr(fmtPhone(phone)))}${mail&&rowLink('mailto:'+mail,'mail','Écrire à l’équipe Kolicar',ltr(mail))}</div>`}
   ${Store.ready&&bell(drive&&driverVerified()?'driver':'customer')}
   <section class="card"><fieldset class="field"><legend>Taille du texte</legend><div class="opts c2">${radio('big',0,!isBig(),'Normale')}${radio('big',1,isBig(),'Grande')}</div></fieldset></section>
   <div class="rows">
@@ -2181,7 +2199,7 @@ Object.assign(ACT,{
       return r;
     },{text:'Merci pour votre note.',ok:done});
   },
-  login:loginSheet,enter:login,
+  login:()=>loginSheet(),enter:login,openacc:d=>openAccount(d.id),
   demo:async()=>{
     const r=await call('demoDriver',{},{quiet:true});if(!r.ok)return toast(errText(r),'bad');
     Store.me.driverId=r.result.driverId;saveMe();await call('load',{},{quiet:true});
@@ -2239,7 +2257,7 @@ document.addEventListener('input',e=>{
   if(f.id==='sum'){G.sum=f.value;showFault('sum','');return document.querySelectorAll('.sug[data-act=sum]').forEach(s=>s.setAttribute('aria-pressed',String(+s.dataset.v===amountOf(f.value))))}
   if(!f.dataset.f)return;
   bag(f.id)[f.id]=f.value;saveDraft();showFault(f.id,'');pressed(f.id,f.value);
-  if(f.id==='promo'){const m=$('#promo-msg');m.textContent='';m.className='hint';if(G.promo){G.promo=null;foot()}}
+  if(f.id==='promo'){const m=$('#promo-msg');m.textContent='';m.className='hint';if(G.promo||G.err){G.promo=null;G.err='';foot()}}
 });
 document.addEventListener('change',async e=>{
   const f=e.target;
@@ -2270,7 +2288,7 @@ document.addEventListener('keydown',e=>{
   if(t.dataset.f&&n)n.focus();else if(t.dataset.f&&b)b.click();else t.blur();
 });
 document.addEventListener('submit',e=>{e.preventDefault();adminSubmit(e.target)});
-addEventListener('storage',e=>{if(e.key===LS_ME&&takeOthers())call('load',{},{quiet:true,silent:true})});
+addEventListener('storage',e=>{if(e.key===LS_ME&&takeOthers()){pushSynced=(Store.me.driverId||'')+'|'+(Store.adm?'a':'');call('load',{},{quiet:true,silent:true})}});
 addEventListener('popstate',()=>{
   const path=location.hash.slice(1);
   if(G.sheet){close();if(path!==here())mark(here(),depth()+1);return}
@@ -2319,8 +2337,8 @@ function start(){
   const pay=String(q.get('pay')||'').replace(/[^A-Za-z0-9-]/g,'').slice(0,12),hash=location.hash.slice(1);
   const first=fromLink(q)||(known(hash.split('/')[0])?hash:'')||roleHome(getRole());
   try{history.replaceState({n:0},'',(hasServer()?'':location.pathname)+'#'+first)}catch(e){}
-  show(first);
   if(pay&&Store.me.driverId)payReturn(pay);
+  show(first);
   if(hasServer()){try{google.script.url.getLocation(loc=>{const p=(loc&&loc.parameter)||{};if(p.t)go(pathOf(p.t));else if('admin' in p)go('admin')})}catch(e){}}
   if('serviceWorker' in navigator&&!hasServer()&&(location.protocol==='https:'||/^(127\.0\.0\.1|localhost)$/.test(location.hostname))){
     const sw=navigator.serviceWorker;

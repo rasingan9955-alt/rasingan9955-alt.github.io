@@ -100,6 +100,7 @@ main>*{flex:none}
 .btn.primary{background:linear-gradient(180deg,var(--primary-hi),var(--primary));color:var(--primary-ink);box-shadow:0 5px 14px rgba(31,86,216,.26)}
 .btn.wa{background:var(--wa);color:#fff}
 .btn.call{background:var(--primary-soft);color:var(--primary)}
+.btn.mail span{min-width:0}.btn.mail small{display:block;font-size:.82rem;font-weight:400;overflow-wrap:anywhere}
 .btn.danger{background:var(--bad-soft);color:var(--bad)}
 .btn.sm{min-height:48px;padding:8px 16px;font-size:.98rem;border-radius:14px}
 .btn[disabled]{opacity:.6;cursor:not-allowed;box-shadow:none}
@@ -167,6 +168,7 @@ main>*{flex:none}
 .door .badge{display:grid;place-items:center;width:62px;height:62px;border-radius:19px;background:var(--primary);color:var(--primary-ink)}
 .door .badge .ic{width:33px;height:33px}
 .door.driver .badge{background:var(--gold);color:var(--gold-ink)}
+a.door{text-decoration:none}.door.city .badge{background:var(--primary-soft);color:var(--primary)}
 @media (max-width:380px){.door{gap:12px;padding:14px}.door .badge{width:50px;height:50px;border-radius:16px}.door .badge .ic{width:28px;height:28px}}
 
 /* من أين إلى أين */
@@ -521,7 +523,7 @@ const sum=(a,f)=>a.reduce((s,x)=>s+(Number(f(x))||0),0);
 function at(t){
   if(!t)return '';
   const k=Math.round((dayStart(t)-dayStart())/864e5),s=fmtWith(hourF,t);
-  return k===0?`اليوم ${s}`:k===-1?`أمس ${s}`:when(t);
+  return k===0?`اليوم ${s}`:k===-1?`أمس ${s}`:`في ${when(t)}`;
 }
 
 /* الاسم باللغة الأخرى في آخر كل سطر: يفيد البحث فقط */
@@ -603,6 +605,7 @@ const ICON={
   copy:'<rect x="8.5" y="8.5" width="11" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
   star:'<path d="m12 3.8 2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8L12 3.8Z"/>',
   locate:'<circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/>',
   doc:'<path d="M6 3.5h12v17l-2.4-1.6-2.4 1.6-2.4-1.6-2.4 1.6L6 18.9V3.5Z"/><path d="M9.5 8.5h5M9.5 12.5h5"/>',
   swap:'<path d="M4 9h14l-3.5-3.5M20 15H6l3.5 3.5"/>',
   cancel:'<circle cx="12" cy="12" r="8.5"/><path d="m9 9 6 6M15 9l-6 6"/>',
@@ -647,12 +650,12 @@ let meWas='{}';
 function takeOthers(){
   const me=Store.me,now=obj(lsGet(LS_ME)),txt=JSON.stringify(now),was=JSON.parse(meWas),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
   if(!now.key||now.key!==me.key||txt===meWas)return false;
-  ['driverId','name','phone','push'].forEach(k=>{if(k in now&&same(me[k],was[k]))me[k]=now[k]});
+  ['driverId','name','phone','push','left'].forEach(k=>{if(k in now&&same(me[k],was[k]))me[k]=now[k]});
   const sent={...obj(me.sent)};Object.entries(obj(now.sent)).forEach(([c,k])=>{sent[c]={...obj(k),...obj(sent[c])}});me.sent=sent;
   const mine=arr(me.tracked);me.tracked=mine.concat(arr(now.tracked).filter(c=>!mine.includes(c)&&!arr(was.tracked).includes(c))).slice(0,8);
   meWas=txt;return true;
 }
-const saveMe=()=>{takeOthers();noStore=!lsSet(LS_ME,Store.me);meWas=JSON.stringify(Store.me)};
+const saveMe=()=>{takeOthers();noStore=!lsSet(LS_ME,Store.me);if(!noStore)meWas=JSON.stringify(Store.me)};
 const hasServer=()=>!!(window.google&&google.script&&google.script.run);
 const READS=new Set(['ver','load','track','kyc','photo','checkAdmin','promo']);
 const API=()=>String((window.KOLICAR||{}).api||'').trim();
@@ -905,10 +908,10 @@ const drvStatus=id=>((Store.d.verify||{})[id]||{}).status||'pending';
 const topStatus=t=>{const s=((Store.d.approvals||{})[t.id]||{}).status||'pending';return s==='pending'&&t.kind==='card'?(Date.now()-(t.createdAt||0)>864e5?'rejected':'paying'):s};
 const topups=()=>Object.values(Store.d.topups||{}).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
 const topupsOf=id=>topups().filter(t=>t.driverId===id);
-/* مبلغ ضاع جوابه: قبل إرساله مرة ثانية نسأل الخادم هل سجّله، حتى لا يُسجَّل مرتين. بعد عشر دقائق نعدّه مبلغاً جديداً */
+/* مبلغ ضاع جوابه: قبل إرساله مرة ثانية نسأل الخادم هل سجّله، حتى لا يُسجَّل مرتين. بعد عشر دقائق نعدّه مبلغاً جديداً، إلا التحويل: رقمه يكفي لنعرفه */
 const UNSURE={};
 async function payOnce(action,p,who,same){
-  const k=action+' '+who,old=UNSURE[k],again=old&&Date.now()-old.t<6e5&&Date.now()>=old.t,had=again?old.had:topupsOf(who).map(t=>t.id);
+  const k=action+' '+who,old=UNSURE[k],again=old&&(action==='topup'||Date.now()-old.t<6e5&&Date.now()>=old.t),had=again?old.had:topupsOf(who).map(t=>t.id);
   /* الجواب: وُجد (نجاح)، أو تعذر السؤال (خطأ)، أو لا شيء (لم يُسجَّل) */
   const ask=async()=>{const x=await fresh();return !x.ok||topupsOf(who).some(t=>!had.includes(t.id)&&same(t))?x:null};
   if(again){const x=await ask();if(x){if(x.ok)delete UNSURE[k];return x}}
@@ -952,7 +955,7 @@ function defaultPair(){const a=activeList();const f=a.includes(21)?21:a[0];const
 /* ===== ما تعرفه الصفحة الآن ===== */
 const G={name:'home',arg:'',app:'',edit:'',was:null,from:'',      /* الشاشة، والقسم، وما يُعدَّل، ومن أين جئنا */
   sheet:null,shown:0,acting:false,sending:false,blank:false,      /* نافذة مفتوحة؟ متى ظهرت الشاشة؟ هل يُرسل شيء الآن؟ */
-  stars:0,decl:false,promo:null,photo:null,gone:[]};
+  stars:0,decl:false,promo:null,photo:null,gone:[],err:''};
 const ACT={},VIEWS={};                                         /* أفعال الأزرار، وشاشات الإدارة */
 /* حالة لوحة الإدارة: المرشحات والنافذة المفتوحة */
 const S={apf:'all',apq:'',adf:'all',adq:'',awf:'pending',sheet:null,confirmFn:null,chart:null,get route(){return G.name}};
@@ -994,7 +997,7 @@ const stop=(id,label,todo,wait)=>{const v=bag(id)[id];return h`<button type="but
 const helpPhone=()=>{const p=Store.settings.contactPhone||(window.KOLICAR||{}).phone;return validMobile(normPhone(p))||digits(p).length>=9?String(p):''};
 const helpMail=()=>{const m=String((window.KOLICAR||{}).email||'').trim();return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(m)?m:''};
 /* إدارة كوليكار: بالهاتف، وإلا بالبريد */
-const teamBtn=(label,cls='sm call')=>helpPhone()?callBtn(helpPhone(),label||'اتصل بإدارة كوليكار',cls):helpMail()&&h`<a class="btn ${cls}" href="mailto:${helpMail()}">${ic('chat')}راسل إدارة كوليكار</a>`;
+const teamBtn=(label,cls='sm call')=>helpPhone()?callBtn(helpPhone(),label||'اتصل بإدارة كوليكار',cls):helpMail()&&h`<a class="btn ${cls} mail" href="mailto:${helpMail()}">${ic('mail')}<span>راسل إدارة كوليكار<small dir="ltr">${helpMail()}</small></span></a>`;
 /* الصور: تُصغّر على الهاتف قبل الإرسال */
 const safeImg=s=>typeof s==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(s)?s:'';
 function shrinkImage(file,max,q){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const img=new Image();img.onload=()=>{const s=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',q))};img.onerror=rej;img.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
@@ -1056,7 +1059,11 @@ function paint(id,html,fresh){
 /* شاشات ليس فيها ما يكتبه المستعمل: تتجدد وحدها حين يصل جديد */
 const live=()=>G.blank||['home','help','mine','p','driver','carry'].includes(G.name)||['send','wallet'].includes(G.name)&&!G.arg||G.name==='track'&&!!G.arg;
 const STEPPED=()=>['send','join'].includes(G.name)&&!!G.arg;
-function foot(fresh){drawn.foot='';paint('foot',footView().s,fresh)}
+function foot(fresh){paint('foot',footView().s,fresh)}
+/* سبب التوقف يبقى فوق الزر ولو وصل جديد وأُعيد الرسم، حتى الضغطة التالية أو الخروج من الخطوة */
+/* سبب يطلب التواصل مع الإدارة: معه زرها */
+const errFoot=()=>h`<p class="errbox" id="send-e" role="alert">${G.err}</p>${/إدارة كوليكار/.test(G.err)&&teamBtn()}`;
+function stopped(why){G.err=why;foot();$('#foot [data-act=next]').focus()}
 const footView=()=>G.name==='join'?joinFoot():sendFoot();
 function draw(moved){
   const adm=inAdmin(),sub=!!subTitle(),tabs=!sub&&G.name!=='home'&&(!adm||adminAllowed()),steps=STEPPED()&&!G.blank,v=$('#view');
@@ -1137,7 +1144,7 @@ function show(path){
   if(name==='p'&&!arg)name='mine';
   if(['send','mine','p'].includes(name))setRole('customer');
   if(appOf(name)==='driver')setRole('driver');
-  if(G.name!==name||G.arg!==arg){G.stars=0;G.sum=undefined}       /* المبلغ المقترح يُحسب من جديد عند كل دخول */
+  if(G.name!==name||G.arg!==arg){G.stars=0;G.sum=undefined;G.err=''}       /* المبلغ المقترح يُحسب من جديد عند كل دخول */
   if(name!=='send'||G.edit!==(arg||'trip'))G.edit='';
   G.name=name;G.arg=arg||'';if(appOf(name))G.app=appOf(name);G.shown=performance.now();
   $('#toast').hidden=true;shut();draw(true);
@@ -1299,6 +1306,7 @@ function tripView(){
   ${!has(D.from)&&h`<div class="field">${locBtn('from')}</div>`}
   <button type="button" class="btn primary block" data-act="next">${G.edit?'تم':'التالي'}</button>
   ${tripInfo()}
+  ${!G.edit&&h`<a class="quiet" href="city.html#start">ترسل داخل العاصمة؟</a>`}
   ${howCard(HOW_SEND)}`;
 }
 
@@ -1329,7 +1337,7 @@ const STEP={
 };
 function sendFoot(){
   const last=G.arg==='4',p=SIZES[D.size]?priceFor(D.size):0,d=promoCut();
-  return h`${last&&h`<p class="errbox" id="send-e" role="alert"></p>`}<div class="pay">${p>0&&h`<span class="sum"><b>${DA(p-d)}</b><small>${d>0?`بدل ${DA(p)}`:'نقداً للسائق'}</small></span>`}<button type="button" class="btn primary ${G.sending?'is-busy':''}" data-act="next"${G.sending&&h` disabled`}>${last?'أنشئ الطلب':G.edit?'تم':'التالي'}</button></div>`;
+  return h`${last&&errFoot()}<div class="pay">${p>0&&h`<span class="sum"><b>${DA(p-d)}</b><small>${d>0?`بدل ${DA(p)}`:'نقداً للسائق'}</small></span>`}<button type="button" class="btn primary ${G.sending?'is-busy':''}" data-act="next"${G.sending&&h` disabled`}>${last?'أنشئ الطلب':G.edit?'تم':'التالي'}</button></div>`;
 }
 /* ما ينقص كل خطوة: رقم الخانة والرسالة التي تظهر تحتها */
 function faults(step){
@@ -1380,7 +1388,7 @@ async function create(){
   const v=id=>String(D[id]||'').trim(),onLast=()=>G.name==='send'&&G.arg==='4';
   const q={from:+D.from,to:+D.to,size:D.size,desc:v('desc').slice(0,80),value:Math.min(amountOf(D.value),1e7),senderName:v('sn'),senderPhone:normPhone(D.sp),recvName:v('rn'),recvPhone:normPhone(D.rp),payer:D.payer==='receiver'?'receiver':'sender',promo:codeOf(D.promo)};
   /* الزر مقفل حتى يصل الجواب، ولو رجع المرسل إلى خطوة سابقة ثم عاد */
-  G.sending=true;foot();
+  G.sending=true;G.err='';foot();
   let bad='',done=null;
   try{
     if(q.promo&&!(G.promo&&G.promo.code===q.promo&&G.promo.k===promoKey())&&!await checkPromo(true))bad='راجع كود الخصم، أو امسحه.';
@@ -1397,7 +1405,7 @@ async function create(){
   }finally{G.sending=false}
   if(!done){
     if(!onLast())return toast(bad,'bad');
-    foot();$('#send-e').textContent=bad;return $('#foot [data-act=next]').focus();
+    return stopped(bad);
   }
   const me=Store.me,code=done.code;
   me.sent={...(me.sent||{}),[code]:{...done.pins,t:Date.now()}};me.name=q.senderName;me.phone=q.senderPhone;saveMe();
@@ -1477,12 +1485,13 @@ const details=(p,k)=>h`<details class="card more" id="details"><summary>تفاص
 /* وصل الاستلام: يثبت من أخذ الطرد، ومتى، وبأي حافلة */
 const receipt=p=>[`وصل كوليكار: الطرد ${p.code}`,routeTxt(p.from,p.to),`${p.desc} · ${kg(p.size)}`,`المرسل: ${p.senderName}`,`المستلم: ${p.recvName}`,`السائق: ${p.driverName}، الحافلة ${p.driverPlate}`,`أخذ الطرد: ${when(evAt(p,'picked'))}`,evAt(p,'delivered')&&p.status==='delivered'?`سُلِّم: ${when(evAt(p,'delivered'))}`:'',`السعر: ${DA(p.price)}، ${payerIs(p)}`,p.value>0?`القيمة المصرّح بها: ${DA(p.value)}`:''].filter(Boolean).join('\n');
 const receiptBox=p=>raw(esc(receipt(p)).replace(esc(p.driverPlate),x=>`<span class="ltr">${x}</span>`));
+const problem=p=>(helpPhone()||helpMail())&&h`<a class="row" href="${helpPhone()?'tel:'+normPhone(helpPhone()):'mailto:'+helpMail()+'?subject='+encodeURIComponent('كوليكار، الطرد '+p.code)}">${ic(helpPhone()?'phone':'mail')}<span><b>مشكلة في هذا الطرد؟</b><small>${helpPhone()?'اتصل بإدارة كوليكار':'راسل إدارة كوليكار'}</small></span></a>`;
 function options(p,k){
   const code=h` data-code="${p.code}"`,rows=[
     p.status==='delivered'&&rowBtn('again','refresh','أرسل طرداً مثله','','',code),
     k&&!stale(p,k)&&isOn(p)&&rowBtn('copymsg','copy','انسخ رسالة المستلم','فيها رابط التتبّع ورمزه','',code),
     evAt(p,'picked')&&p.status!=='cancelled'&&rowBtn('receipt','doc','وصل الاستلام','من أخذ الطرد ومتى','',code),
-    helpPhone()&&h`<a class="row" href="tel:${normPhone(helpPhone())}">${ic('phone')}<span><b>مشكلة في هذا الطرد؟</b><small>اتصل بإدارة كوليكار</small></span></a>`,
+    problem(p),
     ['waiting','accepted'].includes(p.status)&&rowBtn('cancel','cancel','إلغاء الطلب','مجاناً قبل أن يأخذه السائق','danger',code)].filter(Boolean);
   return rows.length>0&&h`<section><h2 class="group">خيارات</h2><div class="rows">${rows}</div></section>`;
 }
@@ -1550,12 +1559,13 @@ function trackResult(code){
     ${p.status==='delivered'&&rateCard(p)}
     ${p.driverName&&isOn(p)&&p.status!=='waiting'&&driverCard(p)}
     ${isOn(p)&&!p.example&&bell('track',p.code)}${details(p)}
+    ${!p.example&&problem(p)&&h`<div class="rows">${problem(p)}</div>`}
     <a class="quiet" href="#track">تتبّع طرداً آخر</a>`;
 }
 /* ===== السائق: حساب، ثم طرود الخط، وما معه، ورصيده ===== */
 const carried=()=>parcels().filter(p=>p.driverId===Store.me.driverId&&ACTIVE.includes(p.status));
 /* أُوقف حسابه وفي حافلته طرود؟ يسلّمها أولاً، والخادم يقبل ذلك */
-const onBoard=()=>carried().filter(p=>p.status!=='accepted');
+const onBoard=()=>myDriver()?carried().filter(p=>p.status!=='accepted'):[];
 const onMyLine=()=>{const d=myDriver();return d?parcels().filter(p=>p.status==='waiting'&&onLine(p,d)):[]};
 const lineName=d=>`${wn(d.from)} – ${wn(d.to)}`;
 const gain=p=>p.price-p.commission;
@@ -1574,7 +1584,7 @@ function gateView(){
 const lostView=()=>h`<section class="now">${head('هذا الهاتف لم يعد مربوطاً بحسابك','ربما دخلت إلى حسابك من هاتف آخر. اطلب رمز دخول من إدارة كوليكار.')}<button type="button" class="btn primary" data-act="login">ادخل برمز</button></section>${teamBtn()}<button type="button" class="quiet" data-act="newdriver">سجّل كسائق جديد</button>`;
 function pendingView(d,s){
   const wait=s==='pending',n=onBoard().length;
-  return h`<section class="now">${wait?head('نراجع طلبك',`نتحقق من هويتك ومن رخصة الحافلة، ثم نتصل بك على ${fmtPhone(d.phone)}.`):head(s==='rejected'?'لم يُقبل طلبك':'حسابك موقوف','اتصل بإدارة كوليكار لتعرف السبب.')}${n>0&&h`${say('box',`ما زال معك ${plural(n,PARCELS)}. أكمل التسليم أولاً.`)}<a class="btn primary" href="#carry">الطرود التي معك</a>`}${!wait&&teamBtn('',n>0?'':'primary')}</section>
+  return h`<section class="now">${wait?head('نراجع طلبك',`نتحقق من هويتك ومن رخصة الحافلة، ثم نتصل بك على ${fmtPhone(d.phone)}.`):head(s==='rejected'?'لم يُقبل طلبك':'حسابك موقوف','تواصل مع إدارة كوليكار لتعرف السبب.')}${n>0&&h`${say('box',`ما زال معك ${plural(n,PARCELS)}. أكمل التسليم أولاً.`)}<a class="btn primary" href="#carry">الطرود التي معك</a>`}${!wait&&teamBtn('',n>0?'':'primary')}</section>
     ${wait&&bell('pending')}${profile(d)}
     ${wait&&adminAllowed()&&h`<a class="btn" href="#admin">أنت صاحب التطبيق: راجع الطلب من اللوحة</a>`}
     <button type="button" class="quiet" data-act="logout">استعمل حساباً آخر</button>`;
@@ -1606,7 +1616,7 @@ const JOIN={
   <div class="field"><label class="check"><input type="checkbox" id="commit" aria-describedby="commit-e"><span>ألتزم بمعاينة كل طرد قبل حمله، وبألا أسلّمه إلا برمز المستلم، وبأن أتعامل مع زبائن كوليكار عبر التطبيق فقط، وأقبل <a href="terms.html" target="_blank" rel="noopener">شروط الاستعمال</a>.</span></label>${errLine('commit')}</div>`
 };
 const docBox=()=>h`${thumb(G.doc,'صورة وثيقتك')}${photoBtn('d-photo','أضف صورة الوثيقة',G.doc)}${errLine('d-photo')}<p class="hint">يراها صاحب التطبيق وحده ليتحقق من هويتك.</p>`;
-const joinFoot=()=>h`${G.arg==='4'&&h`<p class="errbox" id="send-e" role="alert"></p>`}<button type="button" class="btn primary block ${G.sending?'is-busy':''}" data-act="next"${G.sending&&h` disabled`}>${G.arg==='4'?'أرسل الطلب':'التالي'}</button>`;
+const joinFoot=()=>h`${G.arg==='4'&&errFoot()}<button type="button" class="btn primary block ${G.sending?'is-busy':''}" data-act="next"${G.sending&&h` disabled`}>${G.arg==='4'?'أرسل الطلب':'التالي'}</button>`;
 function joinFaults(n){
   const e={},need=(id,m)=>{if(!String(J[id]||'').trim())e[id]=m};
   if(n===1){if(!has(J.j_from))e.j_from='اختر أول خطّك.';else if(!has(J.j_to)||+J.j_to===+J.j_from)e.j_to='اختر آخر خطّك.'}
@@ -1628,31 +1638,38 @@ async function register(){
   if(!clean(e))return;
   const v=id=>String(J[id]||'').trim(),stay=()=>G.name==='join'&&G.arg==='4';
   const driver={name:v('j_name'),phone:normPhone(J.j_phone),plate:latin(v('j_plate')),company:v('j_company'),from:+J.j_from,to:+J.j_to,ref:codeOf(J.j_ref)};
-  G.sending=true;foot();
+  G.sending=true;G.err='';foot();
   let r;try{r=await call('registerDriver',{driver,photo:G.doc},{quiet:true})}finally{G.sending=false}
   /* الهاتف مربوط بحساب من قبل؟ الخادم يُرجع الحساب القديم ولا يسجّل شيئاً جديداً، فلا نقول «وصل طلبك» */
   const d=r.ok&&((r.data||{}).drivers||{})[r.result.driverId],st=d&&(((r.data||{}).verify||{})[d.id]||{}).status||'pending';
-  const bad=!r.ok?errText(r):d&&normPhone(d.phone)!==driver.phone?'هذا الهاتف مربوط بحساب سائق آخر، ولم يُسجَّل طلبك. سجّل من هاتفك أنت، أو اتصل بإدارة كوليكار.':'';
-  if(bad){
+  const other=d&&normPhone(d.phone)!==driver.phone,known=!r.ok&&/مسجّل من قبل/.test(r.error||'');
+  if(!r.ok||other){
+    const bad=other?'لم يُسجَّل طلبك، لأن على هذا الهاتف حساب سائق من قبل.':known?'هذا الرقم مسجّل من قبل.':errText(r);
     if(d)call('load',{},{quiet:true,silent:true});
     if(!stay())return toast(bad,'bad');
-    foot();$('#send-e').textContent=bad;return $('#foot [data-act=next]').focus();
+    stopped(bad);
+    if(known)loginSheet(typed(driver.phone));
+    if(other)sheet('على هذا الهاتف حساب سائق',h`<p>${`رقمه ${fmtPhone(d.phone)}، ولم يُسجَّل طلبك الجديد.`}</p><p>إن كان حسابك وفي رقمه خطأ، تواصل مع إدارة كوليكار لتصحّحه. وإن كان لسائق آخر، فسجّل من هاتفك أنت.</p>${d.id!==Store.me.left&&h`<button type="button" class="btn primary" data-act="openacc" data-id="${d.id}">هو حسابي، افتحه</button>`}${teamBtn()}<button type="button" class="btn" data-act="close">فهمت</button>`);
+    return;
   }
-  const flat=s=>String(s||'').replace(/\s+/g,' ').trim(),kept=d&&(st!=='pending'||flat(d.name)!==flat(driver.name)||flat(d.plate)!==flat(driver.plate)||+d.from!==driver.from||+d.to!==driver.to);
+  const flat=s=>String(s||'').replace(/\s+/g,' ').trim(),kept=d&&(d.id===Store.me.left||st!=='pending'||flat(d.company)!==flat(driver.company)||flat(d.name)!==flat(driver.name)||flat(d.plate)!==flat(driver.plate)||+d.from!==driver.from||+d.to!==driver.to);
   Store.me.driverId=r.result.driverId;saveMe();lsDel('kolicar.ref');J={};G.doc=null;saveDraft();
   await call('load',{},{quiet:true});
   go('driver',true);
   if(!kept)return toast('وصل طلبك.','ok');
-  sheet('لديك حساب من قبل',h`<p>هذا حسابك المسجّل على هذا الهاتف، ولم نغيّر فيه شيئاً. لتصحيح بياناتك اتصل بإدارة كوليكار.</p>${teamBtn()}<button type="button" class="btn" data-act="close">فهمت</button>`);
+  sheet('لديك حساب من قبل',h`<p>هذا حسابك المسجّل على هذا الهاتف، ولم نغيّر فيه شيئاً. لتصحيح بياناتك تواصل مع إدارة كوليكار.</p>${teamBtn()}<button type="button" class="btn" data-act="close">فهمت</button>`);
 }
+/* طلب سابق من هذا الهاتف ضاع جوابه */
+async function openAccount(id){Store.me.driverId=id;saveMe();J={};G.doc=null;saveDraft();await call('load',{},{quiet:true});shut();go('driver',true)}
 /* الدخول برمز: هاتف جديد، أو بيانات ممسوحة */
-const loginSheet=()=>sheet('الدخول إلى حساب سائق',h`<p>اتصل بإدارة كوليكار لتعطيك رمز دخول من 6 أرقام، يصلح يومين.</p>${teamBtn()}
-  <div class="field"><label for="lg-phone">هاتفك المسجّل</label><input id="lg-phone" type="tel" inputmode="tel" dir="ltr" maxlength="26" autocomplete="tel-national" placeholder="${PHONE_PH}" aria-describedby="lg-phone-e">${errLine('lg-phone')}</div>
+const loginSheet=known=>sheet(known?'هذا الرقم مسجّل من قبل':'الدخول إلى حساب سائق',h`${known&&h`<p>إن كان الحساب لك، فادخل إليه برمز. وإن أخطأت في الرقم، فأغلق هذه النافذة وصحّحه.</p>`}<p>تواصل مع إدارة كوليكار لتعطيك رمز دخول من 6 أرقام، يصلح يومين.</p>${teamBtn()}
+  <div class="field"><label for="lg-phone">هاتفك المسجّل</label><input id="lg-phone" type="tel" value="${known||''}" inputmode="tel" dir="ltr" maxlength="26" autocomplete="tel-national" placeholder="${PHONE_PH}" aria-describedby="lg-phone-e">${errLine('lg-phone')}</div>
   <div class="field"><label for="lg-code">رمز الدخول</label><input id="lg-code" class="pin six" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-describedby="lg-code-e">${errLine('lg-code')}</div>
   ${sheetErr}<button type="button" class="btn primary" data-act="enter">ادخل</button>`);
-/* الرمز يصلح مرة واحدة. إن قُبل وضاع الجواب فالحساب صار لهذا الهاتف: طلب تسجيل فارغ لا ينشئ شيئاً، ويُرجع الحساب المربوط به */
+/* الرمز يصلح مرة واحدة. إن قُبل وضاع الجواب فالحساب صار لهذا الهاتف: طلب تسجيل فارغ لا ينشئ شيئاً، ويُرجع الحساب المربوط به.
+   لا نسأل إلا إن ضاع جواب لهذا الرقم (me.lost)، فمن خرج من حسابه لا يعود إليه برمز خاطئ */
 async function linked(phone){
-  const r=await call('registerDriver',{driver:{}},{quiet:true}),id=r.ok&&r.result?r.result.driverId:'',d=((r.data||{}).drivers||{})[id];
+  const r=await call('registerDriver',{driver:{phone}},{quiet:true}),id=r.ok&&r.result?r.result.driverId:'',d=((r.data||{}).drivers||{})[id];
   if(d&&normPhone(d.phone)===phone)return id;
   if(d)call('load',{},{quiet:true,silent:true});
   return '';
@@ -1662,14 +1679,16 @@ async function login(){
   showFault('lg-phone',bad.phone);showFault('lg-code',bad.code);
   if(bad.phone||bad.code)return $(bad.phone?'#lg-phone':'#lg-code').focus();
   fail('');
-  const r=await call('driverLogin',{phone,code},{quiet:true}),id=r.ok?(r.result.ok?r.result.driverId:''):r.busy?'':await linked(phone);
+  const r=await call('driverLogin',{phone,code},{quiet:true});
+  if(unsure(r)){Store.me.lost=phone;saveMe()}
+  const id=r.ok?(r.result.ok?r.result.driverId:''):!r.busy&&Store.me.lost===phone?await linked(phone):'';
   if(!id)return fail(r.ok?r.result.error:errText(r));
-  Store.me.driverId=id;saveMe();
+  Store.me.driverId=id;delete Store.me.lost;saveMe();
   await call('load',{},{quiet:true});
   shut();go('driver',true);toast('دخلت إلى حسابك على هذا الهاتف.','ok');
 }
 function leaveAccount(){
-  Store.me.driverId=null;saveMe();lsDel(LS_SEEN);G.gone=[];lsDel(LS_GONE);
+  Store.me.left=Store.me.driverId||Store.me.left;Store.me.driverId=null;delete Store.me.lost;saveMe();lsDel(LS_SEEN);G.gone=[];lsDel(LS_GONE);
   Store.d={...Store.d,drivers:{},driverLost:false,parcels:Object.fromEntries(Object.entries(Store.d.parcels).filter(([,p])=>p.own))};
   shut();go('driver',true);draw(true);call('load',{},{quiet:true,silent:true});
 }
@@ -1684,7 +1703,7 @@ function blockedBox(d,list){
   const st=Store.settings,w=inCheck(d.id),short=!x&&list.length>0&&free<min;
   const win=list.length>0&&say('cash',`على خطّك الآن ${plural(list.length,PARCELS)}، ربحك المحتمل ${DA(sum(list,gain))}.`);
   /* ما أرسله يكفي ليعود الحجز؟ لم يبق له إلا الانتظار */
-  if(w>0&&(x?x.blocked&&(!x.late||w>=x.overdue)&&(!x.over||x.debt-w<st.creditLimit):short&&free+w>=min))return h`<section class="now">${head('نتأكد من دفعتك',`وصلنا رقم تحويلك (${DA(w)}). يعود الحجز فور أن نتأكد منه، فلا تدفع مرة ثانية.`)}${win}${teamBtn()}</section>`;
+  if(w>0&&(x?x.blocked&&(!x.late||w>=x.overdue)&&x.debt-w<st.creditLimit&&Math.max(0,x.debt-w)+reservedOf(d.id)+(list.length?min:0)<=st.creditLimit:short&&free+w>=min))return h`<section class="now">${head('نتأكد من دفعتك',`وصلنا رقم تحويلك (${DA(w)}). يعود الحجز فور أن نتأكد منه، فلا تدفع مرة ثانية.`)}${win}${teamBtn()}</section>`;
   if(x&&x.blocked)return h`<section class="now">${head('حسابك متوقف حتى تسدّد',x.late?`لم تسدّد عمولات الشهر الماضي: ${DA(x.overdue)}. كان آخر أجل يوم ${Store.settings.dueDay} من هذا الشهر.`:`بلغ ما عليك ${DA(x.debt)}، وهو أقصى حد.`)}${checking(d.id)}${win}<a class="btn primary" href="#wallet/pay">سدّد الآن</a></section>`;
   if(short)return h`<section class="now">${head('رصيدك لا يكفي للحجز',`أقل عمولة على خطّك ${DA(min)}، ورصيدك المتاح ${DA(free)}.`)}${checking(d.id)}${win}<a class="btn primary" href="#wallet/pay">اشحن رصيدك</a></section>`;
   return null;
@@ -1741,7 +1760,7 @@ function inviteSheet(){
 function accountSheet(){
   const d=myDriver();if(!d)return;
   const r=ratingOf(d.id);
-  sheet('حسابي',h`<dl class="facts">${fact('الاسم',d.name)}${fact('الهاتف',ltr(fmtPhone(d.phone)))}${fact('الخط',lineName(d))}${fact('الحافلة',plate(d.plate))}${d.company&&fact('الناقل',d.company)}${fact('التقييم',trust(r))}</dl><p class="hint">لتغيير خطّك أو حافلتك اتصل بإدارة كوليكار.</p>${teamBtn()}${bell('driver')}<button type="button" class="quiet" data-act="logout">استعمل حساباً آخر على هذا الهاتف</button>`);
+  sheet('حسابي',h`<dl class="facts">${fact('الاسم',d.name)}${fact('الهاتف',ltr(fmtPhone(d.phone)))}${fact('الخط',lineName(d))}${fact('الحافلة',plate(d.plate))}${d.company&&fact('الناقل',d.company)}${fact('التقييم',trust(r))}</dl><p class="hint">لتغيير خطّك أو حافلتك تواصل مع إدارة كوليكار.</p>${teamBtn()}${bell('driver')}<button type="button" class="quiet" data-act="logout">استعمل حساباً آخر على هذا الهاتف</button>`);
   renderBells();
 }
 
@@ -1790,7 +1809,7 @@ function sendPin(kind,code){
     ok:()=>pick?now()==='picked':now()==='delivered',
     text:pick?`أخذت الطرد. ${monthly()?'أُضيفت':'خُصمت'} عمولة ${DA(fee)}. طريق السلامة!`:'سُلِّم الطرد. بارك الله فيك!',
     wrong:(x,open)=>{
-      const m=x.locked?`أُقفل التسليم بعد ${MAX_FAIL} محاولات خاطئة. اتصل بإدارة كوليكار.`:`الرمز غير صحيح. ${plural(x.left,['بقيت محاولة واحدة','بقيت محاولتان','محاولات باقية','محاولة باقية'])}.`;
+      const m=x.locked?`أُقفل التسليم بعد ${MAX_FAIL} محاولات خاطئة. تواصل مع إدارة كوليكار.`:`الرمز غير صحيح. ${plural(x.left,['بقيت محاولة واحدة','بقيت محاولتان','محاولات باقية','محاولة باقية'])}.`;
       if(!open)return toast(m,'bad');
       if(x.locked){close();return toast(m,'bad')}
       showFault('pin',m);$('#pin').value='';$('#pin').focus();
@@ -1798,7 +1817,7 @@ function sendPin(kind,code){
 }
 function dropSheet(p){
   const fee=Store.settings.cancelFee?+p.commission||0:0;
-  ask('تلغي الحجز؟',h`${fee>0&&warnbox(monthly()?`تُضاف ${DA(fee)} إلى ما عليك.`:`تُخصم ${DA(fee)} من رصيدك.`,'cash')}<p>يعود الطرد إلى القائمة ليحجزه سائق آخر. أخبر المرسل أولاً.</p>${callBtn(p.senderPhone,'اتصل بالمرسل')}${fee>0&&teamBtn()&&h`<p>وجدت فيه شيئاً ممنوعاً؟ لا تلغِ الحجز، واتصل أولاً بإدارة كوليكار.</p>${teamBtn()}`}`,'dropyes','نعم، ألغِ الحجز',p.code);
+  ask('تلغي الحجز؟',h`${fee>0&&warnbox(monthly()?`تُضاف ${DA(fee)} إلى ما عليك.`:`تُخصم ${DA(fee)} من رصيدك.`,'cash')}<p>يعود الطرد إلى القائمة ليحجزه سائق آخر. أخبر المرسل أولاً.</p>${callBtn(p.senderPhone,'اتصل بالمرسل')}${fee>0&&teamBtn()&&h`<p>وجدت فيه شيئاً ممنوعاً؟ لا تلغِ الحجز، وتواصل أولاً مع إدارة كوليكار.</p>${teamBtn()}`}`,'dropyes','نعم، ألغِ الحجز',p.code);
 }
 
 /* ----- الرصيد ----- */
@@ -1820,10 +1839,10 @@ function payView(){
   const st=Store.settings,d=due(),amounts=[...new Set([d,1000,2000,5000].filter(Boolean))],card=!!st.card,by=card?G.by||'card':'bm';
   if(G.sum===undefined)G.sum=String(d||'');
   return h`${head(monthly()?'كم تريد أن تسدّد؟':'كم تريد أن تشحن؟')}${checking(Store.me.driverId)}
-    <div class="field"><label class="sr" for="sum">المبلغ بالدينار</label><div class="money"><input id="sum" type="text" inputmode="numeric" dir="ltr" autocomplete="off" value="${G.sum}" placeholder="0" aria-describedby="sum-e"><span>دج</span></div>${errLine('sum')}<div class="sugs">${amounts.map(a=>h`<button type="button" class="sug" data-act="sum" data-v="${a}" aria-pressed="${String(amountOf(G.sum)===a)}">${DA(a)}${a===d&&d>0?'، كل ما عليك':''}</button>`)}</div></div>
+    <div class="field"><label class="sr" for="sum">المبلغ بالدينار</label><div class="money"><input id="sum" type="text" inputmode="numeric" dir="ltr" autocomplete="off" value="${G.sum}" placeholder="0" aria-describedby="sum-e"><span>دج</span></div>${errLine('sum')}<div class="sugs">${amounts.map(a=>h`<button type="button" class="sug" data-act="sum" data-v="${a}" aria-pressed="${String(amountOf(G.sum)===a)}">${DA(a)}${a===d&&d>0?inCheck(Store.me.driverId)>0?'، الباقي عليك':'، كل ما عليك':''}</button>`)}</div></div>
     ${card&&h`<fieldset class="field"><legend>كيف تدفع؟</legend><div class="opts">${radio('by','card',by==='card','البطاقة الذهبية أو CIB','يُضاف المبلغ فوراً')}${radio('by','bm',by==='bm','تحويل BaridiMob','يُضاف بعد أن نتأكد من وصوله')}</div></fieldset>`}
     ${by==='card'?h`<section class="card">${st.card==='test'&&warnbox('وضع التجربة: لا تُسحب أموال حقيقية، والبطاقات الحقيقية لا تعمل.')}<p>ننقلك إلى صفحة الدفع الآمنة Chargily Pay، ثم ترجع إلى كوليكار. رقم بطاقتك لا يمر بتطبيقنا.</p><p class="errbox" id="pay-e" role="alert"></p><button type="button" class="btn primary" data-act="paycard">${raw(GOLD)}ادفع بالبطاقة</button></section>`
-      :h`<section class="card"><ol class="how"><li><span>افتح تطبيق BaridiMob واختر «تحويل».</span></li><li><div>${st.rip?h`<p>حوّل المبلغ إلى هذا الحساب:</p><div class="rip"><b class="ltr" id="rip">${st.rip}</b><button type="button" class="btn sm" data-act="rip">${ic('copy')}انسخ</button></div>`:h`<p>حوّل المبلغ إلى حساب المنصة. اتصل بالإدارة لتعطيك رقمه.</p>`}</div></li><li><span>اكتب هنا رقم العملية الذي يظهر لك.</span></li></ol>
+      :h`<section class="card"><ol class="how"><li><span>افتح تطبيق BaridiMob واختر «تحويل».</span></li><li><div>${st.rip?h`<p>حوّل المبلغ إلى هذا الحساب:</p><div class="rip"><b class="ltr" id="rip">${st.rip}</b><button type="button" class="btn sm" data-act="rip">${ic('copy')}انسخ</button></div>`:h`<p>حوّل المبلغ إلى حساب المنصة. تواصل مع إدارة كوليكار لتعطيك رقمه.</p>`}</div></li><li><span>اكتب هنا رقم العملية الذي يظهر لك.</span></li></ol>
         <div class="field"><label for="ref">رقم عملية التحويل</label><input id="ref" type="text" dir="ltr" maxlength="40" autocomplete="off" value="${G.ref}" aria-describedby="ref-e">${errLine('ref')}</div><p class="errbox" id="pay-e" role="alert"></p><button type="button" class="btn primary" data-act="topup">أرسل رقم العملية</button></section>`}
     ${helpPhone()&&h`<section class="card"><h2>تفضّل الدفع نقداً؟</h2><p class="hint">ادفع لصاحب التطبيق مباشرة، ويسجّل المبلغ في حسابك.</p><div class="pair">${callBtn(helpPhone())}${waBtn(helpPhone(),'السلام عليكم، أريد أن أدفع نقداً لحسابي في كوليكار.')}</div></section>`}`;
 }
@@ -1834,10 +1853,12 @@ async function topup(){
   const ref=latin(G.ref).trim();showFault('ref',ref.length<4?'اكتب رقم العملية كما يظهر في BaridiMob.':'');
   if(ref.length<4)return $('#ref').focus();
   payErr('');
-  const amount=amountOf(G.sum),flat=s=>String(s||'').replace(/\s+/g,''),r=await payOnce('topup',{amount,ref},Store.me.driverId,t=>t.amount===amount&&flat(t.ref)===flat(ref));
+  const id=Store.me.driverId,amount=amountOf(G.sum),flat=s=>String(s||'').replace(/\s+/g,''),same=t=>t.amount===amount&&flat(t.ref)===flat(ref);
+  /* الرقم نفسه والمبلغ نفسه: وصلنا من قبل، ولا يُرسل مرة ثانية */
+  const old=topupsOf(id).find(t=>same(t)&&['pending','approved'].includes(topStatus(t))),r=old?{ok:true}:await payOnce('topup',{amount,ref},id,same);
   if(!r.ok)return payErr(errText(r));
   G.sum=undefined;G.ref='';if(G.name==='wallet')go('wallet',true);
-  toast('وصلنا الرقم. نضيف المبلغ بعد أن نتأكد من التحويل.','ok');
+  toast(!old?'وصلنا الرقم. نضيف المبلغ بعد أن نتأكد من التحويل.':topStatus(old)==='approved'?'هذا التحويل محسوب في حسابك من قبل.':'وصلنا هذا الرقم من قبل. نضيف المبلغ بعد أن نتأكد من التحويل.','ok');
 }
 /* الدفع بالبطاقة: الخادم يفتح صفحة الدفع، ويرجع السائق منها بـ ‎?pay=ID */
 async function payCard(){
@@ -1849,7 +1870,7 @@ async function payCard(){
   toast('ننقلك إلى صفحة الدفع…');
   location.href=r.result.url;
 }
-const payAsked={};
+const payAsked={},askedAt={};
 async function payReturn(id,quiet){
   if(!id||payAsked[id])return;payAsked[id]=1;
   const r=await call('payCheck',{id},{quiet:true,silent:quiet});
@@ -1859,10 +1880,11 @@ async function payReturn(id,quiet){
   else if(x.status==='rejected'){lsDel('kolicar.pay');if(!quiet)toast('لم يكتمل الدفع، ولم يُسحب منك شيء. يمكنك المحاولة من جديد.','bad')}
   else{delete payAsked[id];if(!quiet)toast('لم يصلنا تأكيد الدفع بعد. إن دفعت، يُضاف المبلغ خلال دقائق.')}
 }
-/* دفعات بالبطاقة لم تُؤكَّد بعد: نسأل عنها بهدوء عند فتح الرصيد */
+/* دفعات بالبطاقة لم تُؤكَّد بعد: نسأل عنها بهدوء والرصيد مفتوح، واحدة بعد أخرى، ولا نسأل عن دفعة مرتين في الدقيقة نفسها */
 function payPending(){
   if(!driverVerified())return;
-  topupsOf(Store.me.driverId).filter(t=>t.kind==='card'&&topStatus(t)==='paying'&&Date.now()-(t.createdAt||0)>6e4).slice(0,2).forEach(t=>payReturn(t.id,true));
+  const now=Date.now(),t=topupsOf(Store.me.driverId).find(t=>t.kind==='card'&&topStatus(t)==='paying'&&now-(t.createdAt||0)>6e4&&!(Math.abs(now-askedAt[t.id])<6e4));
+  if(t){askedAt[t.id]=now;payReturn(t.id,true)}
 }
 /* ===== البداية: بابان، ولا شيء يزاحمهما ===== */
 const door=(role,icon,title,text)=>h`<button type="button" class="door ${role}" data-act="door" data-role="${role}"><span class="badge">${ic(icon)}</span><span><b>${title}</b><small>${text}</small></span>${ic('chev','flip')}</button>`;
@@ -1875,6 +1897,7 @@ function homeView(){
   <h2>ماذا تريد أن تفعل؟</h2>
   ${door('customer','box','أرسل طرداً','وأتابعه حتى يصل')}
   ${door('driver','bus','أنا سائق حافلة','أحمل الطرود وأقبض أجرتها')}
+  <a class="door city" href="city.html#start"><span class="badge">${ic('pin')}</span><span><b>داخل العاصمة</b><small>من بلدية إلى بلدية، تُفتح قريباً</small></span>${ic('chev','flip')}</a>
   <div class="rows">${rowLink('#track','pin','أتابع طرداً قادماً إليّ','برمز التتبّع الذي وصلني')}${rowLink('#help','help','كيف يعمل كوليكار؟')}${installRow()}${adminRow()}</div>`;
 }
 
@@ -1888,7 +1911,7 @@ const qaSend=()=>[
   ['ما الذي لا يمكن إرساله؟','النقود والشيكات، الذهب والمجوهرات، الأدوية، المواد القابلة للاشتعال، الأسلحة، المخدرات، الحيوانات، والأطعمة التي تفسد في الطريق.']];
 const qaDrive=()=>[
   ['كم أربح من كل طرد؟',`ترى ربحك على كل طرد قبل أن تحجزه: السعر ناقص عمولة المنصة (${Store.settings.commission}%).`,'تقبض السعر كاملاً نقداً، من المرسل أو من المستلم.'],
-  ['كيف أدفع عمولة المنصة؟',Store.settings.card?'من «رصيدي»: بالبطاقة الذهبية أو CIB، أو بتحويل BaridiMob، أو نقداً لصاحب التطبيق.':'من «رصيدي»: بتحويل BaridiMob، أو نقداً لصاحب التطبيق.'],
+  ['كيف أدفع عمولة المنصة؟',`من «رصيدي»: ${Store.settings.card?'بالبطاقة الذهبية أو CIB، أو بتحويل BaridiMob':'بتحويل BaridiMob'}${helpPhone()?'، أو نقداً لصاحب التطبيق':''}.`],
   ['حجزت طرداً ولا أستطيع حمله، ماذا أفعل؟','اتصل بالمرسل، ثم ألغِ الحجز من صفحة «معي».',Store.settings.cancelFee&&'تُحسب عليك عمولة الطرد، وترى المبلغ قبل أن تؤكد الإلغاء.'],
   ['المستلم لا يعرف رمزه، ماذا أفعل؟','الرمز عند المرسل. اطلب من المستلم أن يتصل به.','لا تسلّم الطرد دون الرمز، فهو الدليل على أنك سلّمته.'],
   ['المستلم لم يأتِ، ماذا أفعل؟','اتصل به وبالمرسل من صفحة «معي». إن لم يرد أحد، تواصل مع إدارة كوليكار.']];
@@ -1897,7 +1920,7 @@ function helpView(){
   const drive=app()==='driver',phone=helpPhone(),mail=helpMail(),u=appUrl();
   return h`${head('مساعدة')}${howCard(drive?HOW_DRIVE():HOW_SEND)}
   <div class="rows">${(drive?qaDrive():qaSend()).map(([q,...a],i)=>h`<details class="qa" id="qa-${i}"><summary>${q}${ic('down')}</summary><div class="in">${a.filter(Boolean).map(t=>h`<p>${t}</p>`)}</div></details>`)}</div>
-  ${(phone||mail)&&h`<div class="rows">${phone&&rowLink('tel:'+normPhone(phone),'phone','اتصل بإدارة كوليكار',ltr(fmtPhone(phone)))}${mail&&rowLink('mailto:'+mail,'chat','راسل إدارة كوليكار',ltr(mail))}</div>`}
+  ${(phone||mail)&&h`<div class="rows">${phone&&rowLink('tel:'+normPhone(phone),'phone','اتصل بإدارة كوليكار',ltr(fmtPhone(phone)))}${mail&&rowLink('mailto:'+mail,'mail','راسل إدارة كوليكار',ltr(mail))}</div>`}
   ${Store.ready&&bell(drive&&driverVerified()?'driver':'customer')}
   <section class="card"><fieldset class="field"><legend>حجم الكتابة</legend><div class="opts c2">${radio('big',0,!isBig(),'عادي')}${radio('big',1,isBig(),'كبير')}</div></fieldset></section>
   <div class="rows">
@@ -2360,7 +2383,7 @@ Object.assign(ACT,{
     },{text:'شكراً على تقييمك.',ok:done});
   },
   /* السائق */
-  login:loginSheet,enter:login,
+  login:()=>loginSheet(),enter:login,openacc:d=>openAccount(d.id),
   demo:async()=>{
     const r=await call('demoDriver',{},{quiet:true});if(!r.ok)return toast(errText(r),'bad');
     Store.me.driverId=r.result.driverId;saveMe();await call('load',{},{quiet:true});
@@ -2423,7 +2446,7 @@ document.addEventListener('input',e=>{
   if(f.id==='sum'){G.sum=f.value;showFault('sum','');return document.querySelectorAll('.sug[data-act=sum]').forEach(s=>s.setAttribute('aria-pressed',String(+s.dataset.v===amountOf(f.value))))}
   if(!f.dataset.f)return;
   bag(f.id)[f.id]=f.value;saveDraft();showFault(f.id,'');pressed(f.id,f.value);
-  if(f.id==='promo'){const m=$('#promo-msg');m.textContent='';m.className='hint';if(G.promo){G.promo=null;foot()}}
+  if(f.id==='promo'){const m=$('#promo-msg');m.textContent='';m.className='hint';if(G.promo||G.err){G.promo=null;G.err='';foot()}}
 });
 document.addEventListener('change',async e=>{
   const f=e.target;
@@ -2456,7 +2479,8 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('submit',e=>{e.preventDefault();adminSubmit(e.target)});
 /* حفظت نافذة أخرى على هذا الهاتف طرداً أو حساباً: نعرفه هنا أيضاً */
-addEventListener('storage',e=>{if(e.key===LS_ME&&takeOthers())call('load',{},{quiet:true,silent:true})});
+/* النافذة التي غيّرت الإشعارات تخبر الخادم بنفسها. لو أخبرته هذه أيضاً لنسي أن الهاتف لصاحب التطبيق */
+addEventListener('storage',e=>{if(e.key===LS_ME&&takeOthers()){pushSynced=(Store.me.driverId||'')+'|'+(Store.adm?'a':'');call('load',{},{quiet:true,silent:true})}});
 /* زر الرجوع في الهاتف: يغلق النافذة أولاً، ثم يرجع إلى الشاشة السابقة */
 addEventListener('popstate',()=>{
   const path=location.hash.slice(1);
@@ -2511,8 +2535,8 @@ function start(){
   const first=fromLink(q)||(known(hash.split('/')[0])?hash:'')||roleHome(getRole());
   /* الرابط الذي جاء به يُستعمل مرة واحدة، فلا يعود إليه تحديث الصفحة */
   try{history.replaceState({n:0},'',(hasServer()?'':location.pathname)+'#'+first)}catch(e){}
+  if(pay&&Store.me.driverId)payReturn(pay);      /* قبل الشاشة: شاشة الرصيد تسأل عن دفعات أقدم، ولا يُسأل الخادم عن دفعتين معاً */
   show(first);
-  if(pay&&Store.me.driverId)payReturn(pay);
   if(hasServer()){try{google.script.url.getLocation(loc=>{const p=(loc&&loc.parameter)||{};if(p.t)go(pathOf(p.t));else if('admin' in p)go('admin')})}catch(e){}}
   if('serviceWorker' in navigator&&!hasServer()&&(location.protocol==='https:'||/^(127\.0\.0\.1|localhost)$/.test(location.hostname))){
     const sw=navigator.serviceWorker;

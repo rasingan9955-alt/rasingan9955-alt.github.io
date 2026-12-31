@@ -1,12 +1,12 @@
 /* كوليكار: يحفظ واجهة التطبيق على الهاتف لتفتح حتى بلا إنترنت، ويعرض الإشعارات.
    كل طلب يجرّب الإنترنت أولاً، فأي تحديث ترفعه يصل خلال دقائق، والنسخة المحفوظة احتياط فقط.
    طلبات الخادم (Apps Script) لا تمر من هنا ولا تُحفظ أبداً. */
-const CACHE = 'kolicar-v4';
+const CACHE = 'kolicar-v5';
 /* شبكة لا تجيب: بعد هذه المدة نفتح النسخة المحفوظة، ويكمل التحميل في الخلف للمرة القادمة */
 const WAIT = 4000;
 /* لم تجب قبل لحظات؟ لا ننتظر المدة نفسها من جديد مع كل ملف */
 let stuck = 0;
-const SHELL = ['./', 'index.html', 'fr.html', 'config.js', 'manifest.webmanifest', 'privacy.html', 'terms.html', 'download.html', 'download.fr.html', 'terms.fr.html', 'privacy.fr.html', 'icon-192.png', 'icon-512.png', 'maskable-512.png', 'apple-touch-icon.png', 'badge-96.png'];
+const SHELL = ['./', 'index.html', 'fr.html', 'city.html', 'city.fr.html', 'city-data.js', 'config.js', 'manifest.webmanifest', 'privacy.html', 'terms.html', 'download.html', 'download.fr.html', 'terms.fr.html', 'privacy.fr.html', 'icon-192.png', 'icon-512.png', 'maskable-512.png', 'apple-touch-icon.png', 'badge-96.png'];
 
 /* رابط الخادم يأتي من config.js نفسه، فلا يُكتب في مكانين */
 self.window = self;
